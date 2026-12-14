@@ -33,12 +33,12 @@ Run the last command in another terminal with the built preview running on port 
 
 ## Access requests
 
-The Pages Function in `functions/api/access.js` validates each request and waits for a successful write to the `RIFT_ACCESS` KV binding. The local preview creates an isolated store under `.wrangler/`. Requests stay on this device and no email is sent.
+The local Pages preview and the production Worker share the handler in `functions/api/access.js`. It validates each request and waits for a successful write to the `RIFT_ACCESS` KV binding. The local preview stores requests only on this device under `.wrangler/`.
 
-Production requests on both addresses go to the Worker’s RIFT_ACCESS binding. The team must monitor that store directly. The endpoint returns an error when storage is unavailable. Neither building nor running the local preview publishes the site.
+All production addresses share one waitlist in Cloudflare KV. Check the store directly for new requests. The form sends no email notifications and returns an error when storage is unavailable.
 
 ## Production
 
-- [rift.lt](https://rift.lt/) serves the exported site on Hostinger. The form handler forwards requests to the same Worker used by [the workers.dev site](https://rift.swir-victoryweb.workers.dev/). The addresses share a waitlist. No email notifications are sent.
-- Use `npm run deploy:worker` for the Worker. Its configuration is in `deploy/wrangler.jsonc`. Keep the existing KV namespace when updating the code.
-- Use `npm run package:hostinger` for the hosting archive in `.wrangler/rift-hostinger.zip`. Publish its contents at the web root, including the hidden `.htaccess` file. If the Worker address changes, update `deploy/hostinger/api/access.php` as well.
+- The `rift` Cloudflare Worker hosts the site and the access form. [rift.lt](https://rift.lt/) is the canonical address. Its [Worker configuration](deploy/wrangler.jsonc) binds the apex domain, `www.rift.lt` and [workers.dev](https://rift.rhelo-bible.workers.dev/) to the same deployment.
+- Manage DNS in Cloudflare. Hostinger is the domain registrar only. The nameservers at the registrar must match the pair Cloudflare assigns to `rift.lt`.
+- Run `npm run deploy:worker` to build and publish the site. Use a Wrangler profile with access to the Cloudflare account configured in `deploy/wrangler.jsonc`. Keep the existing KV namespace when updating the Worker.

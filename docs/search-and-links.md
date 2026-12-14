@@ -2,7 +2,7 @@
 
 Release plan · 14 December 2026
 
-The canonical address is [rift.lt](https://rift.lt/). The same build is available on [Cloudflare Workers](https://rift.swir-victoryweb.workers.dev/). Eagle Eye’s existing links currently use [the original Pages address](https://riftwebsite.pages.dev/).
+The canonical address is [rift.lt](https://rift.lt/). The same build is available on [Cloudflare Workers](https://rift.rhelo-bible.workers.dev/). Eagle Eye’s existing links currently use [the original Pages address](https://riftwebsite.pages.dev/).
 
 ## What each page should answer
 

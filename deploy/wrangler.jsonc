@@ -1,10 +1,15 @@
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "rift",
+  "account_id": "2dbda19c8f37c5d767acfd842321c4a5",
   "main": "worker.js",
   "compatibility_date": "2026-12-14",
   "workers_dev": true,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "rift.lt", "custom_domain": true },
+    { "pattern": "www.rift.lt", "custom_domain": true }
+  ],
   "assets": {
     "directory": "../out",
     "binding": "ASSETS",
@@ -15,7 +20,7 @@
   "kv_namespaces": [
     {
       "binding": "RIFT_ACCESS",
-      "id": "49a0ee6d33ce4fa99be9b9a1dc94e17b"
+      "id": "77a676add86e465783b781f82d5a7f9e"
     }
   ]
 }
