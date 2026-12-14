@@ -19,7 +19,7 @@ export function Comparison({ item }: { item: UseCase }) {
   const count = needsReview.filter(Boolean).length;
   const isPayment = item.slug === "payments";
   return (
-    <div className={styles.panel}>
+    <div className={styles.panel} data-reading-break="">
       <div className={styles.top}>
         <span>
           <Mark /> {item.title}

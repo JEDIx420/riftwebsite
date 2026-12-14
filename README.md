@@ -23,6 +23,8 @@ npm run test:site
 
 Run the last command in another terminal with the built preview running on port 3000. It uses Playwright with an installed Chrome browser and axe-core to check the sitemap, local links, page metadata, responsive layouts, accessibility, menus, examples and signup flow. It simulates a failed request and then saves a test address ending in `.invalid` to the local store.
 
+Run `node scripts/check-scroll.mjs` to replay a trackpad flick and verify every homepage stop in both directions, including the 607 × 828 side panel. Use `node scripts/check-scroll.mjs --live` for the same read-only checks on rift.lt.
+
 ## Editing the site
 
 - The home page is in `src/app/page.tsx`. Shared typography and layout live in `src/app/globals.css`. Inter and Newsreader load from local font files. The [illustration notes](docs/art-direction.md) include the image paths and prompts.

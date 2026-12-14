@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { Brand } from "./Brand";
 import { useCases } from "@/content/useCases";
 import { productLinks, resources } from "./NavigationLinks";
@@ -15,7 +15,10 @@ const sections = [
   },
   {
     title: "Resources",
-    links: [...resources, { title: "Cost & ROI calculators", href: "https://eagleeyesystems.in/tools" }],
+    links: [
+      ...resources,
+      { title: "Cost & ROI calculators", href: "https://eagleeyesystems.in/tools" },
+    ],
   },
   {
     title: "Company",
@@ -58,6 +61,9 @@ export function Footer() {
           <div>
             <Link href="/privacy/">Privacy</Link>
             <Link href="/terms/">Terms</Link>
+            <a href="#main">
+              Back to top <ArrowUp size={14} />
+            </a>
           </div>
         </div>
       </div>

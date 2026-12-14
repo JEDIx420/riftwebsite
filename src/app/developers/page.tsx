@@ -1,84 +1,178 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import Link from "next/link";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Braces,
+  CircleCheck,
+  CircleStop,
+  Download,
+  FileSpreadsheet,
+  GitCompareArrows,
+} from "lucide-react";
+import { Closing } from "@/components/Section";
 import { pageMeta } from "@/content/site";
+import { CopyCommand, Report, Terminal } from "./Walkthrough";
+import styles from "./guide.module.css";
 
 export const metadata = pageMeta(
   "/developers/",
-  "Developers",
+  "Developer guide to the Rift CLI",
   "Run a local Rift comparison with two sample payment files. Inspect the JSON report and use the exit code to guide your agent or pipeline.",
 );
 
-const command = String.raw`rift compare processor.csv bank.csv \
-  --schema fees.json --key payment_id \
-  --output json --non-interactive`;
+const files = [
+  { name: "processor.csv", label: "Processor fees", icon: FileSpreadsheet },
+  { name: "bank.csv", label: "Bank fees", icon: FileSpreadsheet },
+  { name: "fees.json", label: "Comparison schema", icon: Braces },
+];
+
+// Read the fixed two-column fixtures at build time so the preview matches the downloads.
+function fees(filename: string) {
+  const csv = readFileSync(join(process.cwd(), "public", "examples", filename), "utf8");
+  return csv
+    .trim()
+    .split(/\r?\n/)
+    .slice(1)
+    .map((line) => {
+      const [id, amount] = line.split(",");
+      return { id, cents: Number(amount.replace(".", "")) };
+    });
+}
+
+const processor = fees("processor.csv");
+const bank = new Map(fees("bank.csv").map(({ id, cents }) => [id, cents]));
+const payments = processor.map(({ id, cents }) => ({ id, processor: cents, bank: bank.get(id)! }));
+const outcomes = [
+  {
+    code: 0,
+    icon: CircleCheck,
+    name: "Continue",
+    text: "Every fee matches. The next task can start.",
+  },
+  {
+    code: 1,
+    icon: GitCompareArrows,
+    name: "Route for review",
+    text: "Send the payment IDs and changed fields to the settlement team. Hold approval until they check the fees.",
+  },
+  {
+    code: 2,
+    icon: CircleStop,
+    name: "Stop the run",
+    text: "Read the error message. Check the file paths, column types and payment IDs before retrying.",
+  },
+];
 
 export default function DevelopersPage() {
   return (
-    <article className="wrap prose">
-      <h1>Compare two fee reports</h1>
-      <p className="lead">
-        A payment processor and a bank both report $32.50 in fees. Run one command to find the two
-        payments where they disagree.
-      </p>
-      <p>
-        The Rift command-line tool is available for private evaluation. You can{" "}
-        <Link href="/contact/?intent=evaluation">request access</Link> or{" "}
-        <a href="/examples/fee-comparison.json">inspect the JSON result</a> without installing anything.
-      </p>
+    <>
+      <section className={styles.hero}>
+        <div className={`wrap section ${styles.split}`}>
+          <div>
+            <h1>
+              Compare two files <em>in one command.</em>
+            </h1>
+            <p className="lead">
+              The bank and the payment processor each report $32.50 in fees. Match the payments by
+              ID with the Rift CLI to find the two differences that cancel each other out.
+            </p>
+            <div className={styles.actions}>
+              <a className="button" href="#files">
+                Run it locally <ArrowDown size={17} />
+              </a>
+              <a className="text-link" href="/examples/fee-comparison.json">
+                Open JSON report <ArrowUpRight size={17} />
+              </a>
+            </div>
+          </div>
+          <Terminal payments={payments} />
+        </div>
+      </section>
 
-      <h2>Get the sample files</h2>
-      <p>
-        Save{" "}
-        <a href="/examples/processor.csv" download>
-          processor.csv
-        </a>
-        ,{" "}
-        <a href="/examples/bank.csv" download>
-          bank.csv
-        </a>{" "}
-        and{" "}
-        <a href="/examples/fees.json" download>
-          fees.json
-        </a>{" "}
-        in one folder. The CSV files contain three fictional payments each. The JSON schema tells Rift to
-        keep the leading zero in each payment ID and read the fees as decimals with two places.
-      </p>
+      <section id="files" className={`wrap section ${styles.split}`}>
+        <div>
+          <h2 className="heading">
+            Run it <em>locally.</em>
+          </h2>
+          <p className="lead">
+            Save all three files in one folder. The sample uses fictional payments. If you need the
+            CLI,{" "}
+            <Link className={styles.inline} href="/contact/?intent=evaluation">
+              request access
+            </Link>{" "}
+            to the private evaluation.
+          </p>
+          <p className={styles.detail}>
+            Open a terminal in that folder with <code>rift</code> on your path. Paste the comparison
+            command and press Enter. Expect exit code <strong>1</strong> for these files.
+          </p>
+          <CopyCommand />
+        </div>
+        <div>
+          <ul className={styles.files}>
+            {files.map(({ name, label, icon: Icon }) => (
+              <li key={name}>
+                <a href={`/examples/${name}`} download>
+                  <Icon size={25} strokeWidth={1.65} />
+                  <span>
+                    <strong>
+                      <span className="sr-only">Download </span>
+                      {name}
+                    </strong>{" "}
+                    {label}
+                  </span>
+                  <Download size={19} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.tip}>
+            <strong>Why a schema?</strong> A text key keeps the zero in <code>01</code>. A two-place
+            decimal keeps fees exact to the cent. Rift pairs rows by <code>payment_id</code> even
+            when their order changes.
+          </p>
+        </div>
+      </section>
 
-      <h2>Run the comparison</h2>
-      <p>
-        With <code>rift</code> on your path, open a terminal in that folder. Use <code>payment_id</code>{" "}
-        to pair the rows even if their order changes.
-      </p>
-      <pre tabIndex={0}>
-        <code>{command}</code>
-      </pre>
-      <p>
-        Expect <strong>exit code 1</strong>. In the JSON report, <code>summary</code> shows one match and
-        two changes. The <code>discrepancies</code> list names the affected field, <code>fee_usd</code>,
-        for payments 01 and 02. The bank reports $2.50 more on the first and $2.50 less on the second.
-      </p>
-
-      <h2>Give an agent a clear next step</h2>
-      <p>
-        An agent can read the exit code from <code>rift compare</code> and use the JSON report to decide
-        what to hand off.
-      </p>
-      <ul>
-        <li>
-          <strong>0 · Match.</strong> Continue the workflow.
-        </li>
-        <li>
-          <strong>1 · Differences.</strong> Pause and send the payment IDs to the settlement team for
-          review.
-        </li>
-        <li>
-          <strong>2 · Error.</strong> Stop and check the input files, schema and command options.
-        </li>
-      </ul>
-      <p>
-        Try comparing <code>processor.csv</code> with itself. The same command should now return 0. For
-        another example, see how Rift{" "}
-        <Link href="/benchmarks/#agents">checked an AI agent’s work before handoff</Link>.
-      </p>
-    </article>
+      <section className="soft" id="report">
+        <div className={`wrap section ${styles.split}`}>
+          <div>
+            <h2 className="heading">
+              Give your AI agent <em>a next step.</em>
+            </h2>
+            <p className="lead">
+              Let the exit code decide what happens next. For this comparison, an agent can read the
+              JSON report and draft a review request for payments 01 and 02.
+            </p>
+            <ul className={styles.outcomes}>
+              {outcomes.map(({ code, icon: Icon, name, text }) => (
+                <li key={code}>
+                  <span>
+                    <Icon size={17} /> Exit {code}
+                  </span>
+                  <div>
+                    <strong>{name}</strong>
+                    <p>{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <Link className="text-link" href="/benchmarks/#agents">
+              See how Rift checked an AI handoff <ArrowRight size={17} />
+            </Link>
+          </div>
+          <Report />
+        </div>
+      </section>
+      <Closing
+        title="Try Rift in your pipeline."
+        text="Tell us which two systems you want to compare and what your team needs to verify before a handoff."
+        href="/contact/?intent=evaluation"
+        action="Request a technical evaluation"
+      />
+    </>
   );
 }

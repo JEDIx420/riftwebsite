@@ -1,0 +1,119 @@
+.width {
+  max-width: 1110px;
+}
+.title {
+  background:
+    radial-gradient(ellipse at top right, #dceeff, transparent 66%),
+    linear-gradient(135deg, #fcfdff, var(--mist));
+  padding-block: clamp(54px, 6vw, 90px);
+}
+.title h1 {
+  line-height: 1.05;
+}
+.title h1 + p {
+  max-width: 680px;
+  margin-top: 20px;
+}
+.title p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 25px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(235px, 1fr) minmax(0, 2.25fr);
+  gap: 8%;
+  align-items: start;
+  padding-block: clamp(58px, 6vw, 90px) var(--section);
+}
+.index {
+  position: sticky;
+  top: calc(var(--nav-height) + 40px);
+}
+.index a {
+  display: flex;
+  gap: 13px;
+  align-items: baseline;
+  padding: 14px 0;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 520;
+  transition:
+    color 0.22s,
+    border-color 0.22s;
+}
+.index a:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.index span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+}
+.index a:is(:hover, :focus-visible) {
+  color: var(--blue);
+  border-top-color: currentColor;
+}
+.content section {
+  scroll-margin-top: 34px;
+}
+.content section + section {
+  border-top: 1px solid var(--line);
+  margin-top: 38px;
+  padding-top: 38px;
+}
+.content h2 {
+  font-size: clamp(26px, 2.5vw, 34px);
+  line-height: 1.18;
+  transition: color 0.25s;
+}
+.content :target h2 {
+  color: var(--blue);
+}
+.content p {
+  font-size: 17px;
+  color: #374f68;
+  line-height: 1.72;
+  margin-top: 15px;
+}
+.content a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+@media (max-height: 520px) {
+  .index {
+    position: static;
+  }
+}
+@media (max-width: 790px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+    padding-top: 28px;
+  }
+  .index {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 244px), 1fr));
+    column-gap: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .index a {
+    font-size: 14px;
+    padding-block: 12px;
+  }
+  .index a:last-child {
+    border-bottom: 0;
+  }
+  .content p {
+    font-size: 16px;
+  }
+  .content section + section {
+    margin-top: 28px;
+    padding-top: 28px;
+  }
+}

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Comparison } from "@/components/Example";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ComparisonHero } from "../ComparisonHero";
+import { briefs } from "./briefs";
+import { RecordReview } from "./RecordReview";
+import styles from "./case.module.css";
 import { Closing } from "@/components/Section";
 import { pageMeta } from "@/content/site";
 import { useCases } from "@/content/useCases";
@@ -55,50 +58,81 @@ export default async function UseCasePage(props: Props) {
     enterprise: ["Try Eagle Eye’s inventory comparison", "https://eagleeyesystems.in/rift"],
   };
   const resource = resources[item.slug];
+  const brief = briefs[item.slug];
+
   return (
     <>
-      <div className="fade">
-        <section className="wrap section side-by-side">
+      <ComparisonHero item={item}>
+        <h1>
+          {item.headline.endsWith(brief.emphasis) ? (
+            <>
+              {item.headline.slice(0, -brief.emphasis.length)}
+              <em>{brief.emphasis}</em>
+            </>
+          ) : (
+            item.headline
+          )}
+        </h1>
+        <p className="lead">{item.scenario}</p>
+        <Link href="/solutions/" className={"text-link " + styles.back}>
+          <ArrowLeft size={17} /> All use cases
+        </Link>
+      </ComparisonHero>
+
+      <section className={"wrap section " + styles.workflow}>
+        <div className={styles.method}>
+          <h2 className="heading">
+            How the <em>check works.</em>
+          </h2>
+          <ol>
+            {item.steps.map(({ title, body }, i) => (
+              <li key={title} data-reveal>
+                <span aria-hidden="true">0{i + 1}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className={styles.evidence} data-reveal>
+          <RecordReview rows={item.rows} />
+          <p>{item.finding}</p>
+          <p>{item.nextStep}</p>
+        </div>
+      </section>
+
+      <section className="soft">
+        <div className={"wrap section " + styles.agent}>
           <div>
-            <h1>{item.headline}</h1>
-            <p className="lead">{item.scenario}</p>
-            <Link href="/solutions/" className="text-link">
-              <ArrowLeft size={17} /> All use cases
+            <h2 className="heading">
+              Ask the <em>local AI agent.</em>
+            </h2>
+            <p className="lead">
+              We’re building a local model into Rift so your team can start an investigation with a
+              question.
+            </p>
+            <Link href="/product/#agents" className="text-link">
+              See how Rift checks the AI’s work <ArrowRight size={17} />
             </Link>
           </div>
-          <Comparison item={item} />
-        </section>
-      </div>
-      <section className="wrap process">
-        <h2 className="heading">
-          How it <em>works.</em>
-        </h2>
-        <ol className="steps">
-          {item.steps.map(({ title, body }, i) => (
-            <li key={title}>
-              <span>0{i + 1}</span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="callout">
-          <div>
-            <h3>In this example</h3>
-            <p>
-              {item.finding} {item.nextStep}
-            </p>
+          <div className={styles.prompt} data-reveal>
+            <blockquote>“{brief.prompt}”</blockquote>
+            <p>{brief.approach}</p>
           </div>
-          <Link className="text-link" href={"/benchmarks/#" + (testID[item.slug] ?? "accuracy")}>
-            See how we test Rift <ArrowRight size={17} />
-          </Link>
         </div>
+      </section>
+      <div className={"wrap " + styles.reading}>
+        <Link className="text-link" href={"/benchmarks/#" + (testID[item.slug] ?? "accuracy")}>
+          See how we test Rift <ArrowRight size={17} />
+        </Link>
         {resource && (
-          <a className="text-link related" href={resource[1]}>
-            {resource[0]} <ArrowRight size={17} />
+          <a className="text-link" href={resource[1]}>
+            {resource[0]} <ArrowUpRight size={17} />
           </a>
         )}
-      </section>
+      </div>
       <Closing
         title="Where do your records disagree?"
         text="Bring one question to a private evaluation. Start with a description of your workflow, and keep your records on your own systems."

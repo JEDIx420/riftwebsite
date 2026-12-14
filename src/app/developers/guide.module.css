@@ -1,0 +1,357 @@
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 94px);
+}
+.split :global(.lead) {
+  margin-top: 22px;
+  max-width: 47ch;
+}
+.split code,
+.manual textarea {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.hero {
+  background:
+    radial-gradient(ellipse at 81% 55%, #c2dfffad, transparent 59%),
+    linear-gradient(145deg, #f8fcff 15%, #e8f4ff);
+}
+.hero h1 {
+  font-size: clamp(44px, 4.42vw, 61px);
+  line-height: 1.07;
+}
+.hero h1 em {
+  display: block;
+}
+.actions,
+.bar,
+.bar > span,
+.result,
+.copy,
+.result button,
+.outcomes span,
+.options {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.actions {
+  margin-top: 32px;
+  gap: 20px 26px;
+  flex-wrap: wrap;
+}
+.terminal,
+.report {
+  --pad: clamp(20px, 2.4vw, 35px);
+  border-radius: 22px;
+  box-shadow:
+    0 24px 55px -18px #16477843,
+    0 5px 10px #16477808;
+}
+.terminal {
+  color: #f2f7ff;
+  background: linear-gradient(125deg, #0c2443, #11335e);
+  border: 1px solid #17365d;
+}
+.terminal :focus-visible {
+  outline-color: #9bccff;
+  outline-offset: 2px;
+}
+.bar,
+.result {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.bar {
+  padding: 8px var(--pad);
+  font-weight: 550;
+}
+.terminal .bar {
+  border-bottom: 1px solid #ffffff26;
+}
+.copy,
+.manual button,
+.result button {
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--blue);
+  transition: color 180ms;
+}
+.terminal button {
+  color: #b3d9ff;
+}
+.copy:hover,
+.result button:hover,
+.manual button:hover,
+.inline:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.terminal button:hover {
+  color: white;
+}
+.command {
+  padding: 24px var(--pad) 28px;
+  white-space: pre-wrap;
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.85;
+}
+.command span {
+  user-select: none;
+  color: #b3d9ff;
+}
+.command b {
+  color: #94f3d8;
+}
+.command i {
+  font-style: normal;
+  color: #a3caff;
+}
+.manual {
+  flex: 1 0 100%;
+  display: flex;
+  gap: 16px;
+  margin-block: 8px;
+}
+.manual textarea {
+  min-width: 0;
+  flex: 1;
+  resize: vertical;
+  color: var(--ink);
+  padding: 10px;
+}
+.preview {
+  padding: 0 var(--pad) 10px;
+}
+.preview table {
+  width: 100%;
+  font-size: 15px;
+  border-collapse: collapse;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.preview caption {
+  text-align: left;
+  font-weight: 550;
+  margin-bottom: 8px;
+}
+.preview th,
+.preview td {
+  padding: 9px 0;
+  border-bottom: 1px solid #ffffff24;
+  font-weight: 480;
+}
+.preview thead {
+  color: #b3c9e2;
+  font-size: 13px;
+}
+.preview th:first-child {
+  text-align: left;
+}
+.changed {
+  color: #ffd7a0;
+}
+.match {
+  color: #94f3d8;
+}
+.result {
+  padding-top: 8px;
+  gap: 0 14px;
+}
+.result strong,
+.files strong,
+.outcomes strong,
+.tip strong {
+  font-weight: 600;
+}
+.detail,
+.tip,
+.outcomes p,
+.report p {
+  line-height: 1.6;
+  color: var(--muted);
+}
+.detail {
+  margin: 19px 0 11px;
+  max-width: 49ch;
+}
+.inline {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.split p code {
+  color: var(--ink);
+  font-size: 0.92em;
+}
+.files,
+.outcomes {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.files a,
+.outcomes li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-block: 19px;
+  border-bottom: 1px solid var(--line);
+}
+.files svg,
+.outcomes span {
+  color: var(--blue);
+}
+.files span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.files strong {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+  transition: color 180ms;
+}
+.files svg:last-child {
+  margin-left: auto;
+  transition: transform 220ms;
+}
+.files a:is(:hover, :focus-visible) svg:last-child {
+  transform: translateY(3px);
+}
+.files a:is(:hover, :focus-visible) strong {
+  color: var(--blue);
+}
+.tip {
+  margin-top: 22px;
+  font-size: 15px;
+}
+.tip strong,
+.outcomes strong {
+  color: var(--ink);
+}
+.outcomes {
+  margin: 30px 0;
+}
+.outcomes li {
+  align-items: start;
+}
+.outcomes span {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 74px;
+  padding-top: 2px;
+}
+.outcomes p,
+.report p {
+  font-size: 15px;
+  margin-top: 4px;
+}
+.report {
+  background: white;
+  box-shadow: 0 18px 44px -19px #16477827;
+  border: 1px solid var(--line);
+  overflow: clip;
+}
+.options {
+  padding: 4px var(--pad) 0;
+  gap: clamp(14px, 2vw, 34px);
+}
+.options button {
+  padding: 16px 0;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.options button:hover,
+.options button[aria-pressed="true"] {
+  color: var(--blue);
+}
+.options button[aria-pressed="true"] {
+  border-bottom-color: currentColor;
+}
+.report pre {
+  background: #f7faff;
+  color: #13428c;
+  font-size: 14px;
+  line-height: 1.52;
+  white-space: pre-wrap;
+  padding: 20px var(--pad);
+  min-height: calc(14lh + 40px);
+}
+.report p {
+  padding: 16px var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .preview td,
+  .report code {
+    animation: settle 310ms ease-out;
+  }
+  @keyframes settle {
+    from {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 930px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 680px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 8.5vw, 56px);
+  }
+  .command {
+    font-size: 15px;
+  }
+}
+@media (max-width: 520px) {
+  .split {
+    gap: 30px;
+  }
+  .actions {
+    margin-top: 24px;
+    gap: 18px;
+    font-size: 15px;
+  }
+  .terminal,
+  .report {
+    --pad: clamp(15px, 4.75vw, 24px);
+    border-radius: 16px;
+  }
+  .preview table,
+  .preview thead,
+  .bar,
+  .copy,
+  .result,
+  .result button,
+  .options button {
+    font-size: clamp(13px, 3.55vw, 15px);
+  }
+  .result {
+    padding-top: 14px;
+  }
+  .command,
+  .report pre {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .options {
+    justify-content: space-between;
+  }
+  .outcomes li {
+    gap: 8px;
+  }
+  .report pre {
+    min-height: 250px;
+  }
+}

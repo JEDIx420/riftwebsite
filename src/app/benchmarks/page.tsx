@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, Pause } from "lucide-react";
+import { ArrowDownRight, Check, ChevronDown, Pause } from "lucide-react";
 import { pageMeta } from "@/content/site";
+import { Metric } from "@/components/Metric";
 import { Closing } from "@/components/Section";
 import styles from "./tests.module.css";
 
@@ -28,8 +29,18 @@ const handoffs = [
   ["The reviewer met a shorter list of requirements", true],
 ] as const;
 
+const studies = [
+  ["agents", "AI handoffs"],
+  ["traces", "Messages"],
+  ["scale", "Trip records"],
+  ["migration", "Migration"],
+  ["billing", "Billing"],
+  ["accuracy", "Accuracy"],
+  ["memory", "Memory"],
+] as const;
+
 type StudyProps = {
-  id: string;
+  id: (typeof studies)[number][0];
   value: string;
   unit: string;
   title: string;
@@ -40,12 +51,12 @@ type StudyProps = {
 
 function Study({ id, value, unit, title, result, action, children }: StudyProps) {
   return (
-    <section className={styles.study} id={id} aria-labelledby={id + "-title"}>
+    <section className={styles.study} id={id} data-metric aria-labelledby={id + "-title"}>
       <div className={styles.metric}>
-        <span>{value}</span>
-        {unit}
+        <Metric value={value} />
+        <p>{unit}</p>
       </div>
-      <div>
+      <div data-reveal>
         <h2 id={id + "-title"}>{title}</h2>
         <p className={styles.result}>{result}</p>
         <details className={styles.details} open={id === "agents"}>
@@ -61,18 +72,28 @@ function Study({ id, value, unit, title, result, action, children }: StudyProps)
 }
 
 function Traces() {
+  const line = (i: number) =>
+    `M0 ${231 + 4 * i} C125 ${225 - 9 * i} 187 ${25 + 12 * i} 290 ${127 + 5 * i} S440 ${327 - 14 * i} 660 ${12 + 7 * i}`;
   return (
     <svg className={styles.traces} viewBox="0 0 640 320" fill="none" aria-hidden="true">
       {Array.from({ length: 21 }, (_, i) => (
         <path
           key={i}
-          d={`M0 ${231 + 4 * i} C125 ${225 - 9 * i} 187 ${25 + 12 * i} 290 ${127 + 5 * i} S440 ${327 - 14 * i} 660 ${12 + 7 * i}`}
+          d={line(i)}
           stroke="currentColor"
           strokeOpacity={i === 10 ? 0.8 : 0.16}
           strokeWidth={i === 10 ? 2 : 1}
         />
       ))}
-      <circle cx="290" cy="177" r="15" fill="currentColor" fillOpacity="0.12" />
+      <path
+        className={styles.signal}
+        d={line(10)}
+        pathLength="1"
+        stroke="currentColor"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <circle className={styles.ring} cx="290" cy="177" r="15" fill="currentColor" fillOpacity="0.12" />
       <circle cx="290" cy="177" r="6" fill="currentColor" stroke="white" strokeWidth="2" />
     </svg>
   );
@@ -97,6 +118,15 @@ export default function BenchmarksPage() {
           </div>
         </div>
         <div className="wrap">
+          <nav className={styles.index} aria-label="Jump to a test">
+            <span>Jump to <ArrowDownRight size={16} aria-hidden="true" /></span>
+            {studies.map(([id, title], i) => (
+              <a key={id} href={"#" + id}>
+                <span aria-hidden="true">0{i + 1}</span>
+                {title}
+              </a>
+            ))}
+          </nav>
           <Study
             id="agents"
             value="10/10"

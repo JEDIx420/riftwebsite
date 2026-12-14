@@ -9,7 +9,7 @@ export function EarlyAccess() {
   const { status, send, error } = useAccess();
   const success = status === "preview" || status === "sent";
   return (
-    <section id="early-access" className={styles.scene}>
+    <section data-chapter="" id="early-access" className={styles.scene}>
       <div className="wrap">
         <h2 className="heading">
           Be first to <em>run Rift.</em>

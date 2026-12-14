@@ -1,0 +1,61 @@
+.number {
+  display: inline-grid;
+  vertical-align: middle;
+  white-space: pre;
+  font-kerning: none;
+  line-height: 1.18;
+  transition: color 0.3s;
+}
+.value,
+.reel {
+  grid-area: 1/1;
+}
+.reel {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .value {
+    opacity: 0;
+  }
+  .reel {
+    display: flex;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .reel > span {
+    position: relative;
+    transition: transform 0.55s cubic-bezier(0.22, 0.72, 0.24, 1);
+  }
+  .reel > span::before,
+  .reel > span::after {
+    display: block;
+    content: attr(data-glyph);
+  }
+  .reel > span::after {
+    position: absolute;
+    top: 100%;
+  }
+  :global([data-metric]):is(:hover, :focus-visible, :focus-within) .reel > span {
+    transform: translateY(-100%);
+  }
+  @supports (animation-timeline: view()) {
+    .number {
+      animation: arrive linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+  }
+}
+:global([data-metric]):is(:hover, :focus-visible, :focus-within) .number {
+  color: var(--blue);
+}
+@keyframes arrive {
+  from {
+    opacity: 0.4;
+    translate: 0 0.3em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

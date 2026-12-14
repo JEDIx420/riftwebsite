@@ -1,0 +1,165 @@
+.sky {
+  background:
+    radial-gradient(ellipse at 82% 75%, #bbdcfa78, transparent 48%),
+    linear-gradient(140deg, #fcfeff, #e8f5ff);
+}
+.thesis,
+.focus {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 8%;
+}
+.thesis h1 {
+  font-size: clamp(60px, 6vw, 86px);
+}
+.thesis em,
+.focus em {
+  display: block;
+}
+.thesis h1 + p {
+  margin: 22px 0 30px;
+  max-width: 43ch;
+}
+.handoffs {
+  border: 1px solid #fff;
+  background: linear-gradient(160deg, #ffffffed, #ffffffba);
+  box-shadow:
+    0 24px 70px -26px #2058a341,
+    0 3px 14px #17457a08;
+  border-radius: 24px;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 42px);
+}
+.handoffs figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 20px;
+  letter-spacing: -0.035em;
+  font-weight: 580;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+.handoffs figcaption span {
+  font-weight: 450;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: -0.012em;
+}
+.flow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0;
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--muted);
+}
+.flow > svg {
+  width: 100%;
+  height: 184px;
+}
+.flow path {
+  stroke-dasharray: 1;
+  animation: draw 0.95s cubic-bezier(0.2, 0.64, 0.34, 1) both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.flow strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 42px;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-weight: 530;
+}
+.flow > div:first-child strong {
+  font-size: 54px;
+  color: var(--ink);
+}
+.outcomes {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 24px;
+}
+.outcomes div:first-child strong {
+  color: #086c5c;
+}
+.outcomes div:last-child strong {
+  color: var(--blue);
+}
+.handoffs p {
+  color: var(--muted);
+  font-size: 16px;
+}
+.handoffs a {
+  margin-top: 15px;
+  font-size: 15px;
+}
+.focus {
+  align-items: start;
+}
+.focus h2 {
+  position: sticky;
+  top: calc(var(--nav-height) + 7vh);
+}
+.focus h3 {
+  font-size: clamp(23px, 2vw, 28px);
+}
+.focus p {
+  margin: 15px 0 19px;
+}
+.focus > div > div + div {
+  padding-top: 38px;
+  margin-top: 38px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 990px) {
+  .thesis,
+  .focus {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+    max-width: 640px;
+  }
+  .thesis h1 {
+    font-size: clamp(48px, 9vw, 68px);
+  }
+  .focus h2 {
+    position: static;
+  }
+}
+@media (max-width: 520px) {
+  .handoffs {
+    padding: 22px 17px;
+    border-radius: 18px;
+  }
+  .handoffs figcaption {
+    display: grid;
+    gap: 3px;
+  }
+  .flow {
+    gap: 9px;
+    font-size: 12px;
+    margin-block: 10px;
+  }
+  .flow strong {
+    font-size: 34px;
+    gap: 5px;
+  }
+  .flow > div:first-child strong {
+    font-size: 40px;
+  }
+  .handoffs p {
+    font-size: 15px;
+  }
+}

@@ -18,7 +18,7 @@ export function CloudBill() {
   const [rate, setRate] = useState(20);
   const delta = (invoice * rate) / 100;
   return (
-    <div className={styles.bill}>
+    <div className={styles.bill} data-reading-break="">
       <div className={styles.prompt}>Did we get our cloud discount?</div>
       <div className={styles.response}>
         <div className={styles.brand}>

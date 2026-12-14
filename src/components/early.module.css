@@ -1,4 +1,8 @@
 .scene {
+  min-height: calc(100svh - var(--nav-height));
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
   text-align: center;
   background: #032057 url("/images/rift-dusk.webp") center bottom / cover;
   color: white;

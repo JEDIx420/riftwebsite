@@ -18,6 +18,111 @@ function check(ok, message) {
   if (!ok) errors.add(message);
 }
 
+const feeReport = JSON.parse(await readFile("public/examples/fee-comparison.json", "utf8"));
+
+async function checkWalkthrough(page, path) {
+  const main = page.getByRole("main");
+  const press = (name) => main.getByRole("button", { name, exact: true }).click();
+  const select = (name) => main.getByRole("radio", { name, exact: true }).check();
+
+  if (path.startsWith("/solutions/") && path !== "/solutions/") {
+    const records = main.getByRole("group", { name: "Inspect sample records" });
+    const heading = records.getByRole("heading");
+    const ids = (await main.locator("table tbody th").allTextContents()).map((id) =>
+      id.replace(/^#/, "Payment "),
+    );
+    let index = ids.indexOf(await heading.textContent());
+    assert.ok(index >= 0 && ids.length > 1, path + " review must start on a sample row");
+    for (const [action, delta] of [
+      ["Next check", 1],
+      ["Previous check", -1],
+    ]) {
+      // Include wrapping in both directions on every use case.
+      for (let i = 0; i < ids.length; i++) {
+        await press(action);
+        index = (index + delta + ids.length) % ids.length;
+        await records.getByRole("heading", { name: ids[index], exact: true }).waitFor();
+      }
+    }
+  }
+
+  if (path === "/product/") {
+    const rule = main.locator("#agents");
+    for (const [factor, matches] of [
+      [10, 1],
+      [100, 2],
+    ]) {
+      await press("Divide by " + factor);
+      await rule
+        .getByRole("status")
+        .filter({ hasText: matches + " of 3" })
+        .waitFor();
+      assert.equal(await rule.getByRole("img", { name: "Matches rule" }).count(), matches);
+    }
+  }
+
+  if (path === "/security/") {
+    const preview = main.locator("#agent-access [aria-live] p");
+    await select("One exception");
+    await preview.filter({ hasText: /103.*\$441/ }).waitFor();
+    await select("No AI");
+    await preview.filter({ hasText: /Nothing shared/ }).waitFor();
+    assert.doesNotMatch(await preview.textContent(), /\d|\$/);
+    await select("Summary");
+    await preview.filter({ hasText: /3 orders/ }).waitFor();
+    assert.doesNotMatch(await preview.textContent(), /103|\$/);
+  }
+
+  if (path === "/licensing/") {
+    const choice = main.locator("[aria-live]");
+    for (const [label, destination] of [
+      ["Deploy in production", "/contact/?intent=general"],
+      ["Check an earlier release", "#earlier-releases"],
+      ["Test Rift with my team", "/contact/?intent=evaluation"],
+    ]) {
+      await select(label);
+      const href = await choice.getByRole("link").getAttribute("href");
+      assert.equal(new URL(href, page.url()).href, new URL(destination, page.url()).href);
+    }
+  }
+
+  if (path === "/developers/") {
+    // Exercise the manual fallback without touching the system clipboard.
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", { value: undefined });
+    });
+    const manualCopy = async (name) => {
+      await press(name);
+      const text = await main
+        .getByRole("textbox", { name: "Select and copy the code" })
+        .inputValue();
+      await press("Done");
+      return text;
+    };
+    await press("Compare file to itself");
+    await main.getByText(/All match.*Exit 0/).waitFor();
+    assert.match(await manualCopy("Copy command"), /processor\.csv processor\.csv/);
+    await press("Compare with bank");
+    await main.getByText(/2 differences.*Exit 1/).waitFor();
+    const command = await manualCopy("Copy command");
+    assert.match(command, /processor\.csv bank\.csv/);
+    assert.equal(await manualCopy("Copy comparison command"), command);
+    for (const [name, field] of [
+      ["Summary", "summary"],
+      ["Changes", "discrepancies"],
+    ]) {
+      await press(name);
+      const json = await manualCopy("Copy JSON");
+      assert.equal(await main.locator("#report pre").textContent(), json);
+      assert.deepEqual(JSON.parse(json), { [field]: feeReport[field] });
+    }
+    await press("Python");
+    const script = await manualCopy("Copy script");
+    assert.equal(await main.locator("#report pre").textContent(), script);
+    assert.match(script, /SystemExit\(run\.returncode\)/);
+  }
+}
+
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome" });
 try {
   async function crawl(width) {
@@ -59,9 +164,12 @@ try {
       if ((path.startsWith("/solutions/") && path !== "/solutions/") || path === "/product/") {
         await page.getByRole("button", { name: "Compare records" }).click();
         await page
-          .getByText(path === "/solutions/payments/" ? "2 items need review" : "1 item needs review")
+          .getByText(
+            path === "/solutions/payments/" ? "2 items need review" : "1 item needs review",
+          )
           .waitFor();
       }
+      await checkWalkthrough(page, path);
       if (path === "/benchmarks/" || path === "/product/") {
         await page
           .locator("details")
@@ -76,7 +184,11 @@ try {
         const result = await window.axe.run();
         return result.violations.map(
           (v) =>
-            v.id + " " + v.nodes[0]?.target.join(" ") + " " + v.nodes[0]?.failureSummary?.slice(0, 190),
+            v.id +
+            " " +
+            v.nodes[0]?.target.join(" ") +
+            " " +
+            v.nodes[0]?.failureSummary?.slice(0, 190),
         );
       });
       for (const v of violations) check(false, path + " @" + width + " " + v);
@@ -96,7 +208,10 @@ try {
     if (hash) check(fragments.get(pathname)?.includes(hash.slice(1)), "Missing fragment " + href);
   }
   console.log("Checked " + hrefs.size + " distinct local links.");
-  const p = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const p = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: "reduce",
+  });
   p.setDefaultTimeout(4800);
   await p.goto(local + "/");
   const button = (name) => p.getByRole("button", { name, exact: true });
@@ -117,7 +232,88 @@ try {
     }
   }
   await checkReducedMotion();
+  // Leave ordinary scrolling available for readers who request reduced motion.
+  await p.mouse.wheel(0, 97);
+  await p.waitForFunction(() => window.scrollY > 0 && window.scrollY < 130);
+  await p.evaluate(() => scrollTo(0, 0));
+  for (const [width, height] of [
+    [320, 568],
+    [375, 667],
+    [390, 844],
+    [430, 932],
+    [568, 320],
+    [844, 390],
+    [768, 1024],
+    [1024, 1366],
+    [960, 600],
+    [1024, 600],
+    [1100, 690],
+    [1366, 768],
+    [1920, 1080],
+    [2560, 1080],
+    [1440, 900],
+  ]) {
+    await p.setViewportSize({ width, height });
+    const geometry = await p.evaluate(async () => {
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const hero = document.querySelector("main > section");
+      const actions = hero.querySelectorAll("a.button");
+      return {
+        height: hero.offsetHeight,
+        start: document.querySelector("#how-it-works").offsetTop,
+        end: actions[actions.length - 1].getBoundingClientRect().bottom,
+        fits: [...document.querySelectorAll("a[data-metric]")].every(
+          (link) => link.scrollWidth <= link.clientWidth + 1,
+        ),
+      };
+    });
+    assert.equal(geometry.height, height, "Hero height at " + width + "×" + height);
+    assert.equal(geometry.start, height, "Metrics should start below the fold");
+    assert.ok(geometry.end < height, "Hero action outside viewport at " + width);
+    assert.ok(geometry.fits, "Metric extends beyond its link at " + width);
+  }
   await p.emulateMedia({ reducedMotion: "no-preference" });
+  await p.mouse.move(600, 370);
+  await p.mouse.wheel(0, 100);
+  const atMetrics = () =>
+    Math.abs(
+      document.querySelector("#how-it-works").getBoundingClientRect().top -
+        document.querySelector("header").offsetHeight,
+    ) < 1;
+  await p.waitForFunction(atMetrics);
+  const metrics = p.locator("#how-it-works [data-metric]");
+  assert.equal(await metrics.count(), 4);
+  for (const metric of await metrics.all()) {
+    await metric.hover();
+    await p.waitForFunction(() => {
+      const glyph = document.querySelector("[data-metric]:hover [data-glyph]");
+      return glyph && getComputedStyle(glyph).transform !== "none";
+    });
+  }
+  await p.mouse.wheel(0, -100);
+  await p.waitForFunction(() => window.scrollY === 0);
+  const phone = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  phone.setDefaultTimeout(4800);
+  await phone.goto(local);
+  await phone.waitForSelector("canvas[data-running]");
+  const touch = await phone.context().newCDPSession(phone);
+  const finger = (type, y) =>
+    touch.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints: y ? [{ x: 118, y }] : [],
+    });
+  await finger("touchStart", 645);
+  for (const y of [610, 555, 490, 405]) await finger("touchMove", y);
+  await finger("touchEnd");
+  await phone.waitForFunction(atMetrics);
+  await phone.close();
+  console.log(
+    "Checked the hero at 15 screen sizes, wheel and touch navigation, reduced motion and four animated metrics.",
+  );
   const nextFrames = () =>
     p.evaluate(
       () =>

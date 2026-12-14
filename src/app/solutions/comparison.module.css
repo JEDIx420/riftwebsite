@@ -1,0 +1,88 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 30%, #cfe5ff, transparent 48%),
+    linear-gradient(155deg, #fcfdff 12%, #eef7ff 80%, #e0f0ff);
+  border-bottom: 1px solid #d7e7f7;
+}
+.contours {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #6298db;
+  pointer-events: none;
+  opacity: 0.46;
+  mask-image: linear-gradient(115deg, transparent 20%, #0003 44%, #000 76%);
+}
+.inner {
+  display: grid;
+  align-items: center;
+  gap: clamp(32px, 6vw, 92px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  padding-block: clamp(76px, 8.2vw, 132px);
+}
+.intro h1 {
+  font-size: clamp(44px, 4.6vw, 67px);
+  line-height: 1.065;
+}
+.intro p {
+  max-width: 31em;
+  margin-block: 22px 28px;
+  color: #3b5671;
+}
+.demo {
+  position: relative;
+  box-shadow: 0 34px 44px -34px #1c5da343;
+  border-radius: 22px;
+}
+.demo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  transform: rotate(3.5deg) translate(1.4%, -1%);
+  background: #ffffff7a;
+  box-shadow: 0 10px 24px #104a8609;
+  border: 1px solid white;
+  border-radius: inherit;
+  transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .demo:hover::before {
+    transform: rotate(1deg) translate(0.8%, -0.5%);
+  }
+}
+@media (max-width: 950px) {
+  .inner {
+    max-width: 680px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    padding-block: clamp(48px, 8vw, 76px) clamp(58px, 9vw, 96px);
+  }
+  .intro h1 {
+    font-size: clamp(36px, 10.5vw, 60px);
+  }
+  .hero {
+    background: linear-gradient(165deg, #fcfdff 8%, #e5f3ff 60%, #d9ebff);
+  }
+  .contours {
+    mask-image: linear-gradient(transparent 31%, #000 78%);
+  }
+  .demo::before {
+    transform: rotate(2deg) translateY(-1%);
+  }
+}
+@media (max-width: 480px) {
+  .inner {
+    gap: 34px;
+  }
+  .intro p {
+    margin-block: 17px 20px;
+  }
+  .demo {
+    overflow-wrap: anywhere;
+  }
+}

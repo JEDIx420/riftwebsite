@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { Closing } from "@/components/Section";
-import { Comparison } from "@/components/Example";
+import { ComparisonHero } from "../solutions/ComparisonHero";
+import { RuleCheck } from "./RuleCheck";
 import { pageMeta } from "@/content/site";
 import { useCases } from "@/content/useCases";
 import styles from "./product.module.css";
@@ -44,126 +45,111 @@ const questions = [
 ];
 
 export default function ProductPage() {
+  const sample = useCases.find((item) => item.slug === "data-engineering")!;
   return (
     <>
-      <div className="fade">
-        <section className="wrap section side-by-side">
-          <div>
-            <h1>
-              Two systems.
-              <br /> One <em>clear answer.</em>
-            </h1>
-            <p className="lead">
-              Imagine moving a price list from cents to dollars. Every number looks different. Rift can
-              test the conversion across the entire list and tell you which prices still look wrong.
-            </p>
-            <Link href="/contact/" className="button">
-              Get early access <ArrowRight size={18} />
-            </Link>
-          </div>
-          <Comparison item={useCases.find((c) => c.slug === "data-engineering")!} />
-        </section>
-      </div>
-      <section className="wrap process">
-        <h2 className="heading">
-          From two files to <em>one exception.</em>
-        </h2>
-        <ol className="steps">
-          <li>
-            <span>01</span>
-            <h3>Match the records</h3>
-            <p>
-              Give Rift two exports. A shared field like an order ID pairs the rows, even when they
-              arrive in different orders.
-            </p>
-          </li>
-          <li>
-            <span>02</span>
-            <h3>Test the explanation</h3>
-            <p>
-              Rift can look for a pattern or check a rule you supply. Here, dividing each price by 100
-              explains two of the three changes.
-            </p>
-          </li>
-          <li>
-            <span>03</span>
-            <h3>Review what’s left</h3>
-            <p>
-              Order 103 shows $490 instead of $49. Send the ID and the two values to the team responsible
-              for the migration.
-            </p>
-          </li>
-        </ol>
+      <ComparisonHero item={sample}>
+        <h1>
+          Two systems.
+          <br /> One <em>clear answer.</em>
+        </h1>
+        <p className="lead">
+          You move a price list from cents to dollars. Every number changes. Rift matches the orders
+          by ID and shows you which prices the conversion can’t explain.
+        </p>
+        <div className={styles.actions}>
+          <Link href="/contact/" className="button">
+            Get early access <ArrowRight size={18} />
+          </Link>
+          <a className="text-link" href="#agents">
+            See how AI helps <ArrowDown size={17} />
+          </a>
+        </div>
+      </ComparisonHero>
+
+      <section className={"wrap section " + styles.investigation} id="agents">
+        <div>
+          <h2 className="heading">
+            The agent proposes. <em>Rift checks.</em>
+          </h2>
+          <p className="lead">
+            We’re pairing Rift with a local AI model that can investigate a question like “Can we
+            switch to the new price list?”
+          </p>
+          <p className="lead">
+            The agent would spot the change in units, propose dividing by 100 and ask Rift to check
+            every order. Then it could draft a review note with the exact price difference.
+          </p>
+          <p className={styles.challenge}>
+            Try dividing by 10 instead. A rule can fit one order perfectly and still fail the rest.
+          </p>
+        </div>
+        <RuleCheck rows={sample.rows} />
       </section>
-      <section className="soft" id="agents">
-        <div className="wrap section side-by-side">
+
+      <section className="soft">
+        <div className={"wrap section " + styles.local} data-reveal>
           <div>
             <h2 className="heading">
-              Agentic reconciliation <em>on your terms.</em>
+              A local AI agent <em>on your servers.</em>
             </h2>
             <p className="lead">
-              An agent can run a comparison, suggest a reason for the differences and ask Rift to verify
-              it. Rift checks every record against the rule and returns the exceptions.
+              We plan to bundle Rift with models ranging from 1 to 10 billion parameters. Choose a
+              model that fits your hardware and decide which records it can read.
             </p>
-            <p className="lead">
-              We’re bundling Rift with a local model that runs inside your network. The agent can
-              investigate on its own, and your team keeps control of approvals.
-            </p>
-            <Link href="/developers/" className="text-link">
-              Try the developer example <ArrowRight size={17} />
+            <Link className="text-link" href="/benchmarks/#agents">
+              See the local model pilot <ArrowRight size={17} />
             </Link>
           </div>
-          <div className={styles.conversation}>
-            <span>Example workflow · Order migration</span>
-            <div>
-              <b>Team</b>
-              <p>Can we switch to the new price list?</p>
-            </div>
-            <div>
-              <b>AI agent</b>
-              <p>
-                These amounts look like cents converted to dollars. I’ll check that against all three
-                orders.
-              </p>
-            </div>
-            <div>
-              <b>Rift</b>
-              <p>Two prices follow the rule. Order 103 is $441 higher than expected.</p>
-            </div>
-            <div>
-              <b>AI agent</b>
-              <p>I’d hold the switch until the team checks order 103.</p>
-            </div>
+          <div className={styles.tasks}>
+            {[
+              [
+                "agent-migrations",
+                "Before a campaign",
+                "Check whether an agent lost any customer opt-outs during an import.",
+              ],
+              [
+                "cloud",
+                "When a bill arrives",
+                "Trace a missing discount to the service and rate behind the overcharge.",
+              ],
+              [
+                "cybersecurity",
+                "After a team transfer",
+                "Find a permission that outlived an approval and flag it for the app owner.",
+              ],
+            ].map(([slug, title, task]) => (
+              <Link key={slug} href={`/solutions/${slug}/`}>
+                <h3>{title}</h3>
+                <p>{task}</p>
+                <ArrowUpRight size={22} />
+              </Link>
+            ))}
           </div>
         </div>
       </section>
-      <section className="wrap section side-by-side">
+
+      <section className={"wrap section " + styles.questions}>
         <div>
           <h2 className="heading">
             A few practical <em>questions.</em>
           </h2>
-          <p className="lead">
-            Run Rift where your data lives. Keep your existing systems and approval process.
-          </p>
-          <Link href="/security/" className="text-link">
-            How data stays in your control <ArrowRight size={17} />
-          </Link>
-          <p className="lead">
-            Planning a local deployment? Read{" "}
+          <div className={styles.guides}>
+            <Link href="/developers/" className="text-link">
+              Try the developer example <ArrowRight size={17} />
+            </Link>
+            <Link href="/security/" className="text-link">
+              Explore data controls <ArrowRight size={17} />
+            </Link>
             <a
-              className={styles.guide}
+              className="text-link"
               href="https://eagleeyesystems.in/blog/private-ai-infrastructure-enterprise-architecture-guide"
             >
-              Eagle Eye’s private AI architecture guide
-            </a>{" "}
-            or{" "}
-            <Link className={styles.guide} href="/benchmarks/#agents">
-              see our local model pilot
-            </Link>
-            .
-          </p>
+              Eagle Eye’s private AI architecture guide <ArrowUpRight size={17} />
+            </a>
+          </div>
         </div>
-        <div className={styles.faq}>
+        <div className={styles.faq} data-reveal>
           {questions.map(([question, answer]) => (
             <details key={question}>
               <summary>

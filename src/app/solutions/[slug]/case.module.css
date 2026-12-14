@@ -1,0 +1,233 @@
+.back:is(:hover, :focus-visible) svg {
+  transform: translateX(-4px);
+}
+.workflow,
+.agent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(50px, 8vw, 120px);
+  align-items: start;
+}
+.method ol {
+  margin-top: clamp(34px, 3vw, 48px);
+  list-style: none;
+}
+.method li {
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 16px;
+}
+.method li + li {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.method span {
+  font: italic 430 31px/1 var(--serif);
+  color: var(--blue);
+  letter-spacing: -0.05em;
+  transition: transform 250ms ease;
+}
+.method li:hover span {
+  transform: translateY(-2px);
+}
+.method p,
+.evidence > p,
+.prompt p {
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.65;
+}
+.evidence > p:first-of-type {
+  color: var(--ink);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+  margin-top: 26px;
+}
+.review {
+  padding: clamp(22px, 2.7vw, 38px);
+  background:
+    radial-gradient(ellipse at 96% 0%, #225589, transparent 68%),
+    linear-gradient(130deg, #14365c, #0a203d);
+  color: white;
+  border-radius: 22px;
+  box-shadow: 0 22px 50px -32px #14365c80;
+}
+.controls,
+.controls div,
+.controls button,
+.match,
+.flag {
+  display: flex;
+  align-items: center;
+}
+.controls {
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: -6px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #d6edff40;
+}
+.controls p {
+  font-weight: 520;
+}
+.controls div {
+  gap: 6px;
+}
+.controls span {
+  color: #d3e5ff;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.controls button {
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 170ms;
+}
+.controls button:is(:hover, :focus-visible) {
+  background: #ffffff26;
+  outline-color: #bcd8ff;
+  outline-offset: 1px;
+}
+.line {
+  margin-block: 25px 22px;
+}
+.line h3 {
+  font-weight: 500;
+  font-size: clamp(23px, 2vw, 28px);
+}
+.line dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.line dt {
+  color: #bfd2ec;
+  font-size: 14px;
+}
+.line dd {
+  margin-top: 7px;
+  font-size: clamp(20px, 2.3vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.043em;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.flag,
+.match {
+  font-size: 15px;
+  font-weight: 540;
+  color: #ffcf91;
+  gap: 9px;
+}
+.match {
+  color: #99eccb;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .line {
+    animation: inspect 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes inspect {
+  from {
+    opacity: 0.25;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.agent {
+  align-items: center;
+}
+.agent > div:first-child p {
+  max-width: 26em;
+  margin-block: 20px 25px;
+}
+.prompt {
+  padding-left: clamp(32px, 4.5vw, 72px);
+  border-left: 1px solid #b4cce2;
+}
+.prompt blockquote {
+  color: var(--blue);
+  font: italic 430 clamp(30px, 3vw, 42px) / 1.12 var(--serif);
+  letter-spacing: -0.031em;
+  text-wrap: balance;
+}
+.prompt p {
+  color: #37536f;
+  margin-top: 20px;
+  font-size: clamp(16px, 1.3vw, 18px);
+}
+.reading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 44px;
+  padding-block: 32px;
+}
+@media (max-width: 950px) {
+  .workflow,
+  .agent,
+  .reading {
+    max-width: 680px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+  .method li {
+    gap: 9px;
+    grid-template-columns: 36px 1fr;
+  }
+  .method li + li {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+  .method h3 {
+    font-size: 21px;
+  }
+  .reading {
+    gap: 17px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .prompt {
+    border: none;
+    border-top: 1px solid #b4cce2;
+    padding: 32px 0 0;
+  }
+  .line dd {
+    font-size: clamp(19px, 5.8vw, 32px);
+  }
+}
+@media (max-width: 425px) {
+  .review {
+    padding: 20px 16px;
+  }
+  .controls {
+    font-size: 14px;
+    gap: 0;
+  }
+  .controls div {
+    gap: 0;
+  }
+  .line dl {
+    gap: 8px;
+  }
+  .method span {
+    font-size: 27px;
+  }
+  .method p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .line dd {
+    font-size: 17px;
+  }
+}

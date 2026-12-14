@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MessagesSquare } from "lucide-react";
-import { caseIcons } from "./NavigationLinks";
-import { useCases } from "@/content/useCases";
+import { ArrowRight } from "lucide-react";
 
 export function Closing({
   title = "What would you like to check?",
@@ -19,33 +17,5 @@ export function Closing({
         </Link>
       </div>
     </section>
-  );
-}
-
-export function CaseGrid({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
-  return (
-    <div className="case-grid">
-      {useCases.map(({ slug, title, summary }) => {
-        const Icon = caseIcons[slug];
-        return (
-          <Link key={slug} href={"/solutions/" + slug + "/"} className="case-tile">
-            <span className="case-icon">
-              <Icon size={24} strokeWidth={1.7} />
-              <ArrowRight size={18} />
-            </span>
-            <Heading>{title}</Heading>
-            <p>{summary}</p>
-          </Link>
-        );
-      })}
-      <Link href="/contact/?intent=general" className="case-tile soft">
-        <span className="case-icon">
-          <MessagesSquare size={24} strokeWidth={1.7} />
-          <ArrowRight size={18} />
-        </span>
-        <Heading>Another workflow?</Heading>
-        <p>Tell us where your records disagree and which decisions depend on them.</p>
-      </Link>
-    </div>
   );
 }

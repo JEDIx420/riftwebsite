@@ -35,13 +35,26 @@ export function Navbar() {
   };
 
   useEffect(() => {
+    const header = container.current!;
+    const update = () => {
+      if (header.hasAttribute("data-raised") !== window.scrollY > 12)
+        header.toggleAttribute("data-raised", window.scrollY > 12);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
     const outside = (event: Event) => {
       if (!container.current?.contains(event.target as Node)) close();
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       if (panel) {
-        container.current?.querySelector<HTMLButtonElement>(".nav-link[aria-expanded=true]")?.focus();
+        container.current
+          ?.querySelector<HTMLButtonElement>(".nav-link[aria-expanded=true]")
+          ?.focus();
         setPanel("");
       } else if (open) {
         toggle.current?.focus();
@@ -100,6 +113,11 @@ export function Navbar() {
                 <button
                   type="button"
                   className="nav-link"
+                  data-current={
+                    items?.some(({ href }) => path.startsWith(href)) ||
+                    (label === "Use cases" && path === "/solutions/") ||
+                    undefined
+                  }
                   aria-expanded={panel === label}
                   aria-controls={"popup-" + i}
                   onClick={() => setPanel(panel === label ? "" : label)}
@@ -110,14 +128,31 @@ export function Navbar() {
                 <div
                   id={"popup-" + i}
                   hidden={panel !== label}
-                  className={"menu-panel" + (i === 1 ? " cases-panel" : "")}
+                  className={
+                    "menu-panel" +
+                    (i === 1 ? " cases-panel" : items === resources ? " resource-panel" : "")
+                  }
                 >
-                  {items?.map(({ href: url, icon: Icon, title }) => (
-                    <Link href={url} key={title}>
-                      <Icon size={18} />
-                      {title}
-                    </Link>
-                  ))}
+                  {items?.map(({ href: url, icon: Icon, title }) => {
+                    const item = (
+                      <Link key={url} href={url}>
+                        <Icon size={18} />
+                        {title}
+                      </Link>
+                    );
+                    if (url !== "/developers/") return item;
+                    return (
+                      <div key={url}>
+                        {item}
+                        <Link href="/developers/#files">
+                          Sample files &amp; schema <ArrowRight size={15} />
+                        </Link>
+                        <Link href="/developers/#report">
+                          JSON &amp; Python examples <ArrowRight size={15} />
+                        </Link>
+                      </div>
+                    );
+                  })}
                   {i === 1 && (
                     <Link className="view-all" href="/solutions/">
                       All use cases <ArrowRight size={17} />

@@ -1,6 +1,17 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Database,
+  FileCheck2,
+  FolderLock,
+  Plus,
+} from "lucide-react";
 import { email, pageMeta } from "@/content/site";
+import { AgentAccess } from "./AgentAccess";
+import { Shield } from "./Shield";
+import styles from "./security.module.css";
 
 export const metadata = pageMeta(
   "/security/",
@@ -8,52 +19,91 @@ export const metadata = pageMeta(
   "See how Rift uses read-only sources, local processing and separate reports, and which controls stay with your team.",
 );
 
+const checks = [
+  {
+    icon: Database,
+    title: "Limit access to the source",
+    text: "Start with approved exports or a read-only database account. Choose which fields Rift compares. Keep permission to change a price, issue a refund or update an account in the original system.",
+  },
+  {
+    icon: FolderLock,
+    title: "Protect files and reports",
+    text: "Large comparisons can use temporary files. Reports and temporary files can contain identifiers and business values. The optional scheduled worker also writes job status and history to a separate database. Apply your access, backup and retention policies to each location.",
+  },
+  {
+    icon: FileCheck2,
+    title: "Keep an approval record",
+    text: "Compare a report’s fingerprint with a trusted copy to check for changes. A fingerprint alone cannot tell you who approved a correction. Record that decision in your existing review system.",
+  },
+];
+
 export default function SecurityPage() {
   return (
-    <article className="wrap prose">
-      <h1>
-        Run checks where your <em>data lives.</em>
-      </h1>
-      <p className="lead">
-        Rift can run on your infrastructure. You choose what it reads, where it writes reports, and who
-        gets to see the results.
-      </p>
-      <h2>Read the source without changing it</h2>
-      <p>
-        Start with approved exports or a read-only database account. Rift compares the records you
-        specify. Your source systems keep control over changes, refunds and approvals.
-      </p>
-      <h2>Separate reports from source data</h2>
-      <p>
-        Large comparisons can use temporary files. The optional scheduled worker also writes job status
-        and history to a separate database. Both temporary files and results can contain business
-        identifiers or values. Keep them in controlled storage and apply your access and retention
-        policies.
-      </p>
-      <h2>Decide what the agent can see</h2>
-      <p>
-        A comparison can run without an AI model. For an agent workflow, you can pass a summary and
-        selected differences to an approved agent. We’re building an option to run that agent locally
-        with a model sized for your hardware. Your team decides which records it can read. See{" "}
-        <a href="https://eagleeyesystems.in/solutions/private-ai-infrastructure">
-          how Eagle Eye sets up private AI infrastructure
-        </a>
-        .
-      </p>
-      <h2>Review the evidence</h2>
-      <p>
-        Recorded fingerprints help detect changes when you compare them with a trusted copy. A
-        fingerprint alone cannot verify who approved an action. Keep the approval record in your existing
-        review system.
-      </p>
-      <h2>Discuss your environment</h2>
-      <p>
-        For deployment questions or to report a concern, contact <a href={"mailto:" + email}>{email}</a>.
-        Describe the issue without sharing credentials or customer data.
-      </p>
-      <Link className="button" href="/contact/?intent=evaluation">
-        Request an evaluation <ArrowRight size={18} />
-      </Link>
-    </article>
+    <>
+      <section className={styles.sky}>
+        <div className={"wrap " + styles.split}>
+          <div>
+            <h1>
+              Run Rift where <em>your data lives.</em>
+            </h1>
+            <p className="lead">
+              Compare records on your own infrastructure. You control what Rift reads, where reports
+              go and who can act on the results.
+            </p>
+            <a href="#agent-access" className="button">
+              Explore AI access <ArrowDown size={18} />
+            </a>
+          </div>
+          <Shield />
+        </div>
+      </section>
+
+      <AgentAccess />
+
+      <section className="soft">
+        <div className={"wrap section " + styles.split}>
+          <div>
+            <h2 className="heading">
+              Before your <em>first run.</em>
+            </h2>
+            <p className="lead">
+              We’re building a local AI option that can investigate differences on your servers.
+              Even with a local model, your team sets the access rules and approves changes.
+            </p>
+            <a
+              className="text-link"
+              href="https://eagleeyesystems.in/solutions/private-ai-infrastructure"
+            >
+              Explore Eagle Eye’s private AI infrastructure <ArrowUpRight size={18} />
+            </a>
+          </div>
+          <div className={styles.checks} data-reveal>
+            {checks.map(({ icon: Icon, title, text }, index) => (
+              <details key={title} open={index === 0}>
+                <summary>
+                  <Icon size={22} strokeWidth={1.65} />
+                  {title}
+                  <Plus size={20} />
+                </summary>
+                <p>{text}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={"wrap " + styles.contact} data-reveal>
+        <div>
+          <h2>Talk to us about security.</h2>
+          <p>
+            To raise a concern, email <a href={"mailto:" + email}>{email}</a>. Please leave out
+            credentials and customer data.
+          </p>
+        </div>
+        <Link className="button" href="/contact/?intent=evaluation">
+          Request an evaluation <ArrowRight size={18} />
+        </Link>
+      </section>
+    </>
   );
 }

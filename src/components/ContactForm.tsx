@@ -32,24 +32,41 @@ function ContactRequest({ initial }: { initial: string }) {
   const [interest, setInterest] = useState(initial);
   const { status, error, send, reset } = useAccess();
   const general = interest === interests.general || interest === interests.investor;
+  const selected = useCases.find((item) => item.title === interest);
   const title =
+    interest === interests.investor ? (
+      <>
+        Investor <em>enquiries</em>
+      </>
+    ) : general ? (
+      <>
+        Talk to <em>the team</em>
+      </>
+    ) : interest === interests.evaluation ? (
+      <>
+        Evaluate <em>Rift</em>
+      </>
+    ) : (
+      <>
+        Get <em>early access</em>
+      </>
+    );
+  const intro =
     interest === interests.investor
-      ? "Investor enquiries"
+      ? "Request a briefing on the agent handoff pilot, the results of our migration tests and our plans for local AI."
       : general
-        ? "Talk to the team"
+        ? "Have a question about Rift or our work at Eagle Eye? Tell us what you’d like to discuss."
         : interest === interests.evaluation
-          ? "Evaluate Rift"
-          : "Get early access";
+          ? "Tell us which two systems you want to compare and what a successful test would prove. We’ll help you plan a private evaluation."
+          : selected
+            ? selected.summary + " Tell us what you’d like to try first."
+            : "We’re preparing Rift for early access. Tell us what you’d like to check and we’ll be in touch as invitations open.";
   return (
     <div className={styles.back}>
       <div className={"wrap " + styles.content}>
         <div>
           <h1>{title}</h1>
-          <p className="lead">
-            {general
-              ? "Have a question about Rift or our work at Eagle Eye? Tell us what you’d like to discuss."
-              : "We’re preparing Rift for early access. Tell us what you’d like to check and we’ll be in touch as invitations open."}
-          </p>
+          <p className="lead">{intro}</p>
           <a className="text-link" href={"mailto:" + email}>
             <Mail size={18} />
             {email}
@@ -88,7 +105,11 @@ function ContactRequest({ initial }: { initial: string }) {
               </label>
               <label>
                 What are you interested in?
-                <select name="interest" value={interest} onChange={(e) => setInterest(e.target.value)}>
+                <select
+                  name="interest"
+                  value={interest}
+                  onChange={(e) => setInterest(e.target.value)}
+                >
                   {topics.map((topic) => (
                     <option key={topic}>{topic}</option>
                   ))}
@@ -108,7 +129,8 @@ function ContactRequest({ initial }: { initial: string }) {
                 />
               </label>
               <p>
-                Please leave out sensitive data. See our <Link href="/privacy/">privacy policy</Link>.
+                Please leave out sensitive data. See our{" "}
+                <Link href="/privacy/">privacy policy</Link>.
               </p>
               {error && (
                 <p className={styles.error} role="alert">
