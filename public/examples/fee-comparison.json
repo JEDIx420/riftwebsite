@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "total_source": 3,
+    "total_target": 3,
+    "matching": 1,
+    "modified": 2,
+    "deleted": 0,
+    "inserted": 0
+  },
+  "coverage": {
+    "source_schema": {
+      "fields": [
+        {
+          "name": "payment_id",
+          "data_type": "utf8",
+          "nullable": false
+        },
+        {
+          "name": "fee_usd",
+          "data_type": {
+            "decimal128": {
+              "precision": 18,
+              "scale": 2
+            }
+          },
+          "nullable": false
+        }
+      ]
+    },
+    "target_schema": {
+      "fields": [
+        {
+          "name": "payment_id",
+          "data_type": "utf8",
+          "nullable": false
+        },
+        {
+          "name": "fee_usd",
+          "data_type": {
+            "decimal128": {
+              "precision": 18,
+              "scale": 2
+            }
+          },
+          "nullable": false
+        }
+      ]
+    },
+    "comparison_schema": {
+      "fields": [
+        {
+          "name": "payment_id",
+          "data_type": "utf8",
+          "nullable": false
+        },
+        {
+          "name": "fee_usd",
+          "data_type": {
+            "decimal128": {
+              "precision": 18,
+              "scale": 2
+            }
+          },
+          "nullable": false
+        }
+      ]
+    },
+    "included_fields": [
+      "payment_id",
+      "fee_usd"
+    ],
+    "excluded_source_fields": [],
+    "excluded_target_fields": [],
+    "unmapped_fields": [],
+    "compatibility_outcome": "identical",
+    "completeness": "full_coverage",
+    "complete_match_justified": false,
+    "source_observation": {
+      "status": "verified",
+      "fields": [
+        "fee_usd",
+        "payment_id"
+      ],
+      "row_count": 3
+    },
+    "target_observation": {
+      "status": "verified",
+      "fields": [
+        "fee_usd",
+        "payment_id"
+      ],
+      "row_count": 3
+    }
+  },
+  "discrepancies": [
+    {
+      "key": {
+        "payment_id": "01"
+      },
+      "change_type": "MODIFIED",
+      "differing_columns": [
+        "fee_usd"
+      ]
+    },
+    {
+      "key": {
+        "payment_id": "02"
+      },
+      "change_type": "MODIFIED",
+      "differing_columns": [
+        "fee_usd"
+      ]
+    }
+  ],
+  "total_discrepancies": 2,
+  "displayed_discrepancies": 2
+}

@@ -1,0 +1,114 @@
+.bill {
+  position: relative;
+  isolation: isolate;
+  padding: 8px 0 12px;
+}
+.bill::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12% -8%;
+  background: radial-gradient(ellipse, #b0d9ff 0%, #c2e4ff80 45%, transparent 70%);
+}
+.prompt {
+  margin: 0 0 20px auto;
+  width: fit-content;
+  padding: 13px 22px;
+  border-radius: 23px 23px 6px 23px;
+  background: #1555df;
+  color: white;
+  font-size: clamp(15px, 1.22vw, 18px);
+}
+.response {
+  background: white;
+  width: 94%;
+  border-radius: 6px 24px 24px;
+  padding: clamp(20px, 2.1vw, 32px);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 40px -14px #16459222;
+}
+.brand,
+.response dl > div,
+.response label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+}
+.brand svg {
+  width: 27px;
+  height: 26px;
+}
+.brand span {
+  margin-left: auto;
+  letter-spacing: -0.015em;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 450;
+}
+.response p {
+  font-size: clamp(17px, 1.24vw, 19px);
+  line-height: 1.5;
+  margin-top: 14px;
+  text-wrap: balance;
+}
+.response strong {
+  color: var(--blue);
+  font-weight: 620;
+}
+.response dl {
+  margin: 24px 0;
+}
+.response dl > div {
+  position: relative;
+  isolation: isolate;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  margin-top: 7px;
+}
+.response dl > div:first-child,
+.response i {
+  border-radius: 7px;
+  background: #e4edf9;
+}
+.response i {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #b5ecd9;
+  transition: width 0.28s;
+}
+.response label {
+  font-size: 14px;
+  color: var(--muted);
+}
+.response label span {
+  font-weight: 600;
+  color: var(--ink);
+}
+.response input {
+  width: 100%;
+  cursor: pointer;
+  accent-color: var(--blue);
+  height: 26px;
+  display: block;
+  margin: 4px 0 15px;
+}
+.response a {
+  font-size: 14px;
+}
+@media (max-width: 885px) {
+  .response {
+    width: 100%;
+  }
+  .bill::before {
+    inset: -12% -4%;
+  }
+}

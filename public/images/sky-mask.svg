@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="819" viewBox="0 0 1920 819">
+  <defs>
+    <filter id="haze" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="13" />
+    </filter>
+  </defs>
+  <!-- Feather the cloud bank into the sky a little above the mountain ridge. -->
+  <path fill="white" filter="url(#haze)"
+    d="M410 -60 H1980 V380 L1800 354 L1660 348 L1530 430 L1430 449 L1250 495 L1080 534 L920 567 L410 589 Z"/>
+</svg>

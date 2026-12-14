@@ -32,3 +32,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local Pages emulator and TLS fixtures
+.wrangler/
+/lab/tls/
+.dev.vars*

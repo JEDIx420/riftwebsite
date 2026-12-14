@@ -1,171 +1,181 @@
-import React from "react";
 import Link from "next/link";
-import { Metadata } from "next";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { EvidenceMatrix } from "@/components/EvidenceMatrix";
-import { TerminalDemo } from "@/components/TerminalDemo";
-import { 
-  Cpu, 
-  Database, 
-  Layers, 
-  Binary, 
-  Search, 
-  ShieldCheck, 
-  ArrowRight, 
-  FileCode2, 
-  Workflow, 
-  CheckCircle2 
-} from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
+import { Closing } from "@/components/Section";
+import { Comparison } from "@/components/Example";
+import { pageMeta } from "@/content/site";
+import { useCases } from "@/content/useCases";
+import styles from "./product.module.css";
 
-export const metadata: Metadata = {
-  title: "Product Architecture & Engine Specification",
-  description:
-    "Explore RIFT's modular Rust reconciliation engine, external sort/merge execution model, PGDS divergence investigation, and canonical type system.",
-};
+export const metadata = pageMeta(
+  "/product/",
+  "How agentic reconciliation works",
+  "Rift pairs matching records across systems, tests explanations for the differences and gives you a list of exceptions to investigate.",
+);
+
+const questions = [
+  [
+    "What can we compare?",
+    "Start with CSV, TSV, JSON, JSON Lines, Parquet or a PostgreSQL table or view. For other systems, use a supported export or discuss a custom connector. You decide which fields matter.",
+  ],
+  [
+    "What if two records have the same ID?",
+    "You can pair records using several fields together, like an invoice number and line number. If there’s no reliable ID, Rift can compare how many times each full record appears on either side.",
+  ],
+  [
+    "Will Rift change our records?",
+    "Rift reads the source data and writes a separate report. Your team can check the proposed explanation, approve a fix in the original system and run the comparison again.",
+  ],
+  [
+    "Does an AI model have to see our data?",
+    "You can run the comparison and test rules locally without a language model. If you connect an AI agent, your integration decides which details it can see.",
+  ],
+  [
+    "How big is the local AI model?",
+    "We’re planning model sizes from 1 to 10 billion parameters so teams can choose one that fits their hardware. Our agent handoff pilot included a 1.7 billion parameter model running locally with Ollama.",
+  ],
+  [
+    "Can the agent approve a refund or change a permission?",
+    "Rift gives the agent a report of what changed. The people and processes you already trust stay responsible for changes to accounts, permissions and payments.",
+  ],
+  [
+    "How do we get started?",
+    "Pick two reports you already compare and one example of a difference you care about. Describe that workflow when you request early access. Keep the files in your own environment.",
+  ],
+];
 
 export default function ProductPage() {
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F4F4F6] selection:bg-[#E1252D] selection:text-white">
-      <Navbar />
-
-      {/* Hero */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-20 border-b border-[#222733]/60 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#14171E] border border-[#2D3343] text-xs font-mono text-[#E1252D]">
-              <span>RIFT ARCHITECTURE DEEP DIVE</span>
-            </div>
-            <h1 className="text-4xl sm:text-6xl font-black text-[#F4F4F6] tracking-tight leading-[1.1]">
-              Engineered for mathematical determinism.
+    <>
+      <div className="fade">
+        <section className="wrap section side-by-side">
+          <div>
+            <h1>
+              Two systems.
+              <br /> One <em>clear answer.</em>
             </h1>
-            <p className="text-lg text-[#8E929B] leading-relaxed">
-              Rift is an enterprise-grade reconciliation and discrepancy investigation engine written in compiled native Rust. It decouples high-throughput record alignment from underlying storage, enabling deterministic verification without full-table diffs.
+            <p className="lead">
+              Imagine moving a price list from cents to dollars. Every number looks different. Rift can
+              test the conversion across the entire list and tell you which prices still look wrong.
             </p>
+            <Link href="/contact/" className="button">
+              Get early access <ArrowRight size={18} />
+            </Link>
           </div>
-        </div>
+          <Comparison item={useCases.find((c) => c.slug === "data-engineering")!} />
+        </section>
+      </div>
+      <section className="wrap process">
+        <h2 className="heading">
+          From two files to <em>one exception.</em>
+        </h2>
+        <ol className="steps">
+          <li>
+            <span>01</span>
+            <h3>Match the records</h3>
+            <p>
+              Give Rift two exports. A shared field like an order ID pairs the rows, even when they
+              arrive in different orders.
+            </p>
+          </li>
+          <li>
+            <span>02</span>
+            <h3>Test the explanation</h3>
+            <p>
+              Rift can look for a pattern or check a rule you supply. Here, dividing each price by 100
+              explains two of the three changes.
+            </p>
+          </li>
+          <li>
+            <span>03</span>
+            <h3>Review what’s left</h3>
+            <p>
+              Order 103 shows $490 instead of $49. Send the ID and the two values to the team responsible
+              for the migration.
+            </p>
+          </li>
+        </ol>
       </section>
-
-      {/* 4 Architectural Pillars */}
-      <section className="py-20 bg-[#0B0C10] border-b border-[#222733]/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Pillar 1 */}
-            <div className="p-8 rounded-xl bg-[#0F1115] border border-[#222733] space-y-4">
-              <div className="w-10 h-10 rounded-lg bg-[#14171E] border border-[#222733] flex items-center justify-center text-[#E1252D]">
-                <Cpu className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold text-[#F4F4F6]">
-                1. Dual Execution Engines
-              </h3>
-              <p className="text-sm text-[#8E929B] leading-relaxed">
-                Rift features two execution models: an ultra-fast in-memory reference engine for datasets fitting comfortably into available RAM, and an external sort/merge engine for massive datasets. The external reconciler sorts datasets into streaming chunk files on disk and executes a K-way merge, strictly respecting the user-configured <code className="text-[#E1252D] font-mono">--memory-limit-mb</code> sorter allocation budget.
-              </p>
-              <div className="pt-2 text-xs font-mono text-[#5E6370]">
-                Throughput: ~490K rows/s · Memory ceiling: ~97 MB RSS
-              </div>
-            </div>
-
-            {/* Pillar 2 */}
-            <div className="p-8 rounded-xl bg-[#0F1115] border border-[#222733] space-y-4">
-              <div className="w-10 h-10 rounded-lg bg-[#14171E] border border-[#222733] flex items-center justify-center text-[#E1252D]">
-                <Binary className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold text-[#F4F4F6]">
-                2. Canonical Type Normalization
-              </h3>
-              <p className="text-sm text-[#8E929B] leading-relaxed">
-                Differing database representations are mapped to Rift’s canonical type model: exact fixed-point decimals (preventing binary float inaccuracies), microsecond-precision ISO timestamps, bit-preserving IEEE-754 floats, UTF-8 strings, booleans, and explicit typed nullability. Normalization of Unicode, zero-values, and NaNs is policy-controlled.
-              </p>
-              <div className="pt-2 text-xs font-mono text-[#5E6370]">
-                Zero silent decimal drift · Precise financial rounding
-              </div>
-            </div>
-
-            {/* Pillar 3 */}
-            <div className="p-8 rounded-xl bg-[#0F1115] border border-[#222733] space-y-4">
-              <div className="w-10 h-10 rounded-lg bg-[#14171E] border border-[#222733] flex items-center justify-center text-[#E1252D]">
-                <Search className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold text-[#F4F4F6]">
-                3. PGDS Automated Investigation
-              </h3>
-              <p className="text-sm text-[#8E929B] leading-relaxed">
-                Parameterized Graph Discrepancy Search (PGDS) transforms reconciliation from mere discrepancy reporting into automated triage. When records diverge, PGDS discovers candidate transformation rules (such as constant fee deductions, tax rate additions, or status remappings) and evaluates them via an authoritative D1 verification pass to isolate true anomalies.
-              </p>
-              <div className="pt-2 text-xs font-mono text-[#5E6370]">
-                Discovers mathematical invariants · Leaves unexplained residuals
-              </div>
-            </div>
-
-            {/* Pillar 4 */}
-            <div className="p-8 rounded-xl bg-[#0F1115] border border-[#222733] space-y-4">
-              <div className="w-10 h-10 rounded-lg bg-[#14171E] border border-[#222733] flex items-center justify-center text-[#E1252D]">
-                <FileCode2 className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold text-[#F4F4F6]">
-                4. Machine-Readable Audit Outputs
-              </h3>
-              <p className="text-sm text-[#8E929B] leading-relaxed">
-                Rift avoids proprietary black-box formats. Every run emits structured JSON artifacts detailing total processed records, exact match counts, delta attributes, and candidate verification reports. Exit codes (0 for clean match, 1 for discrepancies detected, 2 for operational errors) allow instant orchestration inside Airflow, cron, or GitHub Actions.
-              </p>
-              <div className="pt-2 text-xs font-mono text-[#5E6370]">
-                Native stdout JSON · CI/CD exit code conventions
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Terminal Section */}
-      <section className="py-20 border-b border-[#222733]/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-10">
-            <h2 className="text-3xl font-black text-[#F4F4F6]">
-              Execution in Practice
+      <section className="soft" id="agents">
+        <div className="wrap section side-by-side">
+          <div>
+            <h2 className="heading">
+              Agentic reconciliation <em>on your terms.</em>
             </h2>
-            <p className="text-sm text-[#8E929B] mt-1">
-              Explore how Rift CLI commands run against sample datasets.
+            <p className="lead">
+              An agent can run a comparison, suggest a reason for the differences and ask Rift to verify
+              it. Rift checks every record against the rule and returns the exceptions.
             </p>
+            <p className="lead">
+              We’re bundling Rift with a local model that runs inside your network. The agent can
+              investigate on its own, and your team keeps control of approvals.
+            </p>
+            <Link href="/developers/" className="text-link">
+              Try the developer example <ArrowRight size={17} />
+            </Link>
           </div>
-          <TerminalDemo />
+          <div className={styles.conversation}>
+            <span>Example workflow · Order migration</span>
+            <div>
+              <b>Team</b>
+              <p>Can we switch to the new price list?</p>
+            </div>
+            <div>
+              <b>AI agent</b>
+              <p>
+                These amounts look like cents converted to dollars. I’ll check that against all three
+                orders.
+              </p>
+            </div>
+            <div>
+              <b>Rift</b>
+              <p>Two prices follow the rule. Order 103 is $441 higher than expected.</p>
+            </div>
+            <div>
+              <b>AI agent</b>
+              <p>I’d hold the switch until the team checks order 103.</p>
+            </div>
+          </div>
         </div>
       </section>
-
-      {/* Audited Capability & Evidence Matrix */}
-      <section className="py-20 bg-[#0B0C10] border-b border-[#222733]/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <EvidenceMatrix />
-        </div>
-      </section>
-
-      {/* Conversion Section */}
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto px-4 text-center space-y-6">
-          <h2 className="text-3xl font-black text-[#F4F4F6]">
-            Validate Rift on your infrastructure
+      <section className="wrap section side-by-side">
+        <div>
+          <h2 className="heading">
+            A few practical <em>questions.</em>
           </h2>
-          <p className="text-sm text-[#8E929B] leading-relaxed">
-            We provide structured, read-only proof-of-concept evaluations for qualified enterprise engineering and settlement teams.
+          <p className="lead">
+            Run Rift where your data lives. Keep your existing systems and approval process.
           </p>
-          <div className="pt-2 flex justify-center gap-4">
-            <Link
-              href="/contact?intent=poc"
-              className="px-6 py-3 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-white bg-[#E1252D] hover:bg-[#FF333D] transition-colors"
+          <Link href="/security/" className="text-link">
+            How data stays in your control <ArrowRight size={17} />
+          </Link>
+          <p className="lead">
+            Planning a local deployment? Read{" "}
+            <a
+              className={styles.guide}
+              href="https://eagleeyesystems.in/blog/private-ai-infrastructure-enterprise-architecture-guide"
             >
-              Discuss a PoC
+              Eagle Eye’s private AI architecture guide
+            </a>{" "}
+            or{" "}
+            <Link className={styles.guide} href="/benchmarks/#agents">
+              see our local model pilot
             </Link>
-            <Link
-              href="/developers"
-              className="px-6 py-3 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-[#8E929B] hover:text-white bg-[#14171E] border border-[#222733] transition-colors"
-            >
-              CLI Reference
-            </Link>
-          </div>
+            .
+          </p>
+        </div>
+        <div className={styles.faq}>
+          {questions.map(([question, answer]) => (
+            <details key={question}>
+              <summary>
+                {question}
+                <Plus size={20} />
+              </summary>
+              <p>{answer}</p>
+            </details>
+          ))}
         </div>
       </section>
-
-      <Footer />
-    </div>
+      <Closing />
+    </>
   );
 }

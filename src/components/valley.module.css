@@ -1,0 +1,32 @@
+.breeze {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.control {
+  position: absolute;
+  bottom: clamp(14px, 2vw, 28px);
+  right: clamp(14px, 2vw, 28px);
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #1539529c;
+  color: white;
+  border: 1px solid #ffffff78;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+.control:hover,
+.control:focus-visible {
+  background: #113552;
+}
+@media (prefers-reduced-motion: reduce) {
+  .breeze,
+  .control {
+    display: none;
+  }
+}

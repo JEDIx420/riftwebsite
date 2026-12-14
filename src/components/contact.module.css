@@ -1,0 +1,101 @@
+.back {
+  background:
+    linear-gradient(180deg, #eff9ffeb, #e7f6ffb0 70%, #dfedff20),
+    url("/images/rift-valley-clear.webp") center bottom/cover;
+}
+.content {
+  padding: clamp(68px, 8vw, 120px) 0 clamp(128px, 14vw, 225px);
+  display: grid;
+  grid-template-columns: 1fr minmax(420px, 0.85fr);
+  gap: 9%;
+  align-items: start;
+}
+.content h1 {
+  margin-bottom: 22px;
+}
+.content > div:first-child {
+  padding-top: 36px;
+}
+.content > div:first-child p {
+  max-width: 445px;
+  margin-bottom: 26px;
+  color: #294865;
+}
+.panel {
+  padding: clamp(26px, 3.5vw, 48px);
+  border-radius: 24px;
+  border: 1px solid #dde7f2;
+  background: white;
+  box-shadow: 0 18px 50px #09427f1a;
+}
+.panel form,
+.confirmation {
+  display: grid;
+  gap: 22px;
+}
+.panel label {
+  display: block;
+  font-size: 15px;
+  font-weight: 570;
+}
+.panel label span {
+  font-weight: 400;
+  color: var(--muted);
+}
+.panel :is(input:not([hidden]), textarea, select) {
+  display: block;
+  width: 100%;
+  background: white;
+  padding: 12px 14px;
+  border: 1px solid #bccbdc;
+  border-radius: 10px;
+  margin-top: 7px;
+  font:
+    400 16px/1.45 Inter,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+}
+.panel textarea {
+  resize: vertical;
+}
+.panel form p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.panel form a {
+  text-decoration: underline;
+}
+.panel p.error {
+  color: #843018;
+}
+.confirmation h2 {
+  font-size: 36px;
+}
+.confirmation p {
+  color: var(--muted);
+}
+.confirmation button {
+  color: var(--muted);
+  text-align: left;
+  font-size: 15px;
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+    max-width: 570px;
+    gap: 38px;
+  }
+  .content > div:first-child {
+    padding-top: 0;
+  }
+}
+@media (max-width: 420px) {
+  .panel {
+    padding: 21px 17px;
+  }
+  .panel form {
+    gap: 17px;
+  }
+}

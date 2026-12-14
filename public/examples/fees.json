@@ -1,0 +1,6 @@
+{
+  "fields": [
+    { "name": "payment_id", "type": "utf8" },
+    { "name": "fee_usd", "type": "decimal", "precision": 18, "scale": 2 }
+  ]
+}

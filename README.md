@@ -1,76 +1,44 @@
-# RIFT Official Website (`rift.lt`)
+# Rift website
 
-> Verifiable Reconciliation Infrastructure — Production Marketing & Technical Documentation Portal.
+A preview of [Rift](https://github.com/JEDIx420/rift) by Eagle Eye Research and Deployment Labs Private Limited. The site introduces agentic reconciliation through interactive examples, 11 use cases and seven studies from the engine repository.
 
-This repository powers the official website and developer portal for **RIFT**, developed by **Eagle Eye Research and Deployment Labs Private Limited**.
+## Local preview
 
-- **Production Domain:** [https://rift.lt](https://rift.lt)
-- **Cloudflare Pages Production URL:** [https://riftwebsite.pages.dev](https://riftwebsite.pages.dev)
-- **Corporate Entity:** Eagle Eye Research and Deployment Labs Private Limited ([https://eagleeyesystems.in](https://eagleeyesystems.in))
-- **Engine Repository:** [https://github.com/JEDIx420/rift](https://github.com/JEDIx420/rift)
+Use Node.js 22 and npm. From this directory run
 
----
-
-## 🛠 Technology Stack
-
-- **Framework:** Next.js 16 (App Router)
-- **UI & Runtime:** React 19, TypeScript
-- **Styling & Design System:** Tailwind CSS v4, Lucide Icons, Custom Signal Red & Obsidian palette
-- **Animation:** Lightweight SVG/CSS pipeline visualization with `prefers-reduced-motion` compliance
-- **Hosting & Edge Delivery:** Cloudflare Pages (Static Export)
-- **SEO & AI Search:** Pre-rendered HTML routes, dynamic `sitemap.xml`, `robots.txt`, Open Graph metadata, `llms.txt`
-
----
-
-## 📂 Site Architecture & Page Inventory
-
-- `/` — Homepage: Full-viewport hero, signature reconciliation animation, the reconciliation gap, real CLI terminal demo, verified M4 benchmarks, and conversion flows.
-- `/product` — Product architecture deep dive: Dual execution engines, canonical type system, PGDS investigation, machine-readable JSON outputs, and audited capability matrix.
-- `/solutions` — Enterprise solutions overview.
-  - `/solutions/payments` — Payment settlement, switch logs, gateway divergence, and chargeback evidence preparation.
-  - `/solutions/banking` — Core banking ledgers, nostro/vostro accounts, and regulatory audit trails.
-  - `/solutions/data-engineering` — ETL pipeline verification, database migrations, and Parquet data lakes.
-  - `/solutions/enterprise` — Multi-entity ERP journal reconciliation (SAP, Oracle) and statutory close acceleration.
-- `/developers` — Comprehensive CLI documentation: `rift compare`, `rift explain`, `rift capabilities`, schema JSON specification, and exit codes (0, 1, 2).
-- `/benchmarks` — Empirical reproducible benchmark measurements captured on Apple Silicon M4 under isolated OS kernel accounting (`/usr/bin/time -l`), warm vs cold protocols, and memory accounting framework.
-- `/investors` — Dedicated Investor Centre: Investment thesis, structural tailwinds, technology defensibility, development milestones, and institutional diligence enquiry flow.
-- `/insights` — Engineering research papers:
-  - `/insights/deterministic-reconciliation-at-scale`
-  - `/insights/why-rust-cli-beats-dashboards-for-etl-verification`
-  - `/insights/pgds-automated-divergence-investigation`
-- `/company` — About Eagle Eye Research and Deployment Labs Private Limited, governance, and verified corporate links.
-- `/contact` — Multi-intent enquiry form (PoC scoping, Technical access, Investor inquiries).
-- `/security` — Read-only integration model, local execution, zero cloud exfiltration, and cryptographic verification.
-- `/licensing` — Rift Proprietary Commercial Software License and historical v0.1.1 Apache-2.0 grants.
-- `/privacy` & `/terms` — Legal terms and data privacy policies.
-
----
-
-## 🚀 Local Development
-
-```bash
-# Install dependencies
-npm install
-
-# Run local development server
-npm run dev
-
-# Generate production static export
-npm run build
+```sh
+npm ci
+npm run preview
 ```
 
----
+Open [the preview](http://127.0.0.1:3000/). This builds the Next.js static export in `out/` and serves it using the local Cloudflare Pages emulator. Use `npm start` to reopen an existing build. For quick layout changes, `npm run dev` starts Next.js on its own. Only the Pages preview runs the access form endpoint.
 
-## 🌐 Cloudflare Pages Deployment
+## Checks
 
-The static output is generated into `/out` and deployed to Cloudflare Pages:
-
-```bash
-npx wrangler pages deploy out --project-name riftwebsite
+```sh
+npm run typecheck
+npm test
+npm run test:site
 ```
 
-Custom domain: `rift.lt` is routed to `riftwebsite.pages.dev` with DNS managed on Cloudflare.
+Run the last command in another terminal with the built preview running on port 3000. It uses Playwright with an installed Chrome browser and axe-core to check the sitemap, local links, page metadata, responsive layouts, accessibility, menus, examples and signup flow. It simulates a failed request and then saves a test address ending in `.invalid` to the local store.
 
----
+## Editing the site
 
-© 2026 Eagle Eye Research and Deployment Labs Private Limited. All rights reserved.
+- The home page is in `src/app/page.tsx`. Shared typography and layout live in `src/app/globals.css`. Inter and Newsreader load from local font files. The [illustration notes](docs/art-direction.md) include the image paths and prompts.
+- Edit scenarios and sample records in `src/content/useCases.ts`. The interactive comparisons run on illustrative records in the browser. The optional fourth value in a row gives the expected value after applying a rule such as a currency unit conversion.
+- The [developer example](src/app/developers/page.tsx) uses two CSVs, a schema and a result produced by the Rift CLI, all in `public/examples/`. The site does not accept business file uploads.
+- The [test results](src/app/benchmarks/page.tsx) reference the source experiment reports in the engine checkout. Check those reports before changing benchmark figures on the homepage or elsewhere. Write field notes in `src/content/articles.ts`. See the [search and linking plan](docs/search-and-links.md) for cross-site destinations, test sources and launch checks.
+- `src/content/site.ts` supplies contact details and the public URL for canonical links, sharing cards, robots and the sitemap. The default is [rift.lt](https://rift.lt/). Set `NEXT_PUBLIC_SITE_URL` at build time if the public domain changes.
+
+## Access requests
+
+The Pages Function in `functions/api/access.js` validates each request and waits for a successful write to the `RIFT_ACCESS` KV binding. The local preview creates an isolated store under `.wrangler/`. Requests stay on this device and no email is sent.
+
+Production requests on both addresses go to the Worker’s RIFT_ACCESS binding. The team must monitor that store directly. The endpoint returns an error when storage is unavailable. Neither building nor running the local preview publishes the site.
+
+## Production
+
+- [rift.lt](https://rift.lt/) serves the exported site on Hostinger. The form handler forwards requests to the same Worker used by [the workers.dev site](https://rift.swir-victoryweb.workers.dev/). The addresses share a waitlist. No email notifications are sent.
+- Use `npm run deploy:worker` for the Worker. Its configuration is in `deploy/wrangler.jsonc`. Keep the existing KV namespace when updating the code.
+- Use `npm run package:hostinger` for the hosting archive in `.wrangler/rift-hostinger.zip`. Publish its contents at the web root, including the hidden `.htaccess` file. If the Worker address changes, update `deploy/hostinger/api/access.php` as well.

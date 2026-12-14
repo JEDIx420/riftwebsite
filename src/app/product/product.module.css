@@ -1,0 +1,74 @@
+.conversation {
+  border-radius: 22px;
+  padding: clamp(20px, 2.8vw, 42px);
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 14px 50px #1e468510;
+}
+.conversation > span {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.conversation div {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid #e5ecf2;
+}
+.conversation div:last-child {
+  padding-bottom: 0;
+}
+.conversation b {
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 15px;
+}
+.conversation p,
+.faq p {
+  line-height: 1.65;
+}
+.faq details {
+  border-top: 1px solid var(--line);
+}
+.faq details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 22px;
+  align-items: center;
+  cursor: pointer;
+  padding: 22px 0;
+  font-size: 18px;
+  font-weight: 550;
+  letter-spacing: -0.028em;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq p {
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+.faq svg {
+  transition: transform 0.2s;
+  color: var(--blue);
+}
+.faq details[open] svg {
+  transform: rotate(45deg);
+}
+@media (max-width: 480px) {
+  .conversation div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+.guide {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
