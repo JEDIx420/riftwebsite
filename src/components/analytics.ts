@@ -1,6 +1,13 @@
 // Public GA4 web stream ID. No credentials, form fields or identifiers go in events.
 const measurementId = "G-06S5HEGDGR";
 export const consentKey = "rift_analytics_v1";
+const notice = "analytics-2026-12-15";
+const lifetime = 180 * 86400;
+
+export function rememberConsent(choice: Choice) {
+  const at = Date.now();
+  localStorage.setItem(consentKey, JSON.stringify({ choice, notice, at, expires: at + lifetime * 1000 }));
+}
 
 type Choice = "accepted" | "declined";
 type Tag = (...args: unknown[]) => void;
@@ -24,8 +31,10 @@ export function productionSite() {
 
 export function readConsent(): Choice | null {
   try {
-    const saved = localStorage.getItem(consentKey);
-    return saved === "accepted" || saved === "declined" ? saved : null;
+    const saved = JSON.parse(localStorage.getItem(consentKey) || "null");
+    if (!saved || saved.notice !== notice || !Number.isFinite(saved.at) || saved.at > Date.now() ||
+        saved.expires !== saved.at + lifetime * 1000 || saved.expires <= Date.now()) return null;
+    return saved.choice === "accepted" || saved.choice === "declined" ? saved.choice : null;
   } catch {
     return null;
   }
@@ -100,7 +109,7 @@ function stop() {
 export function applyConsent(choice: Choice | null) {
   if (!productionSite()) return;
   if (choice !== "accepted") {
-    if (enabled || choice === "declined") stop();
+    stop();
     return;
   }
   if (enabled) return;
@@ -109,6 +118,8 @@ export function applyConsent(choice: Choice | null) {
   window.gtag ??= tag;
   const config = {
     send_page_view: false,
+    cookie_expires: lifetime,
+    cookie_update: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     page_location: "https://rift.lt/",

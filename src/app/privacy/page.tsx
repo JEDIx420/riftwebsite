@@ -25,9 +25,17 @@ export default function PrivacyPage() {
           body: (
             <>
               <p>
-                We store your work email and any optional details you share about your role,
-                interests or project. We use them to respond to your request, discuss an evaluation
-                and let you know when Rift launches.
+                We’re based in India. We store your work email, selected topic, optional message,
+                submission time, purpose and notice version in Cloudflare Workers KV. We need your
+                email to reply. We handle enquiries to answer your questions or take steps towards
+                an evaluation at your request. Where a legal basis is required we rely on those
+                pre-contract steps or our legitimate interest in answering correspondence.
+              </p>
+              <p>
+                Joining the waitlist or choosing Early access gives us permission to email you
+                about an invitation. Other enquiries stay separate. You can withdraw at any time.
+                New records expire from this store after 365 days. Earlier records need manual
+                review. Correspondence may remain while a request, dispute or legal duty is open.
               </p>
               <p>
                 In a local preview, requests stay on the machine running the preview. The form sends
@@ -67,11 +75,21 @@ export default function PrivacyPage() {
               </p>
               <p>
                 You can decline and still use the whole site. We remember your choice in this
-                browser. Use Cookie settings in the footer to change it or withdraw permission
+                browser for 180 days, with the date and notice version. Analytics cookies last
+                up to 180 days. Google also receives a browser identifier and technical details
+                such as device type and approximate location. Use Cookie settings in the footer
+                to change your choice or withdraw permission
                 and remove our analytics cookies. Read how{" "}
                 <a href="https://policies.google.com/technologies/partner-sites">
                   Google uses information from partner sites
-                </a>. Our hosting provider may keep technical logs when it serves a page.
+                </a>. Cookie lifetimes are separate from the retention of reports in Google Analytics.
+              </p>
+              <p>
+                Cloudflare processes IP addresses and request details for delivery and protection
+                against abuse. We rely on our legitimate interest in operating a reliable service.
+                Google and Cloudflare may process information outside your country. Their terms
+                describe transfer mechanisms including standard contractual clauses. Contact us
+                for the safeguards relevant to your data.
               </p>
             </>
           ),
@@ -81,7 +99,11 @@ export default function PrivacyPage() {
           heading: "Privacy requests",
           body: (
             <p>
-              To ask about your information or stop launch updates,{" "}
+              You can ask for access, correction, deletion, restriction or a portable copy,
+              object to processing, withdraw consent or raise a grievance. These rights depend
+              on applicable law. Withdrawal does not affect earlier lawful use. You may also
+              complain to your local data protection authority. To make a request or leave
+              the waitlist,{" "}
               <Link href="/contact/">contact the team</Link> or email{" "}
               <a href="mailto:jay@eagleeyesystems.in">jay@eagleeyesystems.in</a>.
             </p>

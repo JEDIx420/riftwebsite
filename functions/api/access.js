@@ -73,14 +73,18 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (typeof env?.RIFT_ACCESS?.put !== "function") return error(503, UNAVAILABLE);
+  // Only a deliberate early-access request permits an invitation.
+  // Never treat historical enquiries as a marketing list.
   const record = {
+    purpose: interest.trim() === "Early access" ? "invitation" : "reply",
+    noticeVersion: "rift-2026-12-15",
     email: email.trim(),
     interest: interest.trim(),
     message: message.trim(),
     createdAt: new Date().toISOString(),
   };
   try {
-    await env.RIFT_ACCESS.put("request:" + crypto.randomUUID(), JSON.stringify(record));
+    await env.RIFT_ACCESS.put("request:" + crypto.randomUUID(), JSON.stringify(record), { expirationTtl: 365 * 86400 });
   } catch {
     return error(503, UNAVAILABLE);
   }

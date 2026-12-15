@@ -16,7 +16,7 @@ export function EarlyAccess() {
         </h2>
         <p>
           Rift is coming soon. Join the waitlist to try autonomous reconciliation on your own
-          infrastructure.
+          infrastructure. We’ll email you about access. You can leave the list at any time.
         </p>
         {success ? (
           <div className={styles.success} role="status">

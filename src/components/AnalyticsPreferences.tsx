@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { applyConsent, consentKey, productionSite, readConsent, trackPage } from "./analytics";
+import { applyConsent, consentKey, productionSite, readConsent, rememberConsent, trackPage } from "./analytics";
 import styles from "./analytics.module.css";
 
 export function AnalyticsPreferences() {
@@ -40,7 +40,7 @@ export function AnalyticsPreferences() {
 
   function choose(choice: "accepted" | "declined") {
     try {
-      localStorage.setItem(consentKey, choice);
+      rememberConsent(choice);
     } catch {
       // In private browsing the choice applies to this document only.
     }

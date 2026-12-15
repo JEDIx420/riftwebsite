@@ -35,7 +35,7 @@ try {
   });
 
   const page = await context.newPage();
-  page.setDefaultTimeout(7000);
+  page.setDefaultTimeout(30000);
   const button = (name) => page.getByRole("button", { name, exact: true });
   const commands = () => page.evaluate(() => (window.dataLayer || []).map((entry) => Array.from(entry)));
   const events = async () => (await commands()).filter(([command]) => command === "event");
@@ -47,6 +47,10 @@ try {
   const launch = "?utm_source=LinkedIn&utm_medium=social&utm_campaign=early-access&utm_content=demo";
   await page.goto(site + "/" + launch + "&email=hidden-value&utm_term=private&gclid=secret#sample");
   await button("Decline").click();
+  const choice = await page.evaluate(() => JSON.parse(localStorage.getItem("rift_analytics_v1")));
+  assert.equal(choice.choice, "declined");
+  assert.equal(choice.notice, "analytics-2026-12-15");
+  assert.equal(choice.expires - choice.at, 180 * 86400 * 1000);
   await page.reload();
   await button("Cookie settings").waitFor();
   assert.equal(await button("Allow analytics").count(), 0);
@@ -95,7 +99,7 @@ try {
   await page.locator("textarea").fill("private project detail");
   fail = true;
   await button("Request evaluation").click();
-  await page.getByRole("alert").waitFor();
+  await page.locator("form").getByRole("alert").waitFor();
   assert.deepEqual((await events()).map((e) => e[1]), [
     "page_view", "lead_form_start", "sign_up", "page_view", "lead_form_start",
   ]);

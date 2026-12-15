@@ -50,7 +50,7 @@ export function useAccess(form: AccessForm) {
           !testAddress(payload.email) &&
           payload.interest !== "Investor enquiry"
         ) {
-          const contact = payload.interest === "Technical evaluation" || payload.interest === "General enquiry";
+          const contact = payload.interest !== "Early access";
           trackAccess(form, contact ? "generate_lead" : "sign_up");
         }
       } else {

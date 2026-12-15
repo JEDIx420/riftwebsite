@@ -25,7 +25,10 @@ async function checkError(response, status) {
 
 test("stores only the submitted fields and timestamp behind opaque, unique keys", async () => {
   const writes = [];
-  const put = async (key, value) => writes.push([key, JSON.parse(value)]);
+  const put = async (key, value, options) => {
+    assert.equal(options.expirationTtl, 365 * 86400);
+    writes.push([key, JSON.parse(value)]);
+  };
   for (let i = 0; i < 2; i++) {
     const res = await submit(
       {
@@ -47,7 +50,7 @@ test("stores only the submitted fields and timestamp behind opaque, unique keys"
     assert.match(key, /^request:[0-9a-f-]{36}$/);
     const { createdAt, ...form } = record;
     assert.equal(new Date(createdAt).toISOString(), createdAt);
-    assert.deepEqual(form, { email, interest: "Billing", message: "Hi" });
+    assert.deepEqual(form, { email, interest: "Billing", message: "Hi", purpose: "reply", noticeVersion: "rift-2026-12-15" });
   }
 });
 
@@ -117,4 +120,13 @@ test("GET is never a route for reading requests", async () => {
   const res = onRequestGet();
   assert.equal(res.headers.get("allow"), "POST");
   await checkError(res, 405);
+});
+
+test("only early access gets invitations, never other enquiries or client-supplied purposes", async () => {
+  for (const interest of ["Early access", "Technical evaluation", "Investor enquiry", "General enquiry", ""]) {
+    let record;
+    const response = await submit({ email, interest, purpose: "invitation" }, async (_, value) => { record = JSON.parse(value); });
+    assert.equal(response.status, 200);
+    assert.equal(record.purpose, interest === "Early access" ? "invitation" : "reply");
+  }
 });

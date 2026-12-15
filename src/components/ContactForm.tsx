@@ -129,7 +129,10 @@ function ContactRequest({ initial }: { initial: string }) {
                 />
               </label>
               <p>
-                Please leave out sensitive data. See our{" "}
+                {interest === interests.early
+                  ? "Request an invitation by email. You can leave the waitlist at any time."
+                  : "We’ll use your email to respond to this request only."}{" "}
+                Leave out sensitive data. See our{" "}
                 <Link href="/privacy/">privacy policy</Link>.
               </p>
               {error && (
@@ -144,7 +147,7 @@ function ContactRequest({ initial }: { initial: string }) {
                     ? "Send enquiry"
                     : interest === interests.evaluation
                       ? "Request evaluation"
-                      : "Request early access"}{" "}
+                      : selected ? "Request a discussion" : "Request early access"}{" "}
                 <ArrowRight size={18} />
               </button>
             </form>
