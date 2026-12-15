@@ -29,7 +29,12 @@ export function productionSite() {
   );
 }
 
+export function privacySignal() {
+  return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+}
+
 export function readConsent(): Choice | null {
+  if (privacySignal()) return "declined";
   try {
     const saved = JSON.parse(localStorage.getItem(consentKey) || "null");
     if (!saved || saved.notice !== notice || !Number.isFinite(saved.at) || saved.at > Date.now() ||
@@ -108,7 +113,7 @@ function stop() {
 // disables this stream immediately and removes cookies at both host scopes.
 export function applyConsent(choice: Choice | null) {
   if (!productionSite()) return;
-  if (choice !== "accepted") {
+  if (privacySignal() || choice !== "accepted") {
     stop();
     return;
   }

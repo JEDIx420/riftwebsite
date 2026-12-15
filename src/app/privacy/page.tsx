@@ -1,5 +1,4 @@
 import { Policy } from "@/components/Policy";
-import Link from "next/link";
 import { pageMeta } from "@/content/site";
 
 export const metadata = pageMeta(
@@ -74,7 +73,8 @@ export default function PrivacyPage() {
                 We keep your email, message and comparison records out of these events.
               </p>
               <p>
-                You can decline and still use the whole site. We remember your choice in this
+                You can decline and still use the whole site. When your browser sends Global
+                Privacy Control, analytics stays off even after an earlier opt-in. We remember your choice in this
                 browser for 180 days, with the date and notice version. Analytics cookies last
                 up to 180 days. Google also receives a browser identifier and technical details
                 such as device type and approximate location. Use Cookie settings in the footer
@@ -104,8 +104,10 @@ export default function PrivacyPage() {
               on applicable law. Withdrawal does not affect earlier lawful use. You may also
               complain to your local data protection authority. To make a request or leave
               the waitlist,{" "}
-              <Link href="/contact/">contact the team</Link> or email{" "}
-              <a href="mailto:jay@eagleeyesystems.in">jay@eagleeyesystems.in</a>.
+              email <a href="mailto:jay@eagleeyesystems.in?subject=Rift%20privacy%20request">jay@eagleeyesystems.in</a>{" "}
+              from the address you used. For waitlist withdrawal, you can also{" "}
+              <a href="mailto:jay@eagleeyesystems.in?subject=Rift%20waitlist%20withdrawal&amp;body=Please%20remove%20this%20address%20from%20Rift%20invitations.">prepare a withdrawal email</a>.
+              Review it and press send in your email app. Leave out financial files and credentials.
             </p>
           ),
         },

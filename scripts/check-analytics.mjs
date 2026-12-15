@@ -153,7 +153,19 @@ try {
   assert.equal(tags.length, 3);
   assert.deepEqual(await commands(), []);
   assert.deepEqual(unexpected, []);
-  console.log("Verified consent, safe campaign attribution, form starts, confirmed conversions, exclusions and withdrawal.");
+  // An opt-out signal takes precedence over a previously saved opt-in.
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem("rift_analytics_v1"));
+    localStorage.setItem("rift_analytics_v1", JSON.stringify({ ...saved, choice: "accepted" }));
+  });
+  await page.addInitScript(() => Object.defineProperty(navigator, "globalPrivacyControl", { value: true }));
+  await page.reload();
+  await button("Cookie settings").click();
+  assert.equal(await button("Allow analytics").count(), 0);
+  await button("Keep analytics off").click();
+  assert.equal(tags.length, 3);
+  assert.deepEqual(await commands(), []);
+  console.log("Verified consent, GPC, safe campaign attribution, form starts, confirmed conversions, exclusions and withdrawal.");
 } finally {
   await browser.close();
 }
