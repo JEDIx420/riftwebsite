@@ -1,6 +1,6 @@
 # Rift website
 
-A preview of [Rift](https://github.com/JEDIx420/rift) by Eagle Eye Research and Deployment Labs Private Limited. The site introduces agentic reconciliation through interactive examples, 11 use cases and seven studies from the engine repository.
+Explore [Rift](https://rift.lt/), a local AI reconciliation tool from [Eagle Eye Systems](https://eagleeyesystems.in/). The site introduces agentic reconciliation through interactive examples, 11 use cases and seven studies from the engine repository.
 
 ## Local preview
 
