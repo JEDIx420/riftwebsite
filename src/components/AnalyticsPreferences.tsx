@@ -66,7 +66,7 @@ export function AnalyticsPreferences() {
       {show && createPortal(
         <aside aria-label="Analytics cookies" className={styles.notice}>
           <p>
-            May we use Google Analytics cookies to measure page visits and completed requests?{" "}
+            May we use Google Analytics cookies to measure visits, form starts and completed requests?{" "}
             <Link href="/privacy/#activity">Privacy</Link>
           </p>
           <div>

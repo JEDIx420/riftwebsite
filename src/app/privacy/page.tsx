@@ -60,9 +60,10 @@ export default function PrivacyPage() {
             <>
               <p>
                 If you allow analytics, we use Google Analytics cookies to measure page visits,
-                waitlist signups and completed enquiries. We send Google the public page address
-                without query parameters, the page title, selected referral sources and the type
-                of action. We keep your email, message and comparison records out of these events.
+                form starts, waitlist signups and completed enquiries. Google receives the public
+                page address without query parameters, the page title and the type of form or
+                action. We also share selected referral sources and recognised campaign codes.
+                We keep your email, message and comparison records out of these events.
               </p>
               <p>
                 You can decline and still use the whole site. We remember your choice in this

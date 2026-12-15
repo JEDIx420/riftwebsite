@@ -15,6 +15,7 @@ try {
   const tags = [];
   const unexpected = [];
   let fail = false;
+  let preview = false;
   await context.route("**/*", async (route) => {
     const url = new URL(route.request().url());
     if (url.origin === "https://www.googletagmanager.com" && url.pathname === "/gtag/js") {
@@ -26,7 +27,7 @@ try {
       return route.abort();
     }
     if (url.pathname === "/api/access") {
-      return route.fulfill({ json: { ok: !fail, local: false }, status: fail ? 503 : 200 });
+      return route.fulfill({ json: { ok: !fail, local: preview }, status: fail ? 503 : 200 });
     }
     assert(["HEAD", "GET"].includes(route.request().method()));
     const response = await route.fetch({ url: loopback + url.pathname + url.search, maxRedirects: 0 });
@@ -43,12 +44,15 @@ try {
     await page.goto(hostname + "/");
     assert.equal(await button("Cookie settings").count(), 0);
   }
-  await page.goto(site + "/?email=hidden-value&name=private#sample");
+  const launch = "?utm_source=LinkedIn&utm_medium=social&utm_campaign=early-access&utm_content=demo";
+  await page.goto(site + "/" + launch + "&email=hidden-value&utm_term=private&gclid=secret#sample");
   await button("Decline").click();
   await page.reload();
   await button("Cookie settings").waitFor();
   assert.equal(await button("Allow analytics").count(), 0);
   assert.equal(tags.length, 0);
+  await email.fill("no-consent@team.demo");
+  assert.deepEqual(await commands(), []);
   await button("Cookie settings").click();
   await button("Allow analytics").click();
   await page.waitForLoadState("networkidle");
@@ -67,12 +71,21 @@ try {
   assert.equal(settings[1].page_referrer, "");
   assert.equal(settings[1].page_title, await page.title());
   assert.equal(view[1], "page_view");
+  assert.equal(view[2].campaign_source, "linkedin");
+  assert.equal(view[2].campaign_medium, "social");
+  assert.equal(view[2].campaign_name, "early-access");
+  assert.equal(view[2].campaign_content, "demo");
   assert.equal(config[1], id);
   assert.equal(config[2].send_page_view, false);
   assert.equal(config[2].allow_google_signals, false);
   assert.equal(config[2].allow_ad_personalization_signals, false);
   assert.deepEqual((await events()).map((e) => e[2].page_location), [site + "/"]);
+  await email.focus();
+  await email.dispatchEvent("input");
+  assert.equal((await events()).length, 1);
   await email.fill("fixture@team.demo");
+  await email.fill("second@team.demo");
+  assert.equal((await events()).length, 2);
   await button("Join the waitlist").click();
   await page.getByText(/You’re on the list/).waitFor();
   await page.getByRole("link", { name: "Request a private evaluation" }).click();
@@ -83,6 +96,9 @@ try {
   fail = true;
   await button("Request evaluation").click();
   await page.getByRole("alert").waitFor();
+  assert.deepEqual((await events()).map((e) => e[1]), [
+    "page_view", "lead_form_start", "sign_up", "page_view", "lead_form_start",
+  ]);
   fail = false;
   await button("Request evaluation").click();
   await page.getByText("Request received").waitFor();
@@ -90,20 +106,50 @@ try {
   await email.fill("test@example.invalid");
   await button("Request evaluation").click();
   await page.getByText("Request received").waitFor();
-  assert.deepEqual((await events()).map((e) => e[1]), ["page_view", "sign_up", "page_view", "generate_lead"]);
-  assert.equal((await events())[2][2].page_location, site + "/contact/");
-  assert.doesNotMatch(JSON.stringify(await commands()), /team\.demo|@|private project|hidden-value|intent=|#sample/);
+  assert.deepEqual((await events()).map((e) => [e[1], e[2].form_name]), [
+    ["page_view", undefined],
+    ["lead_form_start", "waitlist"],
+    ["sign_up", "waitlist"],
+    ["page_view", undefined],
+    ["lead_form_start", "contact"],
+    ["generate_lead", "contact"],
+    ["lead_form_start", "contact"],
+  ]);
+  assert.equal((await events())[3][2].page_location, site + "/contact/");
+  assert.equal((await events())[3][2].campaign_source, undefined);
+  assert.doesNotMatch(JSON.stringify(await commands()), /team\.demo|@|private|hidden-value|intent=|#sample|secret|utm_/);
+  await page.goto(site + "/contact/?intent=investor&utm_source=linkedin&utm_source=email" +
+    "&utm_medium=secret&utm_campaign=private%40team.demo&utm_content=hidden-value");
+  await button("Cookie settings").waitFor();
+  await email.fill("fixture@team.demo");
+  await button("Send enquiry").click();
+  await page.getByText("Request received").waitFor();
+  assert.deepEqual((await events()).map((e) => e[1]), ["page_view"]);
+  assert.doesNotMatch(JSON.stringify(await commands()), /campaign_|secret|private|hidden-value|@/);
+  await page.goto(site + "/contact/?intent=general");
+  await button("Cookie settings").waitFor();
+  preview = true;
+  await email.fill("fixture@team.demo");
+  await button("Send enquiry").click();
+  await page.getByText("Saved in this local preview").waitFor();
+  assert.deepEqual((await events()).map((e) => e[1]), ["page_view", "lead_form_start"]);
+  await button("Make another request").click();
+  preview = false;
   await context.addCookies([{ name: "_ga", value: "temporary", url: site }]);
   await button("Cookie settings").click();
   await button("Decline").click();
   assert.equal(await page.evaluate((id) => window["ga-disable-" + id], id), true);
   assert.equal((await context.cookies()).some(({ name }) => name === "_ga"), false);
+  await email.fill("withdrawn@team.demo");
+  await button("Send enquiry").click();
+  await page.getByText("Request received").waitFor();
+  assert.deepEqual((await events()).map((e) => e[1]), ["page_view", "lead_form_start"]);
   await page.reload();
   await button("Cookie settings").waitFor();
-  assert.equal(tags.length, 1);
+  assert.equal(tags.length, 3);
   assert.deepEqual(await commands(), []);
   assert.deepEqual(unexpected, []);
-  console.log("Verified consent, sanitized single page views, successful requests, test filtering and withdrawal.");
+  console.log("Verified consent, safe campaign attribution, form starts, confirmed conversions, exclusions and withdrawal.");
 } finally {
   await browser.close();
 }

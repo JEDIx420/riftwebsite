@@ -6,7 +6,7 @@ import { useAccess } from "./useAccess";
 import styles from "./early.module.css";
 
 export function EarlyAccess() {
-  const { status, send, error } = useAccess();
+  const { status, send, error, onInput } = useAccess("waitlist");
   const success = status === "preview" || status === "sent";
   return (
     <section data-chapter="" id="early-access" className={styles.scene}>
@@ -26,7 +26,7 @@ export function EarlyAccess() {
               : "You’re on the list. We’ll be in touch as invitations open."}
           </div>
         ) : (
-          <form onSubmit={send} action="/api/access" method="post">
+          <form onInput={onInput} onSubmit={send} action="/api/access" method="post">
             <input type="text" hidden name="website" tabIndex={-1} autoComplete="off" />
             <input type="hidden" name="interest" value="Early access" />
             <input

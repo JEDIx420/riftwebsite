@@ -30,7 +30,7 @@ export function ContactForm() {
 
 function ContactRequest({ initial }: { initial: string }) {
   const [interest, setInterest] = useState(initial);
-  const { status, error, send, reset } = useAccess();
+  const { status, error, send, reset, onInput } = useAccess("contact");
   const general = interest === interests.general || interest === interests.investor;
   const selected = useCases.find((item) => item.title === interest);
   const title =
@@ -90,7 +90,7 @@ function ContactRequest({ initial }: { initial: string }) {
               </button>
             </div>
           ) : (
-            <form onSubmit={send} method="post" action="/api/access">
+            <form onInput={onInput} onSubmit={send} method="post" action="/api/access">
               <input type="text" hidden name="website" tabIndex={-1} autoComplete="off" />
               <label>
                 Work email

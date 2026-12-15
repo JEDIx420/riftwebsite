@@ -37,6 +37,10 @@ Run `node scripts/check-scroll.mjs` to replay a trackpad flick and verify every 
 
 The public Rift GA4 ID lives in `src/components/analytics.ts`. The client loads the Google tag only on the two HTTPS production hosts and only after an affirmative choice. The footer reopens Cookie settings. Keep Enhanced Measurement, including browser history and form interactions, and automatic user-provided data collection disabled in this stream. The site sends manual page views on canonical route changes. The access handler must confirm a real save before the site can report `sign_up` for a waitlist request or `generate_lead` for a technical evaluation or general enquiry. Test addresses and investor enquiries are excluded. Use the KV store to reconcile actual requests.
 
+The first field edit with consent sends `lead_form_start` once per form attempt. Focus, mounting and retries do not count as extra starts. This is a funnel step. Only confirmed `sign_up` and `generate_lead` are key events. All three events identify the form with `form_name` (`waitlist` on the homepage or `contact` on the contact page). A sign-up through either form is still a sign-up.
+
+The first consented page view accepts public campaign codes from `campaignCodes` in `src/components/analytics.ts`. For example, `/?utm_source=linkedin&utm_medium=social&utm_campaign=early-access&utm_content=demo` attributes an early access post to LinkedIn. Values outside the lists, duplicate keys, click identifiers and search terms are ignored. The site stores no separate campaign history.
+
 Run `node scripts/check-analytics.mjs` with the loopback preview running. The test simulates production hostnames, intercepts requests locally and checks page views, consent withdrawal, form outcomes and test exclusions without contacting Google or saving a live request.
 
 ## Access requests

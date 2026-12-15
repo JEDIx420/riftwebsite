@@ -56,6 +56,33 @@ function referrer() {
   return "";
 }
 
+// Attribute the first page seen with consent. Only known public codes can
+// reach GA. Never pass query strings, search terms or click IDs to the tag.
+function campaignCodes() {
+  const params = new URLSearchParams(location.search);
+  const code = (key: string, allowed: string[]) => {
+    const values = params.getAll(key);
+    return values.length === 1 ? allowed.find((v) => v === values[0].toLowerCase()) : undefined;
+  };
+  const source = code("utm_source", [
+    "linkedin", "email", "partner", "newsletter", "sales", "eagleeye", "google", "bing", "rift", "opsflash",
+  ]);
+  const medium = code("utm_medium", ["referral", "social", "email", "outreach", "organic", "cpc"]);
+  const name = code("utm_campaign", [
+    "workflow-automation", "gtm-automation", "private-ai", "web-development", "workflow-pilot",
+    "early-access", "technical-evaluation", "reconciliation",
+  ]);
+  const content = code("utm_content", [
+    "demo", "assessment", "case-study", "calculator", "guide", "follow-up", "footer",
+  ]);
+  return {
+    ...(source && { campaign_source: source }),
+    ...(medium && { campaign_medium: medium }),
+    ...(name && { campaign_name: name }),
+    ...(content && { campaign_content: content }),
+  };
+}
+
 function stop() {
   enabled = false;
   previousPage = "";
@@ -121,17 +148,27 @@ export function trackPage() {
     send_to: measurementId,
     page_location: page,
     page_referrer: previousPage || referrer(),
+    ...(!previousPage && campaignCodes()),
     page_title: document.title,
   });
   previousPage = page;
 }
 
-export function trackAccess(kind: "waitlist" | "project") {
-  if (!enabled || !previousPage) return;
-  window.gtag?.("event", kind === "waitlist" ? "sign_up" : "generate_lead", {
-    send_to: measurementId,
-    page_location: previousPage,
-    page_referrer: referrer(),
-    page_title: document.title,
-  });
+export type AccessForm = "waitlist" | "contact";
+
+export function trackAccess(form: AccessForm, action: "lead_form_start" | "sign_up" | "generate_lead") {
+  if (!enabled || !previousPage || !window.gtag) return false;
+  try {
+    window.gtag("event", action, {
+      send_to: measurementId,
+      form_name: form,
+      page_location: previousPage,
+      page_referrer: referrer(),
+      page_title: document.title,
+    });
+    return true;
+  } catch {
+    // A blocked tag must never interfere with typing or submitting.
+    return false;
+  }
 }

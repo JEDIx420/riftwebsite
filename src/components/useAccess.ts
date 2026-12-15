@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
-import { trackAccess } from "./analytics";
+import { trackAccess, type AccessForm } from "./analytics";
 
 function testAddress(value: FormDataEntryValue) {
   if (typeof value !== "string") return true;
@@ -13,7 +13,16 @@ function testAddress(value: FormDataEntryValue) {
   );
 }
 
-export function useAccess() {
+export function useAccess(form: AccessForm) {
+  const started = useRef(false);
+  const onInput = (event: FormEvent<HTMLFormElement>) => {
+    if (started.current || !event.nativeEvent.isTrusted) return;
+    const field = event.target;
+    if (!(field instanceof HTMLElement) || field.hidden) return;
+    const interest = event.currentTarget.elements.namedItem("interest");
+    if (interest instanceof HTMLSelectElement && interest.value === "Investor enquiry") return;
+    started.current = trackAccess(form, "lead_form_start");
+  };
   const saving = useRef(false);
   const [status, setStatus] = useState<"idle" | "saving" | "preview" | "sent">("idle");
   const [error, setError] = useState("");
@@ -41,12 +50,8 @@ export function useAccess() {
           !testAddress(payload.email) &&
           payload.interest !== "Investor enquiry"
         ) {
-          try {
-            const contact = payload.interest === "Technical evaluation" || payload.interest === "General enquiry";
-            trackAccess(contact ? "project" : "waitlist");
-          } catch {
-            // A blocked tag must never change a successful form response.
-          }
+          const contact = payload.interest === "Technical evaluation" || payload.interest === "General enquiry";
+          trackAccess(form, contact ? "generate_lead" : "sign_up");
         }
       } else {
         setStatus("idle");
@@ -60,5 +65,9 @@ export function useAccess() {
     }
   };
 
-  return { status, error, send, reset: () => setStatus("idle") };
+  const reset = () => {
+    started.current = false;
+    setStatus("idle");
+  };
+  return { status, error, send, reset, onInput };
 }
