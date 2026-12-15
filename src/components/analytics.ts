@@ -80,20 +80,24 @@ export function applyConsent(choice: Choice | null) {
   enabled = true;
   Reflect.set(window, "ga-disable-" + measurementId, false);
   window.gtag ??= tag;
+  const config = {
+    send_page_view: false,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    page_location: "https://rift.lt/",
+    page_referrer: referrer(),
+    page_title: document.title,
+  };
   if (!initialized) {
     window.gtag("consent", "default", { ...adsOff, analytics_storage: "denied" });
+    // Some streams emit a page view at "js", before "config" runs.
+    window.gtag("set", config);
     window.gtag("js", new Date());
   }
   window.gtag("consent", "update", { ...adsOff, analytics_storage: "granted" });
   if (!initialized) {
     initialized = true;
-    window.gtag("config", measurementId, {
-      send_page_view: false,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      page_location: "https://rift.lt/",
-      page_referrer: referrer(),
-    });
+    window.gtag("config", measurementId, config);
     const script = document.createElement("script");
     script.async = true;
     script.referrerPolicy = "no-referrer";
