@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/solutions/",
     "/developers/",
     "/benchmarks/",
+    "/reconciliation-lab/",
     "/investors/",
     "/insights/",
     "/company/",

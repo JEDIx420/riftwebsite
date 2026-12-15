@@ -18,6 +18,7 @@ const sections = [
     title: "Resources",
     links: [
       ...resources,
+      { title: "Reconciliation lab", href: "/reconciliation-lab/" },
       { title: "Cost & ROI calculators", href: "https://eagleeyesystems.in/tools" },
     ],
   },
