@@ -33,6 +33,12 @@ Run `node scripts/check-scroll.mjs` to replay a trackpad flick and verify every 
 - The [test results](src/app/benchmarks/page.tsx) reference the source experiment reports in the engine checkout. Check those reports before changing benchmark figures on the homepage or elsewhere. Write field notes in `src/content/articles.ts`. See the [search and linking plan](docs/search-and-links.md) for cross-site destinations, test sources and launch checks.
 - `src/content/site.ts` supplies contact details and the public URL for canonical links, sharing cards, robots and the sitemap. The default is [rift.lt](https://rift.lt/). Set `NEXT_PUBLIC_SITE_URL` at build time if the public domain changes.
 
+## Consent and analytics
+
+The public Rift GA4 ID lives in `src/components/analytics.ts`. The client loads the Google tag only on the two HTTPS production hosts and only after an affirmative choice. The footer reopens Cookie settings. Keep Enhanced Measurement, including browser history and form interactions, and automatic user-provided data collection disabled in this stream. The site sends manual page views on canonical route changes. The access handler must confirm a real save before the site can report `sign_up` for a waitlist request or `generate_lead` for a technical evaluation or general enquiry. Test addresses and investor enquiries are excluded. Use the KV store to reconcile actual requests.
+
+Run `node scripts/check-analytics.mjs` with the loopback preview running. The test simulates production hostnames, intercepts requests locally and checks page views, consent withdrawal, form outcomes and test exclusions without contacting Google or saving a live request.
+
 ## Access requests
 
 The local Pages preview and the production Worker share the handler in `functions/api/access.js`. It validates each request and waits for a successful write to the `RIFT_ACCESS` KV binding. The local preview stores requests only on this device under `.wrangler/`.

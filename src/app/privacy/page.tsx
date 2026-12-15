@@ -11,6 +11,7 @@ export const metadata = pageMeta(
 export default function PrivacyPage() {
   return (
     <Policy
+      updated={{ iso: "2026-12-15", label: "15 December 2026" }}
       title={
         <>
           Privacy <em>policy</em>
@@ -56,10 +57,22 @@ export default function PrivacyPage() {
           id: "activity",
           heading: "Website activity",
           body: (
-            <p>
-              This website uses no browser tracking scripts. The hosting provider may keep technical
-              logs when it serves a page.
-            </p>
+            <>
+              <p>
+                If you allow analytics, we use Google Analytics cookies to measure page visits,
+                waitlist signups and completed enquiries. We send Google the public page address
+                without query parameters, the page title, selected referral sources and the type
+                of action. We keep your email, message and comparison records out of these events.
+              </p>
+              <p>
+                You can decline and still use the whole site. We remember your choice in this
+                browser. Use Cookie settings in the footer to change it or withdraw permission
+                and remove our analytics cookies. Read how{" "}
+                <a href="https://policies.google.com/technologies/partner-sites">
+                  Google uses information from partner sites
+                </a>. Our hosting provider may keep technical logs when it serves a page.
+              </p>
+            </>
           ),
         },
         {

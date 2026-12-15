@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { AnalyticsPreferences } from "./AnalyticsPreferences";
 import { Brand } from "./Brand";
 import { useCases } from "@/content/useCases";
 import { productLinks, resources } from "./NavigationLinks";
@@ -61,6 +62,7 @@ export function Footer() {
           <div>
             <Link href="/privacy/">Privacy</Link>
             <Link href="/terms/">Terms</Link>
+            <AnalyticsPreferences />
             <a href="#main">
               Back to top <ArrowUp size={14} />
             </a>
