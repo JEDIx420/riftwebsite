@@ -2,38 +2,43 @@ import Link from "next/link";
 import {
   ArrowDown,
   ArrowRight,
-  ArrowUpRight,
   Database,
   FileCheck2,
   FolderLock,
   Plus,
+  Unplug,
 } from "lucide-react";
 import { email, pageMeta } from "@/content/site";
-import { AgentAccess } from "./AgentAccess";
+import { ReportAccess } from "./ReportAccess";
 import { Shield } from "./Shield";
 import styles from "./security.module.css";
 
 export const metadata = pageMeta(
   "/security/",
-  "Security and data handling",
-  "See how Rift uses read-only sources, local processing and separate reports, and which controls stay with your team.",
+  "Local data processing and security",
+  "Run reconciliation on your own infrastructure. See what Rift reads, what reports and checkpoints retain, and which integrations your team controls.",
 );
 
 const checks = [
   {
     icon: Database,
-    title: "Limit access to the source",
-    text: "Start with approved exports or a read-only database account. Choose which fields Rift compares. Keep permission to change a price, issue a refund or update an account in the original system.",
-  },
-  {
-    icon: FolderLock,
-    title: "Protect files and reports",
-    text: "Large comparisons can use temporary files. Reports and temporary files can contain identifiers and business values. The optional scheduled worker also writes job status and history to a separate database. Apply your access, backup and retention policies to each location.",
+    title: "What does a checkpoint hold?",
+    text: "Rift stores file fingerprints, column names and types, row counts and key ranges. It also saves comparison totals and can keep examples of affected keys and fields for each group. Treat it as sensitive even if you limit the examples.",
   },
   {
     icon: FileCheck2,
-    title: "Keep an approval record",
-    text: "Compare a report’s fingerprint with a trusted copy to check for changes. A fingerprint alone cannot tell you who approved a correction. Record that decision in your existing review system.",
+    title: "What gets checked again?",
+    text: "Rift reads every listed file and checks its contents against the saved fingerprints. It reuses results for unchanged groups and compares affected groups again. Overlapping ranges can make one change trigger a full comparison.",
+  },
+  {
+    icon: FolderLock,
+    title: "How should we protect the files?",
+    text: "Restrict access to snapshots, reports, logs, temporary files and backups. Give each checkpoint a single writer. Its checksum can detect accidental damage but cannot prove who created it. If you lose trust in the checkpoint, rerun with a new state path.",
+  },
+  {
+    icon: Unplug,
+    title: "Which connections are optional?",
+    text: "Local file checks need no database connection, hosted service or AI model. You can add a PostgreSQL reader, scheduler or internal review portal separately. Configure permissions for each connection and review what your own logs or alerts send elsewhere.",
   },
 ];
 
@@ -44,38 +49,86 @@ export default function SecurityPage() {
         <div className={"wrap " + styles.split}>
           <div>
             <h1>
-              Run Rift where <em>your data lives.</em>
+              Check data <em>where it lives.</em>
             </h1>
             <p className="lead">
-              Compare records on your own infrastructure. You control what Rift reads, where reports
-              go and who can act on the results.
+              Run Rift on a machine your organization controls. Compare billing records,
+              transactions or migration snapshots locally, without uploading a second copy to a
+              reconciliation service.
             </p>
-            <a href="#agent-access" className="button">
-              Explore AI access <ArrowDown size={18} />
+            <a href="#report-access" className="button">
+              See what stays local <ArrowDown size={18} />
             </a>
           </div>
           <Shield />
         </div>
       </section>
 
-      <AgentAccess />
+      <section className={"wrap section " + styles.split} id="model-access">
+        <div>
+          <h2 className="heading">What leaves our network <em>when we ask AI about a payment?</em></h2>
+          <p className="lead">
+            You can reconcile files and review evidence without sending records
+            to a model. In the private evaluation, the assistant can check
+            supported questions against the current run. A reviewer still
+            decides whether to sign.
+          </p>
+          <p className="lead">
+            The website’s payout example uses invented records. Your browser
+            checks the example without contacting an AI service.
+          </p>
+          <Link href="/solutions/payments/" className="text-link">Inspect the sample records <ArrowRight size={16} /></Link>
+        </div>
+        <div className={styles.checks}>
+          <details open>
+            <summary>Cloud AI · proposed pilot scope <Plus size={20} /></summary>
+            <p>Cloud access requires a separately agreed integration. An example request
+              could include a question and counts only. “Could omitted fees explain
+              two gaps? Six batches checked. One existing match conflicts.”
+              This leaves out names, references, raw rows and amounts.</p>
+          </details>
+          <details>
+            <summary>Which fields reach the provider? <Plus size={20} /></summary>
+            <p>Before connecting, identify the receiving provider and region. Agree
+              which questions, identifiers, amounts and tool results it may receive.
+              A prompt can itself contain payment details. Anything sent to an
+              external service leaves your network.</p>
+          </details>
+          <details>
+            <summary>Who controls access and retention? <Plus size={20} /></summary>
+            <p>Agree who may ask questions, inspect answers and export evidence.
+              Confirm how the provider handles training, access logs, retention
+              and deletion for prompts and responses. Keep the connection disabled
+              until those terms are approved. Revoke access to stop new requests.</p>
+          </details>
+          <details>
+            <summary>Can an assistant sign or post? <Plus size={20} /></summary>
+            <p>The practice investigation tools can read evidence and test explanations.
+              They cannot sign a settlement or post a journal. Require a separate
+              reviewer and recheck any replacement file.</p>
+          </details>
+        </div>
+      </section>
+      <ReportAccess />
 
-      <section className="soft">
+      <section className="soft" id="checkpoint">
         <div className={"wrap section " + styles.split}>
           <div>
             <h2 className="heading">
-              Before your <em>first run.</em>
+              What stays <em>between runs?</em>
             </h2>
             <p className="lead">
-              We’re building a local AI option that can investigate differences on your servers.
-              Even with a local model, your team sets the access rules and approves changes.
+              When you enable incremental checks, Rift writes a checkpoint to a path you choose.
+              This local file lets the next run reuse verified results without keeping another copy
+              of every row.
             </p>
-            <a
-              className="text-link"
-              href="https://eagleeyesystems.in/solutions/private-ai-infrastructure"
-            >
-              Explore Eagle Eye’s private AI infrastructure <ArrowUpRight size={18} />
-            </a>
+            <p className="lead">
+              You can skip the checkpoint and compare from scratch. Your team controls access,
+              retention and deletion.
+            </p>
+            <Link className="text-link" href="/developers/#checkpoint">
+              Try the checkpoint workflow <ArrowRight size={18} />
+            </Link>
           </div>
           <div className={styles.checks} data-reveal>
             {checks.map(({ icon: Icon, title, text }, index) => (
@@ -92,6 +145,14 @@ export default function SecurityPage() {
         </div>
       </section>
 
+      <div className={styles.optional}>
+        <details>
+          <summary className="wrap">
+            Explore optional AI access <Plus size={20} />
+          </summary>
+          <ReportAccess agent />
+        </details>
+      </div>
       <section className={"wrap " + styles.contact} data-reveal>
         <div>
           <h2>Talk to us about security.</h2>
@@ -101,7 +162,7 @@ export default function SecurityPage() {
           </p>
         </div>
         <Link className="button" href="/contact/?intent=evaluation">
-          Request an evaluation <ArrowRight size={18} />
+          Discuss a private deployment <ArrowRight size={18} />
         </Link>
       </section>
     </>

@@ -86,3 +86,10 @@
     overflow-wrap: anywhere;
   }
 }
+/* Keep the tilted backing sheet within the mobile gutters when a long
+   calculation expands. The content itself stays fully visible. */
+@media (max-width: 480px) {
+  .demo::before, .demo:hover::before {
+    transform: rotate(1deg) translateY(-0.6%);
+  }
+}

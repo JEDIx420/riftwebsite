@@ -1,0 +1,44 @@
+{
+  "pair": {
+    "date": "2026-03-16",
+    "cutoff": "01:15",
+    "left": {
+      "csv": "payment_id,paid_on,currency,fee_minor\nP001,2026-03-16,USD,1250\nP002,2026-03-16,USD,1500\nP003,2026-03-16,USD,500\n",
+      "map": {
+        "headers": [
+          "payment_id",
+          "paid_on",
+          "currency",
+          "fee_minor"
+        ],
+        "id": "payment_id",
+        "date": "paid_on",
+        "currency": "currency",
+        "amount": "fee_minor",
+        "unit": "minor"
+      },
+      "count": 3,
+      "totals": "USD 32.50",
+      "final_export": true
+    },
+    "right": {
+      "csv": "entry_ref,posted_on,ccy,amount\nP001,2026-03-16,USD,15.00\nP002,2026-03-16,USD,12.50\nP003,2026-03-16,USD,5.00\n",
+      "map": {
+        "headers": [
+          "entry_ref",
+          "posted_on",
+          "ccy",
+          "amount"
+        ],
+        "id": "entry_ref",
+        "date": "posted_on",
+        "currency": "ccy",
+        "amount": "amount",
+        "unit": "major"
+      },
+      "count": 3,
+      "totals": "USD 32.50",
+      "final_export": true
+    }
+  }
+}

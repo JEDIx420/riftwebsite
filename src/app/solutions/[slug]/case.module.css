@@ -2,7 +2,7 @@
   transform: translateX(-4px);
 }
 .workflow,
-.agent {
+.outcome {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(50px, 8vw, 120px);
@@ -33,7 +33,7 @@
 }
 .method p,
 .evidence > p,
-.prompt p {
+.local p {
   color: var(--muted);
   margin-top: 10px;
   line-height: 1.65;
@@ -142,40 +142,31 @@
     transform: translateY(0);
   }
 }
-.agent {
+.outcome {
   align-items: center;
 }
-.agent > div:first-child p {
+.outcome > div:first-child p {
   max-width: 26em;
   margin-block: 20px 25px;
 }
-.prompt {
+.local {
   padding-left: clamp(32px, 4.5vw, 72px);
   border-left: 1px solid #b4cce2;
 }
-.prompt blockquote {
+.local h3 {
   color: var(--blue);
   font: italic 430 clamp(30px, 3vw, 42px) / 1.12 var(--serif);
   letter-spacing: -0.031em;
   text-wrap: balance;
 }
-.prompt p {
+.local p {
   color: #37536f;
   margin-top: 20px;
   font-size: clamp(16px, 1.3vw, 18px);
 }
-.reading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 18px 44px;
-  padding-block: 32px;
-}
 @media (max-width: 950px) {
   .workflow,
-  .agent,
-  .reading {
+  .outcome {
     max-width: 680px;
     grid-template-columns: minmax(0, 1fr);
     gap: 38px;
@@ -191,12 +182,7 @@
   .method h3 {
     font-size: 21px;
   }
-  .reading {
-    gap: 17px;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .prompt {
+  .local {
     border: none;
     border-top: 1px solid #b4cce2;
     padding: 32px 0 0;

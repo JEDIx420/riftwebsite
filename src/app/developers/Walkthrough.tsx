@@ -1,14 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeftRight, Check, Copy, FileJson, Terminal as Prompt } from "lucide-react";
-import report from "../../../public/examples/fee-comparison.json";
+import {
+  ArrowLeftRight,
+  Check,
+  CircleAlert,
+  Copy,
+  FileJson,
+  Terminal as Prompt,
+} from "lucide-react";
+import lines from "../../../public/examples/usage/lines.json";
+import report from "../../../public/examples/usage/report.json";
 import styles from "./guide.module.css";
 
 const command = (selfCheck = false) =>
-  `rift compare processor.csv ${selfCheck ? "processor.csv" : "bank.csv"} --schema fees.json --key payment_id --output json --non-interactive`;
+  `rift compare approved.parquet ${selfCheck ? "approved.parquet" : "staged.parquet"} --schema usage.json --key line_id --strict-coverage --engine auto --output json --non-interactive`;
 
-function CopyButton({ value, label }: { value: string; label: string }) {
+export function CopyButton({ value, label }: { value: string; label: string }) {
   const [feedback, setFeedback] = useState<"copied" | "manual" | null>(null);
   const manual = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
@@ -47,10 +55,9 @@ export function CopyCommand() {
   return <CopyButton value={command()} label="Copy comparison command" />;
 }
 
-type Payment = { id: string; processor: number; bank: number };
 const dollars = (cents: number) => "$" + (cents / 100).toFixed(2);
 
-export function Terminal({ payments }: { payments: Payment[] }) {
+export function Terminal() {
   const [selfCheck, setSelfCheck] = useState(false);
   const differences = selfCheck ? 0 : report.total_discrepancies;
 
@@ -65,35 +72,40 @@ export function Terminal({ payments }: { payments: Payment[] }) {
       <pre className={styles.command}>
         <code>
           <span aria-hidden="true">$ </span>
-          <b>rift compare</b> processor.csv {selfCheck ? "processor.csv" : "bank.csv"} {"\\\n"}
+          <b>rift compare</b> approved.parquet {selfCheck ? "approved.parquet" : "staged.parquet"}{" "}
+          {"\\\n"}
           {"  "}
-          <i>--schema</i> fees.json <i>--key</i> payment_id {"\\\n"}
+          <i>--schema</i> usage.json <i>--key</i> line_id {"\\\n"}
+          {"  "}
+          <i>--strict-coverage</i> <i>--engine</i> auto {"\\\n"}
           {"  "}
           <i>--output</i> json <i>--non-interactive</i>
         </code>
       </pre>
       <div className={styles.preview}>
         <table>
-          <caption>Sample comparison</caption>
+          <caption>Customer IDs by billing line</caption>
           <thead>
             <tr>
-              <th>ID</th>
-              <th>Processor</th>
-              <th>{selfCheck ? "Same file" : "Bank"}</th>
-              <th>Change</th>
+              <th scope="col">Line</th>
+              <th scope="col">Charge</th>
+              <th scope="col">Approved</th>
+              <th scope="col">{selfCheck ? "Same file" : "Staged"}</th>
             </tr>
           </thead>
           <tbody>
-            {payments.map(({ id, processor, bank }) => {
-              const value = selfCheck ? processor : bank;
-              const diff = value - processor;
+            {lines.map(({ line_id, approved, staged, bill_cents }) => {
+              const actual = selfCheck ? approved : staged;
+              const diff = actual !== approved;
+              const Status = diff ? CircleAlert : Check;
               return (
-                <tr key={id}>
-                  <th scope="row">{id}</th>
-                  <td>{dollars(processor)}</td>
-                  <td key={value}>{dollars(value)}</td>
-                  <td key={diff} className={diff ? styles.changed : styles.match}>
-                    {diff ? (diff > 0 ? "+" : "−") + dollars(Math.abs(diff)) : "Match"}
+                <tr key={line_id}>
+                  <th scope="row">{line_id}</th>
+                  <td>{dollars(bill_cents)}</td>
+                  <td>{approved}</td>
+                  <td key={actual} className={diff ? styles.changed : styles.match}>
+                    {actual} <Status size={15} aria-hidden="true" />
+                    <span className="sr-only">{diff ? "Mismatch" : "Match"}</span>
                   </td>
                 </tr>
               );
@@ -106,7 +118,7 @@ export function Terminal({ payments }: { payments: Payment[] }) {
           </strong>
           <button type="button" onClick={() => setSelfCheck(!selfCheck)}>
             <ArrowLeftRight size={15} />
-            {selfCheck ? "Compare with bank" : "Compare file to itself"}
+            {selfCheck ? "Compare with staged file" : "Compare file to itself"}
           </button>
         </div>
       </div>
@@ -125,7 +137,7 @@ run = subprocess.run(args.split(),
 if run.returncode == 1:
     data = json.loads(run.stdout)
     for row in data["discrepancies"]:
-        print(row["key"]["payment_id"])
+        print(row["key"]["line_id"])
 elif run.returncode != 0:
     print(run.stderr, file=sys.stderr)
 
@@ -134,19 +146,20 @@ raise SystemExit(run.returncode)`;
 const tabs = {
   Changes: {
     code: JSON.stringify({ discrepancies: report.discrepancies }, null, 2)
-      .replace(/\{\s+"payment_id": "(\d+)"\s+\}/g, '{"payment_id": "$1"}')
-      .replace(/\[\s+"fee_usd"\s+\]/g, '["fee_usd"]'),
+      .replace(/\{\s+"line_id": (\d+)\s+\}/g, '{"line_id": $1}')
+      .replace(/\[\s+"tenant_id"\s+\]/g, '["tenant_id"]'),
     detail:
-      "Both rows changed in fee_usd. The report identifies the payment and field. Read the original CSVs to see the amounts.",
+      "In the staged file, lines 102 and 103 differ in tenant_id. The report names each key and changed field. Open the local files to see the customer IDs.",
   },
   Summary: {
     code: JSON.stringify({ summary: report.summary }, null, 2),
-    detail: "Rift checked three payments. One matched, two changed and neither file had an extra row.",
+    detail:
+      "One line matched and two changed. Rift counts all differences even when the report only lists the first 100 by default. Use --max-diffs to change that limit.",
   },
   Python: {
     code: python,
     detail:
-      "Run this Python 3 script in the sample folder to print the changed IDs. It keeps Rift’s exit code so your pipeline can pause for review.",
+      "Run this Python 3 script in the sample folder. It prints 102 and 103 and passes exit code 1 to your job. Keep the file on hold for every nonzero exit.",
   },
 };
 
@@ -172,7 +185,7 @@ export function Report() {
       </pre>
       <p aria-live="polite">{detail}</p>
       <div className={styles.bar}>
-        <a className="text-link" href="/examples/fee-comparison.json">
+        <a className="text-link" href="/examples/usage/report.json">
           <FileJson size={17} /> Full report
         </a>
         <CopyButton

@@ -1,0 +1,248 @@
+rift-settlement {
+  display: block;
+  container-type: inline-size;
+  min-width: 0;
+  color: #102642;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 450;
+  line-height: 1.52;
+  text-align: left;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+rift-settlement * {
+  box-sizing: border-box;
+}
+.rs-shell {
+  background: white;
+  border: 1px solid #cfdfec;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 22px 65px -21px #0a355c38,
+    0 2px 8px #11366509;
+}
+.rs-head,
+.rs-head div,
+.rs-title,
+.rs-tools,
+.rs-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.rs-head {
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  background: #f8fbff;
+  border-bottom: 1px solid #dfebf6;
+  padding: 14px 5%;
+  font-size: 17px;
+}
+.rs-head span {
+  font-size: 12px;
+  color: #516883;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.rs-main {
+  padding: 5%;
+}
+.rs-title {
+  font-size: clamp(18px, 4.9cqw, 27px);
+  letter-spacing: -0.045em;
+  margin-bottom: 18px;
+}
+.rs-title strong {
+  font-weight: 585;
+}
+.rs-status {
+  border-radius: 18px;
+  color: #894115;
+  background: #fff1df;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.rs-status[data-clear] {
+  background: #e5f0ff;
+  color: #1648aa;
+}
+.rs-shell table {
+  width: 100%;
+  font: inherit;
+  font-size: clamp(12px, 2.95cqw, 16px);
+  border-spacing: 0;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+.rs-shell :is(th, td) {
+  padding: 10px 1%;
+  text-align: right;
+  border: 0;
+  border-bottom: 1px solid #e2e9f2;
+  background: transparent;
+  width: auto;
+  line-height: 1.5;
+}
+.rs-shell th:first-child {
+  text-align: left;
+}
+.rs-shell th {
+  font-weight: 600;
+}
+.rs-shell tfoot :is(th, td) {
+  font-weight: 650;
+  border-bottom: none;
+}
+.rs-shell thead th {
+  color: #4e637e;
+  font-size: 0.88em;
+  font-weight: 520;
+}
+.rs-shell [data-current] {
+  background: #f0f6ff;
+}
+.rs-shell [data-issue] {
+  color: #97400e;
+  font-weight: 600;
+}
+.rs-shell :is(button, a, select, input) {
+  font: inherit;
+  letter-spacing: normal;
+  min-height: 28px;
+  color: #154ebd;
+  border: 0;
+  background: transparent;
+  font-weight: 575;
+  cursor: pointer;
+  padding: 0;
+}
+.rs-shell button:hover,
+.rs-actions a:hover {
+  text-decoration: underline;
+}
+.rs-shell :focus-visible {
+  outline: 2px solid #1756d4;
+  outline-offset: 2px;
+}
+.rs-shell :is(input, select) {
+  border: 1px solid #b6cce3;
+  background: white;
+  border-radius: 6px;
+  color: #102642;
+  padding: 5px;
+  max-width: 100%;
+}
+.rs-shell input {
+  width: 6.2em;
+  text-align: right;
+  cursor: text;
+  font-weight: 460;
+}
+.rs-shell input[aria-invalid="true"] {
+  border-color: #a43018;
+}
+.rs-tools {
+  margin-bottom: 12px;
+}
+.rs-info {
+  border-left: 3px solid #3176fe;
+  background: #f1f6ff;
+  padding: 14px 16px;
+  margin-top: 13px;
+  border-radius: 0 9px 9px 0;
+  font-size: 14px;
+  min-height: 94px;
+}
+.rs-info b {
+  font-weight: 620;
+  color: #153e81;
+}
+.rs-info p {
+  margin: 4px 0 0;
+  color: #385476;
+  line-height: 1.5;
+  font-size: inherit;
+}
+.rs-actions {
+  margin-top: 18px;
+}
+.rs-actions,
+.rs-tools {
+  font-size: 14px;
+}
+.rs-actions a {
+  text-decoration: none;
+}
+.rs-actions button:first-child {
+  background: #1553d4;
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+.rs-actions button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+@container (max-width:445px) {
+  .rs-main {
+    padding: 4%;
+  }
+  .rs-shell :is(th, td) {
+    padding: 8px 0.5%;
+  }
+  .rs-actions,
+  .rs-tools,
+  .rs-info {
+    font-size: 13px;
+  }
+  .rs-actions button:first-child {
+    padding: 8px 10px;
+  }
+  .rs-info {
+    padding: 10px;
+    min-height: 90px;
+  }
+  .rs-title {
+    margin-bottom: 9px;
+  }
+  .rs-tools label {
+    font-size: 12px;
+  }
+  .rs-head {
+    padding: 9px 4%;
+    font-size: 15px;
+  }
+}
+@container (max-width:340px) {
+  .rs-shell input {
+    width: 5.6em;
+    padding: 4px 2px;
+  }
+  .rs-shell table {
+    font-size: 11px;
+  }
+  .rs-status {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  .rs-shell .rs-title {
+    font-size: 16px;
+    gap: 4px;
+  }
+  .rs-actions,
+  .rs-tools {
+    font-size: 12px;
+  }
+  .rs-tools label {
+    display: grid;
+  }
+  .rs-actions {
+    gap: 6px;
+  }
+}

@@ -368,7 +368,7 @@ p {
   left: -110px;
 }
 .view-all {
-  grid-column: auto;
+  grid-column: 1 / -1;
   color: var(--blue);
 }
 .nav-cta {

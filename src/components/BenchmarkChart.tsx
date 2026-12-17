@@ -14,15 +14,15 @@ interface BenchmarkRow {
 
 const BENCHMARK_DATA: BenchmarkRow[] = [
   {
-    workload: "100,000 Records (Parquet)",
+    workload: "100,000 Records / Side (Parquet)",
     engine: "In-memory (Optimized)",
     runtime: "0.113s",
-    peakRss: "42.1 MB",
+    peakRss: "139.9 MB",
     throughput: "884,955 rows/s",
     notes: "2.83× speedup over un-warmed baseline (0.320s median). Warm protocol.",
   },
   {
-    workload: "1,000,000 Records (Parquet)",
+    workload: "1,000,000 Records / Side (Parquet)",
     engine: "In-memory Reference",
     runtime: "4.05s",
     peakRss: "2,803 MB",
@@ -30,20 +30,20 @@ const BENCHMARK_DATA: BenchmarkRow[] = [
     notes: "Baseline in-memory key-indexed hash table; full dataset retained in RAM.",
   },
   {
-    workload: "1,000,000 Records (Parquet)",
+    workload: "1,000,000 Records / Side (Parquet)",
     engine: "External Sort/Merge (64MB)",
-    runtime: "2.03s",
-    peakRss: "98.0 MB",
-    throughput: "492,610 rows/s",
-    notes: "64MB sorter budget; streaming chunk spill to NVMe; 96.5% lower RSS.",
+    runtime: "1.75s",
+    peakRss: "108.6 MB",
+    throughput: "577,993 rows/s",
+    notes: "64MB sorter budget; streaming chunk spill to NVMe; ~96% lower RSS.",
   },
   {
-    workload: "5,000,000 Records (Parquet)",
+    workload: "5,000,000 Records / Side (Parquet)",
     engine: "External Sort/Merge (64MB)",
-    runtime: "10.19s",
-    peakRss: "97.3 MB",
-    throughput: "490,677 rows/s",
-    notes: "Constant bounded memory footprint despite 5× dataset volume scaling.",
+    runtime: "8.80s",
+    peakRss: "99.6 MB",
+    throughput: "568,266 rows/s",
+    notes: "64MB sorter budget; peak RSS stabilizes at ~97–100 MB on NVMe spill.",
   },
 ];
 
@@ -181,7 +181,7 @@ export function BenchmarkChart() {
 
             <div className="p-4 rounded-lg bg-[#08090B] border border-[#E1252D]/40">
               <span className="text-[11px] font-mono text-[#E1252D] block uppercase">Measured RSS</span>
-              <span className="text-sm font-mono font-bold text-white block mt-1">~97.3 MB Peak</span>
+              <span className="text-sm font-mono font-bold text-white block mt-1">~96–100 MB Peak</span>
               <p className="text-xs text-[#8E929B] mt-1.5">
                 Sum of Sorter + Reader + Runtime accounting under OS kernel monitoring.
               </p>
@@ -190,7 +190,7 @@ export function BenchmarkChart() {
 
           <div className="p-4 rounded-lg bg-[#08090B] border border-[#222733] font-mono text-xs text-[#8E929B]">
             <div className="text-[#F4F4F6] font-bold mb-1">Mathematical Accounting:</div>
-            <div>Process RSS = Sorter Budget (40 MB active) + Input Stream Buffers (18 MB) + Binary/Runtime (10 MB) ≈ 68–98 MB.</div>
+            <div>Process RSS = Sorter Budget (~40 MB active) + Input Stream Buffers (18 MB) + Binary/Runtime (10 MB) ≈ 68–98 MB streaming (up to ~127 MB during large discrepancy serialization).</div>
           </div>
         </div>
       )}

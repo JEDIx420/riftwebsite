@@ -1,0 +1,70 @@
+.panel {
+  background: white;
+  border-radius: 19px;
+  border: 1px solid #cfdeee;
+  overflow: hidden;
+  scroll-margin-top: 16px;
+  color: var(--ink);
+  --pad: clamp(17px, 1.85vw, 28px);
+}
+.bar, .bar span, .line, .actions, .choices, .history button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.bar {
+  padding: 13px var(--pad);
+  background: #f7faff;
+  border-bottom: 1px solid #dfe8f3;
+  color: #405c7b;
+  font-size: 12px;
+}
+.bar span { font-size: 17px; color: var(--ink); font-weight: 610; letter-spacing: -.04em; gap: 7px; }
+.bar svg { width: 27px; height: 25px; }
+.body { padding: var(--pad); }
+.line h2 { font-size: clamp(21px, 1.9vw, 27px); }
+.line span { color: #923d09; background: #fff1dc; padding: 6px 11px; border-radius: 22px; font-size: 12px; font-weight: 610; }
+.answer { margin: 18px 0 10px; padding: 14px 16px; background: #f1f6ff; border-left: 3px solid #4279fa; font-size: 15px; line-height: 1.48; color: #193a66; }
+.answer strong { display: block; margin-bottom: 4px; font-weight: 620; color: #123f94; }
+.panel table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; }
+.panel :is(th,td) { text-align: right; font-weight: 500; padding: 11px 6px; border-bottom: 1px solid #dee8f3; }
+.panel thead th { font-size: 13px; color: #496481; }
+.panel th:first-child { text-align: left; }
+.gap { background: #f0f5ff; }
+.conflict { background: #fff5e9; color: #883203; }
+.note, .detail p { margin-top: 12px; font-size: 13px; color: #405c7b; line-height: 1.5; }
+.actions { margin-top: 19px; flex-wrap: wrap; color: #405c7b; font-size: 13px; }
+.actions a, .detail summary { color: #124bc1; cursor: pointer; font-weight: 580; font-size: 14px; }
+.actions a:hover { text-decoration: underline; }
+.actions button { font-size: 14px; min-height: 42px; padding: 10px 14px; border-radius: 9px; gap: 8px; }
+.choices { justify-content: start; flex-wrap: wrap; margin-top: 18px; gap: 8px; }
+.choices button { background: #edf3fc; color: #163e76; font-size: 14px; padding: 10px 16px; border-radius: 24px; font-weight: 550; }
+.choices button[aria-pressed=true] { background: var(--blue); color: white; }
+.detail { margin-top: 18px; }
+.detail summary { list-style: revert; }
+.history { list-style: none; margin-block: 18px; }
+.history button { width: 100%; color: var(--ink); font-weight: 550; padding: 10px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.history button span { border-radius: 50%; background: #e5effe; color: #174190; width: 26px; line-height: 26px; font-size: 13px; }
+.history button small { margin-left: auto; color: #425f7e; }
+.history button[aria-current], .history button:hover { background: #f1f6ff; color: #174190; }
+.history button[aria-current] span { background: var(--blue); color: white; }
+@media (max-width: 520px) {
+  .panel { --pad: 15px; }
+  .panel :is(th,td), .panel thead th { font-size: 13px; padding: 10px 3px; }
+  .bar { font-size: 11px; }
+  .bar span { font-size: 15px; }
+  .answer { font-size: 14px; padding: 12px 13px; }
+  .actions :is(a,button), .choices button { font-size: 13px; }
+  .actions button, .choices button { padding-inline: 11px; }
+}
+@media (max-width: 374px) {
+  .panel { --pad: 11px; }
+  .panel :is(th,td), .panel thead th { font-size: 12px; padding-inline: 2px; }
+}
+/* Reserve the tallest explanation so moving through the timeline never
+   shifts the control under the pointer, even when the text wraps. */
+.timeline { display: grid; }
+.timeline > div { grid-area: 1 / 1; }
+.timeline > [aria-hidden=true] { visibility: hidden; }
+.actions button:hover { transform: none; }

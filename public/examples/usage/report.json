@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "total_source": 3,
+    "total_target": 3,
+    "matching": 1,
+    "modified": 2,
+    "deleted": 0,
+    "inserted": 0
+  },
+  "coverage": {
+    "source_schema": {
+      "fields": [
+        {
+          "name": "line_id",
+          "data_type": "int64",
+          "nullable": false
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "int64",
+          "nullable": false
+        },
+        {
+          "name": "bill_cents",
+          "data_type": "int64",
+          "nullable": false
+        }
+      ]
+    },
+    "target_schema": {
+      "fields": [
+        {
+          "name": "line_id",
+          "data_type": "int64",
+          "nullable": false
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "int64",
+          "nullable": false
+        },
+        {
+          "name": "bill_cents",
+          "data_type": "int64",
+          "nullable": false
+        }
+      ]
+    },
+    "comparison_schema": {
+      "fields": [
+        {
+          "name": "line_id",
+          "data_type": "int64",
+          "nullable": false
+        },
+        {
+          "name": "tenant_id",
+          "data_type": "int64",
+          "nullable": false
+        },
+        {
+          "name": "bill_cents",
+          "data_type": "int64",
+          "nullable": false
+        }
+      ]
+    },
+    "included_fields": [
+      "line_id",
+      "tenant_id",
+      "bill_cents"
+    ],
+    "excluded_source_fields": [],
+    "excluded_target_fields": [],
+    "unmapped_fields": [],
+    "compatibility_outcome": "identical",
+    "completeness": "full_coverage",
+    "complete_match_justified": false,
+    "source_observation": {
+      "status": "verified",
+      "fields": [
+        "bill_cents",
+        "line_id",
+        "tenant_id"
+      ]
+    },
+    "target_observation": {
+      "status": "verified",
+      "fields": [
+        "bill_cents",
+        "line_id",
+        "tenant_id"
+      ]
+    }
+  },
+  "discrepancies": [
+    {
+      "key": {
+        "line_id": 102
+      },
+      "change_type": "MODIFIED",
+      "differing_columns": [
+        "tenant_id"
+      ]
+    },
+    {
+      "key": {
+        "line_id": 103
+      },
+      "change_type": "MODIFIED",
+      "differing_columns": [
+        "tenant_id"
+      ]
+    }
+  ],
+  "total_discrepancies": 2,
+  "displayed_discrepancies": 2
+}

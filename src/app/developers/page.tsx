@@ -1,10 +1,7 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import Link from "next/link";
 import {
   ArrowDown,
   ArrowRight,
-  ArrowUpRight,
   Braces,
   CircleCheck,
   CircleStop,
@@ -14,138 +11,167 @@ import {
 } from "lucide-react";
 import { Closing } from "@/components/Section";
 import { pageMeta } from "@/content/site";
+import { ManifestFile, ManifestRuns, Pipeline } from "./Manifest";
 import { CopyCommand, Report, Terminal } from "./Walkthrough";
 import styles from "./guide.module.css";
 
 export const metadata = pageMeta(
   "/developers/",
-  "Developer guide to the Rift CLI",
-  "Run a local Rift comparison with two sample payment files. Inspect the JSON report and use the exit code to guide your agent or pipeline.",
+  "Rift CLI guide to local and incremental reconciliation",
+  "Run compare-manifest on local Parquet files, reuse verified results with a checkpoint and handle JSON and exit codes in an existing pipeline.",
 );
 
 const files = [
-  { name: "processor.csv", label: "Processor fees", icon: FileSpreadsheet },
-  { name: "bank.csv", label: "Bank fees", icon: FileSpreadsheet },
-  { name: "fees.json", label: "Comparison schema", icon: Braces },
+  {
+    name: "approved.parquet",
+    label: "Approved charges for Customer 4",
+    icon: FileSpreadsheet,
+  },
+  {
+    name: "staged.parquet",
+    label: "The file waiting to go out",
+    icon: FileSpreadsheet,
+  },
+  { name: "usage.json", label: "Column names and types", icon: Braces },
 ];
 
-// Read the fixed two-column fixtures at build time so the preview matches the downloads.
-function fees(filename: string) {
-  const csv = readFileSync(join(process.cwd(), "public", "examples", filename), "utf8");
-  return csv
-    .trim()
-    .split(/\r?\n/)
-    .slice(1)
-    .map((line) => {
-      const [id, amount] = line.split(",");
-      return { id, cents: Number(amount.replace(".", "")) };
-    });
-}
-
-const processor = fees("processor.csv");
-const bank = new Map(fees("bank.csv").map(({ id, cents }) => [id, cents]));
-const payments = processor.map(({ id, cents }) => ({ id, processor: cents, bank: bank.get(id)! }));
 const outcomes = [
   {
     code: 0,
     icon: CircleCheck,
-    name: "Continue",
-    text: "Every fee matches. The next task can start.",
+    name: "Match",
+    text: "The compared records agree. Confirm the input list and cutoff before your job proceeds.",
   },
   {
     code: 1,
     icon: GitCompareArrows,
-    name: "Route for review",
-    text: "Send the payment IDs and changed fields to the settlement team. Hold approval until they check the fees.",
+    name: "Differences found",
+    text: "Keep the report for review. Use the affected IDs and columns to investigate, then recheck the corrected data.",
   },
   {
     code: 2,
     icon: CircleStop,
-    name: "Stop the run",
-    text: "Read the error message. Check the file paths, column types and payment IDs before retrying.",
+    name: "Check failed",
+    text: "Read the error and verify the paths, schema and key uniqueness. Pause downstream steps on any failed or interrupted run.",
   },
 ];
 
 export default function DevelopersPage() {
   return (
     <>
-      <section className={styles.hero}>
+      <section className={styles.hero} id="manifest">
         <div className={`wrap section ${styles.split}`}>
           <div>
             <h1>
-              Compare two files <em>in one command.</em>
+              Compare locally. <em>Reuse the work.</em>
             </h1>
             <p className="lead">
-              The bank and the payment processor each report $32.50 in fees. Match the payments by
-              ID with the Rift CLI to find the two differences that cancel each other out.
+              A billing job rewrites one file. See how Rift checks the new price
+              without repeating every row comparison. These three results come
+              from the native Rust CLI on a small synthetic dataset.
             </p>
             <div className={styles.actions}>
-              <a className="button" href="#files">
+              <a
+                className="button"
+                href="/examples/manifest/rift-manifest.zip"
+                download
+              >
+                Download sample ZIP <Download size={17} />
+              </a>
+              <a className="text-link" href="#checkpoint">
                 Run it locally <ArrowDown size={17} />
               </a>
-              <a className="text-link" href="/examples/fee-comparison.json">
-                Open JSON report <ArrowUpRight size={17} />
-              </a>
             </div>
+            <p className={styles.tip}>
+              You’ll need a recent Rift CLI with <code>compare-manifest</code>.
+              You can{" "}
+              <Link
+                className={styles.inline}
+                href="/contact/?intent=evaluation"
+              >
+                request access
+              </Link>{" "}
+              or{" "}
+              <a className={styles.inline} href="/reconciliation-lab/">
+                try the browser lab
+              </a>
+              .
+            </p>
           </div>
-          <Terminal payments={payments} />
+          <ManifestRuns />
         </div>
       </section>
 
-      <section id="files" className={`wrap section ${styles.split}`}>
+      <section id="checkpoint" className={`wrap section ${styles.split}`}>
         <div>
           <h2 className="heading">
-            Run it <em>locally.</em>
+            Save a <em>checkpoint.</em>
           </h2>
           <p className="lead">
-            Save all three files in one folder. The sample uses fictional payments. If you need the
-            CLI,{" "}
-            <Link className={styles.inline} href="/contact/?intent=evaluation">
-              request access
-            </Link>{" "}
-            to the private evaluation.
+            A manifest lists the files on both sides and the key that pairs
+            their rows. A checkpoint saves the results between runs.
           </p>
-          <p className={styles.detail}>
-            Open a terminal in that folder with <code>rift</code> on your path. Paste the comparison
-            command and press Enter. Expect exit code <strong>1</strong> for these files.
-          </p>
-          <CopyCommand />
+          <ol className={styles.instructions}>
+            <li>
+              Extract the ZIP into a new folder. Open a terminal there with{" "}
+              <code>rift</code> on your path. Copy the{" "}
+              <a className={styles.inline} href="#manifest">
+                First run
+              </a>{" "}
+              command and run it to compare four files and create{" "}
+              <code>exports.state</code>.
+            </li>
+            <li>
+              Run it again unchanged. Rift hashes every file. Both groups match
+              the checkpoint, so <code>work.reused</code> is 2.
+            </li>
+            <li>
+              Replace <code>exports.json</code> in the command with{" "}
+              <code>updated.json</code>. Keep the state path. One group needs a
+              new comparison. Line 202 differs in <code>amount_cents</code>.
+            </li>
+          </ol>
+          <Link className="text-link" href="/benchmarks/#recheck">
+            See the billion-row recheck <ArrowRight size={17} />
+          </Link>
         </div>
         <div>
-          <ul className={styles.files}>
-            {files.map(({ name, label, icon: Icon }) => (
-              <li key={name}>
-                <a href={`/examples/${name}`} download>
-                  <Icon size={25} strokeWidth={1.65} />
-                  <span>
-                    <strong>
-                      <span className="sr-only">Download </span>
-                      {name}
-                    </strong>{" "}
-                    {label}
-                  </span>
-                  <Download size={19} />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className={styles.tip}>
-            <strong>Why a schema?</strong> A text key keeps the zero in <code>01</code>. A two-place
-            decimal keeps fees exact to the cent. Rift pairs rows by <code>payment_id</code> even
-            when their order changes.
-          </p>
+          <ManifestFile />
+          <details className={styles.contract}>
+            <summary>Which files qualify for incremental checks?</summary>
+            <p>
+              Use immutable local Parquet files. All must share up to 64 columns
+              in the same order. The key must be a unique, non-null signed Int64
+              across each side. Other fields may be nullable Int64 or Float64.
+              Floating-point values must match bit for bit.
+            </p>
+            <p>
+              Files with overlapping key ranges form one group. If all ranges
+              overlap, one edit can require a full comparison. Changing the key
+              or <code>--max-diffs</code> also prevents reuse. Omit{" "}
+              <code>--state</code> for a fresh scan.
+            </p>
+            <p>
+              For other types or comparison rules, use{" "}
+              <a className={styles.inline} href="#files">
+                rift compare
+              </a>
+              .
+            </p>
+          </details>
         </div>
       </section>
 
-      <section className="soft" id="report">
+      <section className="soft" id="pipeline">
         <div className={`wrap section ${styles.split}`}>
           <div>
             <h2 className="heading">
-              Give your AI agent <em>a next step.</em>
+              Connect your <em>pipeline.</em>
             </h2>
             <p className="lead">
-              Let the exit code decide what happens next. For this comparison, an agent can read the
-              JSON report and draft a review request for payments 01 and 02.
+              Start the check after both snapshots finish writing. Give each
+              checkpoint one writer and route the exit code through your
+              scheduler.
             </p>
             <ul className={styles.outcomes}>
               {outcomes.map(({ code, icon: Icon, name, text }) => (
@@ -160,19 +186,163 @@ export default function DevelopersPage() {
                 </li>
               ))}
             </ul>
-            <Link className="text-link" href="/benchmarks/#agents">
-              See how Rift checked an AI handoff <ArrowRight size={17} />
+            <p className={styles.detail}>
+              In the manifest report, <code>result.summary</code> gives complete
+              totals. With <code>--max-diffs 10</code>,{" "}
+              <code>result.discrepancies</code> includes up to ten examples per
+              change type. Keep reports and state in private storage.
+            </p>
+            <Link className="text-link" href="/security/#checkpoint">
+              What the checkpoint contains <ArrowRight size={17} />
+            </Link>
+          </div>
+          <Pipeline />
+        </div>
+      </section>
+
+      <section id="files" className={`wrap section ${styles.split}`}>
+        <div>
+          <h2 className="heading">
+            Just <em>two files?</em>
+          </h2>
+          <p className="lead">
+            Use <code>rift compare</code> for a single pair. In this separate
+            example both files total $250, but two lines now name the wrong
+            customer.
+          </p>
+          <ul className={styles.files}>
+            {files.map(({ name, label, icon: Icon }) => (
+              <li key={name}>
+                <a href={`/examples/usage/${name}`} download>
+                  <Icon size={25} strokeWidth={1.65} />
+                  <span>
+                    <strong>
+                      <span className="sr-only">Download </span>
+                      {name}
+                    </strong>{" "}
+                    {label}
+                  </span>
+                  <Download size={19} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.detail}>
+            Download all three files into a new folder. Run the command there.
+            Expect exit code 1. Compare the approved file with itself for a
+            clean result.
+          </p>
+          <CopyCommand />
+        </div>
+        <Terminal />
+      </section>
+
+      <section className="soft" id="report">
+        <div className={`wrap section ${styles.split}`}>
+          <div>
+            <h2 className="heading">
+              Read the <em>differences.</em>
+            </h2>
+            <p className="lead">
+              The single-pair report puts <code>summary</code> and{" "}
+              <code>discrepancies</code> at the top level. Inspect the two
+              changed lines or copy the Python example to print their IDs.
+            </p>
+            <p className={styles.detail}>
+              Rift pairs rows by <code>line_id</code> and compares{" "}
+              <code>tenant_id</code> and <code>bill_cents</code>. With{" "}
+              <code>--strict-coverage</code>, a skipped column also returns exit
+              code 1.
+            </p>
+            <p className={styles.detail}>
+              To generate the synthetic files yourself, save the{" "}
+              <a
+                className={styles.inline}
+                href="/examples/usage/lines.json"
+                download
+              >
+                sample rows
+              </a>{" "}
+              and run the{" "}
+              <a
+                className={styles.inline}
+                href="/examples/usage/build.sql"
+                download
+              >
+                SQL script
+              </a>{" "}
+              in DuckDB from the same folder.
+            </p>
+            <Link className="text-link" href="/benchmarks/#billion">
+              Read the billion-row test <ArrowRight size={17} />
             </Link>
           </div>
           <Report />
         </div>
       </section>
-      <Closing
-        title="Try Rift in your pipeline."
-        text="Tell us which two systems you want to compare and what your team needs to verify before a handoff."
-        href="/contact/?intent=evaluation"
-        action="Request a technical evaluation"
-      />
+      <section id="local-api" className={`wrap section ${styles.split}`}>
+        <div>
+          <h2 className="heading">
+            Embed a <em>settlement check.</em>
+          </h2>
+          <p className="lead">
+            With the private Desk pilot running, send two final CSV exports to
+            the local API. The stateless check returns original differences,
+            per-currency totals, possible swaps, a fingerprint and a verified
+            conversion hypothesis when supported.
+          </p>
+          <a
+            className={styles.inline}
+            href="/examples/settlement.json"
+            download
+          >
+            Download example request
+          </a>
+          <p>
+            Or use the Gateway fees template in Desk with the sample{" "}
+            <a className={styles.inline} href="/examples/settlement-left.csv">
+              processor
+            </a>{" "}
+            and{" "}
+            <a className={styles.inline} href="/examples/settlement-right.csv">
+              ledger
+            </a>{" "}
+            files. Use 16 March 2026, three rows and USD 32.50 on each side.
+          </p>
+        </div>
+        <div>
+          <h3>POST /api/v1/reconcile</h3>
+          <p>
+            Use a private analyst credential only on your own machine. Pass a
+            JSON body with the pair, mappings, business date, finality and
+            independently supplied control totals. Limit each CSV to 20,000 rows
+            and 3 MB.
+          </p>
+          <pre
+            style={{
+              whiteSpace: "pre-wrap",
+              overflowWrap: "anywhere",
+              padding: "20px",
+              background: "#edf5ff",
+              borderRadius: 12,
+              lineHeight: 1.65,
+              marginBlock: 16,
+            }}
+          >
+            <code>
+              {
+                'curl --fail-with-body http://127.0.0.1:4387/api/v1/reconcile -H "Content-Type: application/json" -H "Authorization: Bearer $RIFT_LOCAL_TOKEN" --data-binary @settlement.json'
+              }
+            </code>
+          </pre>
+          <p>
+            Expect two differences and a zero net total. A 200 response means
+            the check ran. Inspect the verdict. Invalid controls return 422. The
+            endpoint never writes the ledger or signs a close.
+          </p>
+        </div>
+      </section>
+      <Closing />
     </>
   );
 }

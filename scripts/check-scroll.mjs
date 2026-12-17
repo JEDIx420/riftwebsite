@@ -15,6 +15,7 @@ async function checkScroll(width, height) {
     page.setDefaultTimeout(10000);
     assert.ok((await page.goto(url)).ok());
     await page.locator('canvas[data-scene="day"][data-running]').waitFor();
+    await page.waitForSelector("#how-it-works .rs-shell");
     await page.evaluate(() => document.fonts.ready);
     const { starts, limit, space } = await page.evaluate(() => {
       const bar = document.querySelector("header").offsetHeight;
@@ -27,7 +28,7 @@ async function checkScroll(width, height) {
         space: innerHeight - bar,
       };
     });
-    assert.equal(starts.length, 5);
+    assert.equal(starts.length, 8);
     await page.mouse.move(width * 0.29, height * 0.54);
     const position = () => page.evaluate(() => Math.round(scrollY));
     const step = async (delta) => {
@@ -45,14 +46,13 @@ async function checkScroll(width, height) {
     }
     await page.waitForTimeout(550);
     const stops = [0, await position()];
-    assert.equal(stops[1], starts[1], label + " momentum skipped past results");
+    assert.ok(stops[1] >= space * 0.3 && stops[1] <= starts[1], label + " momentum skipped the investigation");
+    if (starts[1] <= space + 32) assert.equal(stops[1], starts[1], label + " desktop first step");
+    else assert.ok(stops[1] < starts[1], label + " stacked payout card needs a reading stop");
     while (stops.at(-1) < limit) {
       const next = await step(100);
       const distance = next - stops.at(-1);
-      assert.ok(
-        distance >= space * 0.3 || (next === limit && distance > 0),
-        label + " short or stalled step at " + next,
-      );
+      assert.ok(distance >= space * 0.3, label + " short or stalled step at " + next);
       assert.ok(distance <= space + 41, label + " skipped content at " + next);
       stops.push(next);
     }

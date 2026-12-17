@@ -4,48 +4,32 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  CircleCheck,
-  Database,
-  Workflow,
-  Play,
-  Bot,
+  LockKeyhole,
+  Files,
+  SearchCheck,
+  ClipboardCheck,
+  Server,
+  ChevronDown,
+  ShieldCheck,
 } from "lucide-react";
-import { useCases } from "@/content/useCases";
 import { pageMeta, siteURL } from "@/content/site";
-import { Example } from "@/components/Example";
 import { Valley } from "@/components/Valley";
 import { EarlyAccess } from "@/components/EarlyAccess";
-import { CloudBill } from "@/components/CloudBill";
 import { Chapters } from "@/components/Chapters";
 import { Metric } from "@/components/Metric";
-import { caseIcons } from "@/components/NavigationLinks";
+import { Settlement, Receipts } from "@/components/Settlement";
+import { PayoutReview, TrySettlement } from "@/components/PayoutReview";
+import { Plans } from "@/components/Plans";
 import styles from "./home.module.css";
+import s from "./payments.module.css";
 
 const description =
-  "Explore autonomous reconciliation with local AI. See how Rift checks agent-led migrations, bank settlements, cloud bills and access permissions.";
-export const metadata = pageMeta("/", "Rift — Agentic reconciliation with local AI", description);
-
-const figures = [
-  { icon: Database, value: "5.97M", caption: "Records compared", study: "scale" },
-  { icon: Bot, value: "1M", caption: "Simulated agent events", study: "traces" },
-  {
-    icon: Workflow,
-    value: "195,679",
-    caption: "Transactions in a migration test",
-    study: "migration",
-  },
-  { icon: CircleCheck, value: "56/56", caption: "Billing tests passed", study: "billing" },
-];
-
-const areas = [
-  { name: "Finance & banking", cases: ["banking", "payments", "enterprise", "billing"] },
-  {
-    name: "AI, cloud & cybersecurity",
-    cases: ["agent-migrations", "agents", "cloud", "cybersecurity"],
-  },
-  { name: "Data operations", cases: ["data-engineering", "healthcare", "research"] },
-];
-const bySlug = (slug: string) => useCases.find((item) => item.slug === slug)!;
+  "Compare processor payouts with bank deposits and ledger entries. Test a fee explanation, see what still needs review and plan a private settlement pilot.";
+export const metadata = pageMeta(
+  "/",
+  "Rift — Payment reconciliation for finance teams",
+  description,
+);
 const schema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -61,119 +45,276 @@ const schema = {
     url: "https://eagleeyesystems.in/",
   },
   featureList: [
-    "Record comparison",
-    "Agent handoff verification",
-    "Data migration checks",
-    "Testing explanations for differences",
+    "Payment and settlement reconciliation",
+    "Exception review and evidence export",
+    "Verification of supported explanations",
+    "Incremental comparison of multi-file Parquet datasets",
   ],
 };
-
 export default function Home() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        }}
       />
       <Chapters />
-      <section data-chapter="" className={styles.hero}>
-        <div className={styles.art} aria-hidden="true">
+      <section data-chapter="" className={styles.hero + " " + s.hero}>
+        <div className={styles.art} aria-hidden>
           <Image src="/images/rift-valley-clear.webp" alt="" preload fill />
         </div>
-        <div className={"wrap " + styles.copy}>
-          <h1>
-            Find what
-            <br />
-            <em>doesn’t add up.</em>
-          </h1>
-          <p>
-            Rift compares millions of records across systems. Its local AI agent will trace each
-            mismatch back to the source.
-          </p>
-          <div className={styles.actions}>
-            <a className="button" href="#early-access">
-              Join the waitlist <ArrowRight size={18} />
-            </a>
-            <a className="button secondary" href="#how-it-works">
-              <Play fill="currentColor" size={15} /> See how it works
-            </a>
+        <div className={"wrap " + s.top}>
+          <div className={s.headline}>
+            <div className={s.label}>Payment reconciliation for finance teams</div>
+            <h1>
+              Can you sign off on <em>yesterday’s payouts?</em>
+            </h1>
+            <p>
+              Rift checks your processor’s payouts against your bank and ledger.
+              Ask the AI assistant whether fees explain a gap. See which payments support the
+              answer and which ones rule it out.
+            </p>
+            <div className={s.actions}>
+              <TrySettlement />
+              <Link
+                className="button secondary"
+                href="/contact/?intent=payments"
+              >
+                Plan a private pilot <ArrowUpRight size={16} />
+              </Link>
+            </div>
+            <span className={s.trust}>
+              <LockKeyhole size={16} /> Runs on your infrastructure · Your team signs off
+            </span>
+          </div>
+          <div className={s.preview} data-reading-break="">
+            <PayoutReview compact />
           </div>
         </div>
         <a
           className={styles.down}
           href="#how-it-works"
-          aria-label="Scroll to the test results and AI example"
+          aria-label="See how Rift works"
         >
-          <ArrowDown size={21} strokeWidth={1.8} />
+          <ArrowDown size={21} />
         </a>
         <Valley />
       </section>
-      <div data-chapter="" id="how-it-works" className={styles.investigation}>
-        <section className={styles.proof} aria-label="Rift test results">
-          <div className={"wrap " + styles.stats}>
-            {figures.map(({ icon: Icon, value, caption, study }) => (
-              <Link data-metric="" href={"/benchmarks/#" + study} key={study}>
-                <strong>
-                  <Icon strokeWidth={1.65} />
-                  <Metric value={value} />
-                </strong>
-                <span>
-                  {caption}
-                  <ArrowUpRight aria-hidden="true" size={15} />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-        <section className={"wrap section " + styles.agentWrap}>
-          <div data-reveal="">
-            <h2 className="heading">
-              An AI investigator <em>on your servers.</em>
-            </h2>
+      <section data-chapter="" id="investigation" className={s.wash}>
+        <div className={"wrap " + s.split}>
+          <div>
+            <div className={s.label}>AI-assisted investigation · Practice example</div>
+            <h2 className="heading">Two gaps explained. <em>One reason to pause.</em></h2>
             <p className="lead">
-              We’re pairing Rift with a local model of <strong>1 to 10 billion parameters.</strong>{" "}
-              Ask why a bill went up. The agent will trace the charge to the invoice, find the
-              agreed rate and test its explanation across every line.
+              The ledger is $4.00 higher on one payout and $1.50 higher on another.
+              Both differences equal processing fees. It looks as if the ledger left them out.
             </p>
             <p className="lead">
-              The same agent could catch a lost opt-out during a migration or flag access that
-              survived a role change. You get the affected records and a next step to approve.
+              Rift tests that idea against all six batches, including those that
+              already match. It finds a $49 payout the rule would put out of balance.
             </p>
-            <Link className="text-link" href="/product/#agents">
-              Explore agentic reconciliation <ArrowRight size={18} />
+            <Link className="text-link" href="/solutions/payments/">
+              Compare both ledger exports <ArrowRight size={16} />
             </Link>
           </div>
-          <CloudBill />
-        </section>
-      </div>
-      <div data-chapter="" className={"soft " + styles.walkthrough}>
-        <Example cases={["agent-migrations", "payments", "agents"].map(bySlug)} />
-      </div>
-      <section data-chapter="" className={"wrap section " + styles.directory}>
-        <h2 className="heading">
-          One engine. <em>Across your enterprise.</em>
-        </h2>
-        <div className={styles.areas}>
-            {areas.map((area, index) => (
-              <div key={area.name} data-reading-break={index === 1 ? "" : undefined}>
-              <h3>{area.name}</h3>
-              {area.cases.map(bySlug).map(({ slug, title }) => {
-                const Icon = caseIcons[slug];
-                return (
-                  <Link href={"/solutions/" + slug + "/"} key={slug}>
-                    <Icon size={20} strokeWidth={1.65} />
-                    {title}
-                    <ArrowUpRight size={17} />
-                  </Link>
-                );
-              })}
-            </div>
-          ))}
+          <div data-reading-break="">
+            <h3>What should the analyst do?</h3>
+            <p className="lead">Check the fee postings for B101 and B102. Leave B103 alone.
+              Ask for a corrected export if the postings are wrong.</p>
+            <h3>What does the controller see?</h3>
+            <p className="lead">The original records, the revised file and the decision on
+              each version. A new file requires a fresh review.</p>
+            <p className={s.note}>This walkthrough uses simulated payments from a private Rift evaluation.
+              The browser example sends nothing to an AI provider.</p>
+            <Link className="text-link" href="/product/">
+              Follow the review to sign-off <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
-        <Link className="text-link" href="/solutions/">
-          Explore all {useCases.length} use cases <ArrowRight size={18} />
-        </Link>
       </section>
+      <section data-chapter="" id="how-it-works" className={"wrap " + s.split}>
+        <div>
+          <div className={s.label}>
+            Try it yourself · Sample USD payments
+          </div>
+          <h2 className="heading">
+            The totals match. <em>The transactions don’t.</em>
+          </h2>
+          <p className="lead">
+            Two payments are off by $2.50 in opposite directions. Both exports
+            still add up to $32.50. Would you approve the settlement?
+          </p>
+          <ol className={s.steps}>
+            <li>
+              Select a payment or change a received amount. Leave it blank to
+              simulate a missing entry.
+            </li>
+            <li>
+              Load the corrected export, sign the sample and save the evidence.
+              Change a value to reopen it.
+            </li>
+          </ol>
+          <p className={s.note}>
+            This three-payment exercise runs in this tab. Use invented amounts.
+            In the private workspace, a separate reviewer signs the close.
+          </p>
+          <Link className="text-link" href="/product/">
+            Explore payment operations <ArrowRight size={16} />
+          </Link>
+        </div>
+        <div data-reading-break="">
+          <Settlement />
+        </div>
+      </section>
+      <section data-chapter="" id="explanations" className={s.wash}>
+        <div className={"wrap " + s.split}>
+          <div>
+            <div className={s.label}>
+              Public data study · New York taxi receipts
+            </div>
+            <h2 className="heading">
+              One pattern explained <em>97.44% of the differences.</em>
+            </h2>
+            <p className="lead">
+              The sum of the listed charges disagreed with the reported total on
+              2,050,843 complete receipts. Rift found a calculation that
+              reproduced 1,998,283 of those totals exactly.
+            </p>
+            <p className="lead">
+              Rift checked every complete receipt, including the ones that
+              already balanced. The remaining 52,560 differences fell into 57
+              groups for investigation.
+            </p>
+            <p className={s.note}>
+              This measures arithmetic agreement. It cannot establish
+              overbilling, business intent or time saved.
+            </p>
+            <Link className="text-link" href="/benchmarks/#receipts">
+              Inspect the research method <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div data-reading-break="">
+            <Receipts />
+          </div>
+        </div>
+      </section>
+      <section data-chapter="" id="deployment" className={"wrap " + s.split}>
+        <div>
+          <div className={s.label}>Private deployment</div>
+          <h2 className="heading">
+            Keep financial data <em>inside your network.</em>
+          </h2>
+          <p className="lead">
+            Run Rift on hardware you control. Your team keeps the source files,
+            checks individual entries and retains the evidence behind each
+            decision.
+          </p>
+          <p className="lead">
+            You can run comparisons without AI. If you connect a cloud model,
+            agree which fields it may receive before sharing any evidence.
+          </p>
+          <Link className="text-link" href="/security/">
+            How Rift handles your data <ArrowRight size={16} />
+          </Link>
+        </div>
+        <figure className={s.boundary} data-reading-break="">
+          <figcaption>
+            <Server size={19} /> Your infrastructure · Local pilot
+          </figcaption>
+          {[
+            [Files, "Source exports", "Processor · Bank · Ledger"],
+            [
+              SearchCheck,
+              "Rift on your machine",
+              "Validate files, compare payments, test explanations",
+            ],
+            [
+              ClipboardCheck,
+              "Finance review",
+              "Investigate, correct and sign off",
+            ],
+            [
+              ShieldCheck,
+              "Local evidence",
+              "Source references, decisions and run history",
+            ],
+          ].map(([Icon, title, text], i) => {
+            const Glyph = Icon as typeof Server;
+            return (
+              <div key={i}>
+                <Glyph size={22} />
+                <span>
+                  <b>{String(title)}</b>
+                  {String(text)}
+                </span>
+                {i !== 3 && <ChevronDown size={18} />}
+              </div>
+            );
+          })}
+          <p>
+            Source files stay on this host. The operator chooses whether to
+            export a report. No external model is required.
+          </p>
+        </figure>
+      </section>
+      <section data-chapter="" id="performance" className={s.wash}>
+        <div className={"wrap " + s.performance}>
+          <div className={s.label}>
+            Engineering evidence · Two separate tests
+          </div>
+          <h2 className="heading">
+            A billion records <em>on a laptop.</em>
+          </h2>
+          <p className="lead">
+            Comparing two prepared files and investigating a change across 77
+            months of data are different jobs. Here’s what each took.
+          </p>
+          <div className={s.benches}>
+            {[
+              [
+                "Synthetic billing comparison",
+                "3.26 s",
+                "15.68 s",
+                "103.6 MiB",
+                "3,200 known differences found across a billion records per side. Saved results supported later rechecks.",
+                "billion",
+              ],
+              [
+                "Public trip data with planted changes",
+                "31.37 s",
+                "212.47 s",
+                "1,220 MiB",
+                "A rule explained 553,609,812 changes. Rift isolated the one remaining cent across a billion prepared pairs.",
+                "wide",
+              ],
+            ].map(([name, time, cpu, mem, summary, key]) => (
+              <article data-metric="" key={name}>
+                <h3>{name}</h3>
+                <strong>
+                  <Metric value={time} />
+                </strong>
+                <p>{summary}</p>
+                <div>
+                  CPU time <b>{cpu}</b> · Peak memory <b>{mem}</b>
+                </div>
+                <Link href={"/benchmarks/#" + key} className="text-link">
+                  See method and comparison <ArrowRight size={16} />
+                </Link>
+              </article>
+            ))}
+          </div>
+          <p className={s.note} id="recheck">
+            Active processing time on prepared inputs. The desktop pilot has
+            smaller import limits.{" "}
+            <Link href="/reconciliation-lab/#incremental">
+              Try an incremental recheck →
+            </Link>
+          </p>
+        </div>
+      </section>
+      <Plans home />
       <EarlyAccess />
     </>
   );

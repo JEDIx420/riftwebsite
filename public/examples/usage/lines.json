@@ -1,0 +1,5 @@
+[
+  { "line_id": 101, "approved": 4, "staged": 4, "bill_cents": 12000 },
+  { "line_id": 102, "approved": 4, "staged": 5, "bill_cents": 8000 },
+  { "line_id": 103, "approved": 4, "staged": 5, "bill_cents": 5000 }
+]

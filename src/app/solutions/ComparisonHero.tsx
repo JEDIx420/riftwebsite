@@ -25,14 +25,19 @@ export function Contours() {
   );
 }
 
-export function ComparisonHero({ item, children }: { item: UseCase; children: ReactNode }) {
+type HeroProps = { children: ReactNode } & (
+  | { item: UseCase; panel?: never }
+  | { item?: never; panel: ReactNode }
+);
+
+export function ComparisonHero({ item, children, panel }: HeroProps) {
   return (
     <section className={styles.hero}>
       <Contours />
       <div className={"wrap " + styles.inner}>
         <div className={styles.intro}>{children}</div>
         <div className={styles.demo}>
-          <Comparison item={item} />
+          {item ? <Comparison item={item} /> : panel}
         </div>
       </div>
     </section>

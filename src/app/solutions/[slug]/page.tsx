@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ComparisonHero } from "../ComparisonHero";
 import { briefs } from "./briefs";
+import { Payments } from "./Payments";
 import { RecordReview } from "./RecordReview";
 import styles from "./case.module.css";
+import { CloudBill } from "@/components/CloudBill";
 import { Closing } from "@/components/Section";
 import { pageMeta } from "@/content/site";
 import { useCases } from "@/content/useCases";
@@ -25,39 +27,12 @@ async function lookup({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const item = await lookup(props);
-  return pageMeta("/solutions/" + item.slug + "/", item.title, item.summary);
+  return pageMeta("/solutions/" + item.slug + "/", item.slug === "payments" ? "Payout reconciliation across processor, bank and ledger" : item.title, item.summary);
 }
 
 export default async function UseCasePage(props: Props) {
   const item = await lookup(props);
-  const testID: Record<string, string> = {
-    agents: "agents",
-    "agent-migrations": "migration",
-    cloud: "billing",
-    billing: "billing",
-    "data-engineering": "scale",
-    cybersecurity: "accuracy",
-  };
-  const resources: Record<string, [string, string]> = {
-    agents: [
-      "Practice an agent handoff in Eagle Eye Academy",
-      "https://eagleeyesystems.in/academy/curriculum/14-agent-engineering/40-multi-session-handoff",
-    ],
-    "agent-migrations": [
-      "Explore agent workflows with Eagle Eye",
-      "https://eagleeyesystems.in/blog/enterprise-ai-orchestration-handbook-2026",
-    ],
-    cloud: [
-      "Compare hosted and private AI costs for document search",
-      "https://eagleeyesystems.in/tools/rag-cost-calculator",
-    ],
-    cybersecurity: [
-      "Explore private AI access controls",
-      "https://eagleeyesystems.in/solutions/private-ai-infrastructure",
-    ],
-    enterprise: ["Try Eagle Eye’s inventory comparison", "https://eagleeyesystems.in/rift"],
-  };
-  const resource = resources[item.slug];
+  if (item.slug === "payments") return <Payments />;
   const brief = briefs[item.slug];
 
   return (
@@ -75,7 +50,7 @@ export default async function UseCasePage(props: Props) {
         </h1>
         <p className="lead">{item.scenario}</p>
         <Link href="/solutions/" className={"text-link " + styles.back}>
-          <ArrowLeft size={17} /> All use cases
+          <ArrowLeft size={17} /> All solutions
         </Link>
       </ComparisonHero>
 
@@ -104,39 +79,41 @@ export default async function UseCasePage(props: Props) {
       </section>
 
       <section className="soft">
-        <div className={"wrap section " + styles.agent}>
+        <div className={"wrap section " + styles.outcome}>
           <div>
             <h2 className="heading">
-              Ask the <em>local AI agent.</em>
+              What your team <em>receives.</em>
             </h2>
-            <p className="lead">
-              We’re building a local model into Rift so your team can start an investigation with a
-              question.
-            </p>
-            <Link href="/product/#agents" className="text-link">
-              See how Rift checks the AI’s work <ArrowRight size={17} />
-            </Link>
+            <p className="lead">{brief.outcome}</p>
+            <a href={brief.href} className="text-link">
+              {brief.action} <ArrowRight size={17} />
+            </a>
           </div>
-          <div className={styles.prompt} data-reveal>
-            <blockquote>“{brief.prompt}”</blockquote>
-            <p>{brief.approach}</p>
+          <div className={styles.local} data-reveal>
+            <h3>Why run it locally?</h3>
+            <p>{brief.local}</p>
           </div>
         </div>
       </section>
-      <div className={"wrap " + styles.reading}>
-        <Link className="text-link" href={"/benchmarks/#" + (testID[item.slug] ?? "accuracy")}>
-          See how we test Rift <ArrowRight size={17} />
-        </Link>
-        {resource && (
-          <a className="text-link" href={resource[1]}>
-            {resource[0]} <ArrowUpRight size={17} />
-          </a>
-        )}
-      </div>
+      {item.slug === "cloud" && (
+        <section className={"wrap section " + styles.outcome}>
+          <div className={styles.method}>
+            <h2 className="heading">
+              What is the <em>discount worth?</em>
+            </h2>
+            <p className="lead">
+              Change the agreed rate for the $30,000 storage charge. See how much Finance would need
+              to dispute if the provider billed the full list price.
+            </p>
+          </div>
+          <CloudBill />
+        </section>
+      )}
       <Closing
-        title="Where do your records disagree?"
-        text="Bring one question to a private evaluation. Start with a description of your workflow, and keep your records on your own systems."
+        title="What would you like to verify?"
+        text="Describe the systems you compare and the errors you need to catch. Keep the records on your own infrastructure."
         href={"/contact/?intent=" + item.slug}
+        action="Discuss this use case"
       />
     </>
   );

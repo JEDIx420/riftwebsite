@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Banknote, SquareCheckBig, Database } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Banknote, Files, Database } from "lucide-react";
 import { pageMeta } from "@/content/site";
 import { Metric } from "@/components/Metric";
 import styles from "./company.module.css";
@@ -7,30 +7,30 @@ import styles from "./company.module.css";
 export const metadata = pageMeta(
   "/company/",
   "About Eagle Eye",
-  "Meet the team building Rift and learn how we test reconciliation for people and AI agents.",
+  "Meet the engineering and research team behind Rift. See how Eagle Eye tests large-scale data reconciliation on everyday hardware.",
 );
 
 const studies = [
   {
+    id: "billion",
+    icon: Database,
+    value: "1 billion",
+    title: "Records per dataset",
+    body: "On a laptop, Rift identified all 3,200 differences we placed in two synthetic datasets.",
+  },
+  {
     id: "billing",
     icon: Banknote,
-    value: "56/56",
-    title: "Billing decisions",
-    body: "We moved a charge from one line to another. The totals still balanced. Rift flagged both changes.",
+    value: "£0",
+    title: "Change in the invoice total",
+    body: "In a billing rehearsal, we added £4 to one line and took £4 off another. Rift flagged both lines on the same invoice.",
   },
   {
-    id: "agents",
-    icon: SquareCheckBig,
-    value: "10/10",
-    title: "Agent handoffs",
-    body: "Two AI agents faced the same five scenarios. Rift caught the cases where the tests passed on an earlier version of the code.",
-  },
-  {
-    id: "scale",
-    icon: Database,
-    value: "5.97M",
-    title: "Records compared",
-    body: "We changed, added and removed records in a public dataset. Rift found all 2,392 differences on each of three runs.",
+    id: "recheck",
+    icon: Files,
+    value: "99/100",
+    title: "Groups reused",
+    body: "After we replaced one file, Rift reused 99 verified results. A new full comparison confirmed every finding.",
   },
 ];
 
@@ -43,30 +43,30 @@ export default function CompanyPage() {
             Built at <em>Eagle Eye.</em>
           </h1>
           <p className="lead">
-            We’re building Rift for the people who sign off on an audit, a migration or an AI
-            handoff. They all have the same question. Did the right information make it to the other
-            side?
+            We’re an engineering and research team building more efficient data infrastructure. We
+            built Rift to help companies verify large datasets on hardware they already control.
           </p>
-          <Link href="/contact/?intent=general" className="button">
-            Talk to us <ArrowRight size={18} />
+          <Link href="/contact/?intent=evaluation" className="button">
+            Request a pilot <ArrowRight size={18} />
           </Link>
         </div>
       </section>
       <section className={"wrap section " + styles.story}>
         <div>
           <h2 className="heading">
-            We start with the <em>hard cases.</em>
+            How do we <em>test the answers?</em>
           </h2>
           <p className="lead">
-            A finance team can balance every invoice and still lose a credit. An AI agent can pass a
-            test and then change the code. How would you spot either mistake in a summary?
+            Finance needs to trust the new ledger. Engineering wants to know how much work
+            tomorrow’s correction will take. Both questions shape the way we test Rift.
           </p>
           <p className="lead">
-            At Eagle Eye, we put those mistakes into test data on purpose. We know what changed
-            before Rift runs, so we can check its work down to the individual record.
+            We plant errors, record them independently and check the answers record by record. We
+            also measure processing time and memory, and publish where another approach worked
+            better.
           </p>
           <Link href="/benchmarks/" className="text-link">
-            Read all seven studies <ArrowRight size={17} />
+            Explore the test results <ArrowRight size={17} />
           </Link>
         </div>
         <div>
@@ -98,17 +98,18 @@ export default function CompanyPage() {
               The team <em>behind Rift.</em>
             </h2>
             <p className="lead">
-              Eagle Eye Research and Deployment Labs Private Limited is based in India. We build
-              private AI systems and help teams run them on their own infrastructure.
+              Eagle Eye Research and Deployment Labs Private Limited is based in India. Our work
+              spans data infrastructure, automation and applied research. We’re exploring how to
+              explain unexpected changes while keeping the evidence inside a company’s own systems.
             </p>
           </div>
           <div className={styles.links}>
-            <a href="https://eagleeyesystems.in/rift">
-              Try the inventory demo <ArrowUpRight size={17} />
+            <a href="/reconciliation-lab/">
+              Try the billing example <ArrowRight size={17} />
             </a>
-            <a href="https://eagleeyesystems.in/solutions/private-ai-infrastructure">
-              Private AI infrastructure <ArrowUpRight size={17} />
-            </a>
+            <Link href="/contact/?intent=general">
+              Talk to the team <ArrowRight size={17} />
+            </Link>
             <a href="https://eagleeyesystems.in/">
               Visit Eagle Eye Systems <ArrowUpRight size={17} />
             </a>

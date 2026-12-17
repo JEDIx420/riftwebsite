@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
-import { trackAccess, type AccessForm } from "./analytics";
+import { trackInvestigation, trackAccess, type AccessForm } from "./analytics";
 
 function testAddress(value: FormDataEntryValue) {
   if (typeof value !== "string") return true;
@@ -52,6 +52,7 @@ export function useAccess(form: AccessForm) {
         ) {
           const contact = payload.interest !== "Early access";
           trackAccess(form, contact ? "generate_lead" : "sign_up");
+          if (payload.interest === "Payment settlements") trackInvestigation("request_settlement_pilot");
         }
       } else {
         setStatus("idle");

@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Archive, Building2, ChevronRight, Files } from "lucide-react";
+import {
+  ArrowRight,
+  Archive,
+  Building2,
+  ChevronRight,
+  Files,
+} from "lucide-react";
 import { Mark } from "@/components/Brand";
 import styles from "./licensing.module.css";
 
@@ -10,14 +16,14 @@ const paths = [
   {
     icon: Files,
     label: "Test Rift with my team",
-    title: "Evaluation",
+    title: "Local pilot",
     scope: "Internal testing",
-    term: "Time-limited",
+    term: "Agreed in writing",
     agreement: "Written evaluation terms",
     summary:
-      "Compare your own records and measure performance in an environment your team controls.",
+      "Choose one workload. Test a known discrepancy, measure a full comparison and see how much work a repeat check can reuse.",
     href: "/contact/?intent=evaluation",
-    action: "Request an evaluation",
+    action: "Request a pilot",
   },
   {
     icon: Building2,
@@ -27,7 +33,7 @@ const paths = [
     term: "As agreed with Eagle Eye",
     agreement: "Signed commercial licence",
     summary:
-      "Agree on the versions, environments and duration your organisation needs to run Rift.",
+      "Discuss a private deployment, from supported environments and licence scope to integration work and operational support.",
     href: "/contact/?intent=general",
     action: "Discuss commercial use",
   },
@@ -47,7 +53,12 @@ const paths = [
 
 function Watermark() {
   return (
-    <svg className={styles.watermark} aria-hidden="true" viewBox="0 0 540 158" fill="none">
+    <svg
+      className={styles.watermark}
+      aria-hidden="true"
+      viewBox="0 0 540 158"
+      fill="none"
+    >
       {Array.from({ length: 22 }, (_, i) => (
         <path
           key={i}
@@ -67,10 +78,13 @@ export function LicenceGuide() {
     <section className={styles.hero}>
       <div className={"wrap " + styles.layout}>
         <div>
-          <h1>
-            A Rift licence for <em>your next step.</em>
-          </h1>
-          <p className="lead">Choose what you want to do to see which terms apply.</p>
+          <h2 className="heading">
+            Choose a <em>licence path.</em>
+          </h2>
+          <p className="lead">
+            Explore a technical evaluation, plan an enterprise pilot or discuss
+            licensing Rift for private deployment.
+          </p>
           <fieldset className={styles.paths}>
             <legend>How will you use Rift?</legend>
             {paths.map(({ label, icon: Icon }, index) => (

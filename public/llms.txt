@@ -1,18 +1,49 @@
 # Rift
 
-> Agentic reconciliation for enterprise data. Rift compares records, checks explanations for the differences and shows what needs review.
+> Rift helps finance teams reconcile payments, investigate discrepancies and check proposed explanations inside their own infrastructure. The private workspace is available for evaluation.
 
-Rift is preparing early access to a bundle with local AI models from 1 to 10 billion parameters. The comparison engine runs on customer-controlled infrastructure with read-only access to the source records. The handoff pilot included a 1.7 billion parameter model.
+- [Payout investigation](https://rift.lt/solutions/payments/) — Compare two simulated ledger exports. A rule can fit both gaps and still break a correct $49 match.
+- [Review history](https://rift.lt/product/#review-history) — Follow a correction, independent review and reopened file in an illustrative timeline.
+- [Split deposits](https://rift.lt/insights/reconcile-payouts-to-bank-deposits/) — Work through one payout and two deposits with a synthetic worksheet.
+- [AI and payment data](https://rift.lt/security/#model-access) — Cloud AI requires a separately agreed integration. The online example runs without an AI provider.
+- [Request a settlement pilot](https://rift.lt/contact/?intent=payments) — The indicative pilot covers two exports. Three-source reconciliation is scoped separately.
+- [Interactive sample settlement](https://rift.lt/#how-it-works)
+- [Receipt study and remaining exceptions](https://rift.lt/#explanations)
+- [Pilot pricing and calculator](https://rift.lt/licensing/#calculator)
+- [Private local integration](https://rift.lt/developers/#local-api)
 
-- [How agentic reconciliation works](/product/#agents)
-- [Sample workflows by industry](/solutions/)
-- [Agent-led data migrations](/solutions/agent-migrations/)
-- [Banking and ledgers](/solutions/banking/)
-- [Cloud billing reconciliation](/solutions/cloud/)
-- [Cybersecurity access reviews](/solutions/cybersecurity/)
-- [Test results and methodology](/benchmarks/)
-- [Developer example and files](/developers/)
-- [Security and data handling](/security/)
-- [Request early access](/contact/)
+Rift matches records by ID and reports missing, added and changed data. A local run can keep sensitive records inside the organisation. On repeat checks, Rift reads each file to verify its contents and can reuse results for unchanged groups. Overlapping ID ranges can require a full comparison.
+
+## Product and use cases
+
+- [How Rift works](https://rift.lt/product/)
+- [Data migrations and warehouse checks](https://rift.lt/solutions/data-engineering/)
+- [Billing migrations and missing credits](https://rift.lt/solutions/billing/)
+- [Payment settlements and incorrect fees](https://rift.lt/solutions/payments/)
+- [All reconciliation scenarios](https://rift.lt/solutions/)
+- [Local processing, access and checkpoint storage](https://rift.lt/security/)
+
+## Evidence
+
+- [Billion-record laptop test](https://rift.lt/benchmarks/#billion) — Rift found 3,200 planted differences between two synthetic datasets with one billion records each.
+- [Methodology and DuckDB comparison](https://rift.lt/benchmarks/#methodology) — The test used mostly ordered numeric Parquet files and warm caches. Standalone DuckDB SQL completed the full scan slightly faster. Rift used less CPU time than the checkpointed DuckDB pipeline.
+- [One-file recheck](https://rift.lt/benchmarks/#recheck) — Rift reused 99 of 100 groups in this test. The DuckDB pipeline used less peak memory on the recheck.
+- [What we learned on a laptop](https://rift.lt/insights/billion-records-on-a-laptop/)
+- [Ten customer files with matching totals](https://rift.lt/benchmarks/#deliveries)
+- [Experimental pricing rule investigation](https://rift.lt/benchmarks/#shuffled)
+
+## Try it
+
+- [Browser lab for billing, CSV comparisons and migrations](https://rift.lt/reconciliation-lab/)
+- [Simulate an incremental recheck](https://rift.lt/reconciliation-lab/#incremental)
+- [Download the multi-file Parquet example and inspect native CLI results](https://rift.lt/developers/#manifest)
+- [Save and reuse a checkpoint](https://rift.lt/developers/#checkpoint)
+- [Handle reports and exit codes in a pipeline](https://rift.lt/developers/#pipeline)
+
+## Access
+
+- [Request an evaluation](https://rift.lt/contact/?intent=evaluation)
+- [Licensing and private deployments](https://rift.lt/licensing/)
+- [Company](https://rift.lt/company/)
 
 Built by [Eagle Eye Systems](https://eagleeyesystems.in/). Contact jay@eagleeyesystems.in.

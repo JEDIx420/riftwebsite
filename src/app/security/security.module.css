@@ -302,3 +302,27 @@
     margin-inline: 0;
   }
 }
+
+.optional {
+  border-block: 1px solid var(--line);
+}
+.optional summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 24px;
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 550;
+}
+.optional summary::-webkit-details-marker {
+  display: none;
+}
+.optional details[open] summary svg {
+  transform: rotate(45deg);
+}
+.optional section {
+  padding-top: 26px;
+}

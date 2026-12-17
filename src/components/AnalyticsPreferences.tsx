@@ -75,7 +75,7 @@ export function AnalyticsPreferences() {
           <p>
             {optedOut
               ? "Global Privacy Control is on. Analytics is off in this browser."
-              : "May we use Google Analytics cookies to measure visits, form starts and completed requests?"}{" "}
+              : "May we use Google Analytics cookies to measure visits, sample interactions, form starts and completed requests?"}{" "}
             <Link href="/privacy/#activity">Privacy</Link>
           </p>
           <div>

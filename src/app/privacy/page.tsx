@@ -4,13 +4,13 @@ import { pageMeta } from "@/content/site";
 export const metadata = pageMeta(
   "/privacy/",
   "Privacy",
-  "How Eagle Eye handles Rift early access requests, website activity and the data you compare.",
+  "How Eagle Eye handles Rift enquiries and website activity, and how local comparisons and browser examples use your data.",
 );
 
 export default function PrivacyPage() {
   return (
     <Policy
-      updated={{ iso: "2026-12-15", label: "15 December 2026" }}
+      updated={{ iso: "2026-12-17", label: "17 December 2026" }}
       title={
         <>
           Privacy <em>policy</em>
@@ -56,6 +56,7 @@ export default function PrivacyPage() {
               <p>
                 Rift runs on infrastructure you control. Your source records and comparison results
                 stay in your environment. You choose who can access them and how long to keep them.
+                The reconciliation lab compares sample text in your browser. Use invented records only.
               </p>
             </>
           ),
@@ -67,7 +68,7 @@ export default function PrivacyPage() {
             <>
               <p>
                 If you allow analytics, we use Google Analytics cookies to measure page visits,
-                form starts, waitlist signups and completed enquiries. Google receives the public
+                sample interactions, form starts, waitlist signups and completed enquiries. Google receives the public
                 page address without query parameters, the page title and the type of form or
                 action. We also share selected referral sources and recognised campaign codes.
                 We keep your email, message and comparison records out of these events.

@@ -12,7 +12,7 @@ export function RuleCheck({ rows }: Pick<UseCase, "rows">) {
   const [divisor, setDivisor] = useState(100);
   const checks = rows.map(([key, source, target]) => {
     const expected = parsePrice(source) / divisor;
-    return { key, target, expected, match: expected === parsePrice(target) };
+    return { key, source, target, expected, match: expected === parsePrice(target) };
   });
   const matched = checks.filter((check) => check.match);
   const exceptions = checks.filter((check) => !check.match);
@@ -37,21 +37,23 @@ export function RuleCheck({ rows }: Pick<UseCase, "rows">) {
         </div>
       </div>
       <table>
-        <caption>Sample migration with old prices divided by {divisor}</caption>
+        <caption>Sample billing export with approved cents divided by {divisor}</caption>
         <thead>
           <tr>
             <th scope="col">Order</th>
-            <th scope="col">Expected</th>
-            <th scope="col">Recorded</th>
+            <th scope="col">Cents</th>
+            <th scope="col">By rule</th>
+            <th scope="col">In file</th>
             <th scope="col">
               <span className="sr-only">Status</span>
             </th>
           </tr>
         </thead>
         <tbody key={divisor}>
-          {checks.map(({ key, target, expected, match }) => (
+          {checks.map(({ key, source, target, expected, match }) => (
             <tr key={key}>
               <th scope="row">{key.replace("Order ", "#")}</th>
+              <td>{source}</td>
               <td>{amount.format(expected)}</td>
               <td>{target}</td>
               <td>
@@ -72,8 +74,8 @@ export function RuleCheck({ rows }: Pick<UseCase, "rows">) {
         </strong>
         <p>
           {exceptions.length === 1
-            ? `${issue.key} is ${amount.format(parsePrice(issue.target) - issue.expected)} too high. Check it before switching systems.`
-            : "This conversion only explains order 103. Applying it to the whole list would introduce two errors."}
+            ? `${issue.key} is ${amount.format(parsePrice(issue.target) - issue.expected)} too high. Hold the file and check the conversion.`
+            : "Only order 103 fits this rule. Applying it to all three orders would introduce two errors."}
         </p>
       </div>
     </div>

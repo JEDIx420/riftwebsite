@@ -6,7 +6,10 @@ import { chromium } from "playwright";
 const local = "http://127.0.0.1:3000";
 const axe = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 const xml = await readFile("out/sitemap.xml", "utf8");
-const pages = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => new URL(match[1]));
+const pages = Array.from(
+  xml.matchAll(/<loc>([^<]+)<\/loc>/g),
+  (match) => new URL(match[1]),
+);
 const errors = new Set();
 const fragments = new Map();
 const hrefs = new Set();
@@ -18,21 +21,51 @@ function check(ok, message) {
   if (!ok) errors.add(message);
 }
 
-const feeReport = JSON.parse(await readFile("public/examples/fee-comparison.json", "utf8"));
+const usageReport = JSON.parse(
+  await readFile("public/examples/usage/report.json", "utf8"),
+);
 
 async function checkWalkthrough(page, path) {
   const main = page.getByRole("main");
-  const press = (name) => main.getByRole("button", { name, exact: true }).click();
-  const select = (name) => main.getByRole("radio", { name, exact: true }).check();
+  const press = (name) =>
+    main.getByRole("button", { name, exact: true }).click();
+  const select = (name) =>
+    main.getByRole("radio", { name, exact: true }).check();
 
-  if (path.startsWith("/solutions/") && path !== "/solutions/") {
+  if (path === "/solutions/payments/") {
+    const sample = main.locator("[data-payout]");
+    assert.equal(await sample.locator("table").first().locator("tbody tr").count(), 6);
+    await sample.locator("summary").click();
+    const result = sample.locator("details tbody");
+    assert.equal(await result.getByText("Fits gap").count(), 2);
+    assert.equal(await result.getByText("Conflict").count(), 1);
+    assert.match(await result.locator("tr").nth(2).innerText(), /B103.*50.00.*Conflict/);
+    await press("B103 at $50");
+    assert.equal(await result.getByText("Fits gap").count(), 3);
+    assert.equal(await result.getByText("Unchanged").count(), 3);
+    assert.equal(await result.getByText("Conflict").count(), 0);
+    await sample.getByText(/ledger is .6.50 higher/).waitFor();
+    await sample.getByText("On hold").waitFor();
+    await press("B103 at $49");
+    await sample.getByText(/fails on B103/).waitFor();
+  } else if (path === "/product/") {
+    const history = main.locator("#review-history");
+    for (const status of ["On hold", "For review", "Signed", "Reopened"]) {
+      assert.match(await history.locator('[aria-current=step]').innerText(), new RegExp(status));
+      await press(status === "Reopened" ? "Start again" : "Next step");
+    }
+    assert.match(await history.locator('[aria-current=step]').innerText(), /On hold/);
+  } else if (path.startsWith("/solutions/") && path !== "/solutions/") {
     const records = main.getByRole("group", { name: "Inspect sample records" });
     const heading = records.getByRole("heading");
-    const ids = (await main.locator("table tbody th").allTextContents()).map((id) =>
-      id.replace(/^#/, "Payment "),
+    const ids = (await main.locator("table tbody th").allTextContents()).map(
+      (id) => id.replace(/^#/, "Payment "),
     );
     let index = ids.indexOf(await heading.textContent());
-    assert.ok(index >= 0 && ids.length > 1, path + " review must start on a sample row");
+    assert.ok(
+      index >= 0 && ids.length > 1,
+      path + " review must start on a sample row",
+    );
     for (const [action, delta] of [
       ["Next check", 1],
       ["Previous check", -1],
@@ -41,9 +74,102 @@ async function checkWalkthrough(page, path) {
       for (let i = 0; i < ids.length; i++) {
         await press(action);
         index = (index + delta + ids.length) % ids.length;
-        await records.getByRole("heading", { name: ids[index], exact: true }).waitFor();
+        await records
+          .getByRole("heading", { name: ids[index], exact: true })
+          .waitFor();
       }
     }
+  }
+
+  if (path === "/") {
+    await press("Test the fee rule");
+    await main.locator("#payout").getByText(/fails on B103/).waitFor();
+    await press("Reset example");
+    await main.locator("#payout").getByText(/ledger is .5.50 higher/).waitFor();
+    const example = main.locator("#how-it-works rift-settlement");
+    const status = example.locator(".rs-status");
+    await status.filter({ hasText: "2 to review" }).waitFor();
+    await example.getByRole("button", { name: "Inspect P002" }).click();
+    assert.match(
+      await example.locator(".rs-info").innerText(),
+      /P002 is \$2.50 short/,
+    );
+    await example.locator("input").first().fill("12.50");
+    assert.equal(await status.textContent(), "1 to review");
+    await press("Load corrected export");
+    await press("Sign sample close");
+    assert.equal(await status.textContent(), "Demo signed");
+    await example.locator("input").last().fill("");
+    assert.equal(await status.textContent(), "1 to review");
+    await example.getByRole("button", { name: "Reset", exact: true }).click();
+    await press("Evidence");
+    await main.getByText(/7,945,192 already balanced/).waitFor();
+    await press("Exceptions");
+    await main.getByText(/57 groups by absolute/).waitFor();
+    await main.locator("#explanations button", { hasText: "Next" }).click();
+    await main.getByText("5–8 of 57").waitFor();
+    await press("Rule");
+  }
+  if (path === "/reconciliation-lab/") {
+    const recheck = main.getByRole("group", {
+      name: "Incremental comparison simulation",
+    });
+    const expect = async (pattern) =>
+      recheck.locator("[aria-live]").filter({ hasText: pattern }).waitFor();
+    await expect(/3,200 differences.*100 groups compared/);
+    await press("Replace one file");
+    await expect(/1 group to recheck.*99 results reusable/);
+    await press("Recheck the group");
+    await expect(/3,187 differences.*99 results reused/);
+    await press("Start again");
+    await expect(/3,200 differences/);
+  }
+
+  if (
+    path === "/benchmarks/" ||
+    path === "/insights/billion-records-on-a-laptop/"
+  ) {
+    const chart = main
+      .getByRole("figure")
+      .filter({ hasText: "Rift and checkpointed DuckDB" });
+    for (const [label, values] of [
+      ["One file changed", ["303 ms", "488 ms", "81.1 MiB", "35.2 MiB"]],
+      [
+        "Full comparison",
+        ["3.263 s", "3.367 s", "15.68 s", "31.145 s", "103.6 MiB", "126.6 MiB"],
+      ],
+    ]) {
+      await press(label);
+      for (const value of values)
+        await chart.getByText(value, { exact: true }).waitFor();
+    }
+  }
+
+  if (path === "/reconciliation-lab/") {
+    const simulation = main.locator("#simulate-out");
+    assert.match(await simulation.textContent(), /Two changed lines/);
+    await main.locator("#shift").fill("0");
+    assert.match(await simulation.textContent(), /All three lines agree/);
+    const comparison = main.locator("#compare-out");
+    assert.match(await comparison.textContent(), /2 differences in cents/);
+    await main
+      .locator("#after")
+      .fill(await main.locator("#before").inputValue());
+    assert.match(await comparison.textContent(), /All records agree/);
+    await main.locator("#balanced").fill("100");
+    assert.match(
+      await main.locator("#benchmark-out").textContent(),
+      /Totals flagged 0 .* Line comparisons flagged 100/,
+    );
+  }
+
+  if (path === "/solutions/cloud/") {
+    const slider = main.getByRole("slider");
+    await main.getByText("$6,000 over").waitFor();
+    await slider.press("Home");
+    await main.getByText("The storage charge matches the contract.").waitFor();
+    await slider.press("End");
+    await main.getByText("$15,000 over").waitFor();
   }
 
   if (path === "/product/") {
@@ -57,23 +183,46 @@ async function checkWalkthrough(page, path) {
         .getByRole("status")
         .filter({ hasText: matches + " of 3" })
         .waitFor();
-      assert.equal(await rule.getByRole("img", { name: "Matches rule" }).count(), matches);
+      assert.equal(
+        await rule.getByRole("img", { name: "Matches rule" }).count(),
+        matches,
+      );
     }
   }
 
   if (path === "/security/") {
-    const preview = main.locator("#agent-access [aria-live] p");
+    const preview = main.locator("#report-access [aria-live] p");
     await select("One exception");
-    await preview.filter({ hasText: /103.*\$441/ }).waitFor();
-    await select("No AI");
+    await preview.filter({ hasText: /103.*tenant_id/ }).waitFor();
+    await select("No details");
     await preview.filter({ hasText: /Nothing shared/ }).waitFor();
     assert.doesNotMatch(await preview.textContent(), /\d|\$/);
     await select("Summary");
-    await preview.filter({ hasText: /3 orders/ }).waitFor();
+    await preview.filter({ hasText: /3 lines/ }).waitFor();
     assert.doesNotMatch(await preview.textContent(), /103|\$/);
+    await main.getByText("Explore optional AI access").click();
+    const agent = main.locator("#agent-access");
+    await agent.getByRole("radio", { name: "One exception" }).check();
+    await agent
+      .locator("[aria-live] p")
+      .filter({ hasText: /103.*\$441/ })
+      .waitFor();
+    await agent.getByRole("radio", { name: "No AI" }).check();
+    await agent
+      .locator("[aria-live] p")
+      .filter({ hasText: /Nothing shared/ })
+      .waitFor();
   }
 
   if (path === "/licensing/") {
+    const calc = main.locator("#calculator");
+    const values = ["50", "30", "10", "60", "199", "100"];
+    for (let i = 0; i < values.length; i++)
+      await calc.locator("input").nth(i).fill(values[i]);
+    await calc.getByText("$701.00 / month", { exact: true }).waitFor();
+    await calc.locator("input").nth(2).fill("31");
+    await calc.getByText("-$349.00 / month", { exact: true }).waitFor();
+    await press("Clear calculator");
     const choice = main.locator("[aria-live]");
     for (const [label, destination] of [
       ["Deploy in production", "/contact/?intent=general"],
@@ -82,7 +231,10 @@ async function checkWalkthrough(page, path) {
     ]) {
       await select(label);
       const href = await choice.getByRole("link").getAttribute("href");
-      assert.equal(new URL(href, page.url()).href, new URL(destination, page.url()).href);
+      assert.equal(
+        new URL(href, page.url()).href,
+        new URL(destination, page.url()).href,
+      );
     }
   }
 
@@ -99,13 +251,44 @@ async function checkWalkthrough(page, path) {
       await press("Done");
       return text;
     };
+    const status = main.locator("#manifest [role=status]");
+    for (const [name, groups, code] of [
+      ["No changes", 2, 0],
+      ["One change", 1, 1],
+      ["First run", 0, 0],
+    ]) {
+      await press(name);
+      await status
+        .filter({
+          hasText: new RegExp(groups + " of 2 groups reused.*Exit " + code),
+        })
+        .waitFor();
+      const file = code ? "updated.json" : "exports.json";
+      assert.ok(
+        (await manualCopy("Copy manifest command")).startsWith(
+          "rift compare-manifest " + file + " --state ./exports.state",
+        ),
+      );
+    }
+    await press("updated.json");
+    assert.equal(
+      JSON.parse(await manualCopy("Copy manifest JSON")).target[1],
+      "updated-b.parquet",
+    );
+    assert.match(
+      await manualCopy("Copy pipeline"),
+      /SystemExit\(run\.returncode\)/,
+    );
     await press("Compare file to itself");
     await main.getByText(/All match.*Exit 0/).waitFor();
-    assert.match(await manualCopy("Copy command"), /processor\.csv processor\.csv/);
-    await press("Compare with bank");
+    assert.match(
+      await manualCopy("Copy command"),
+      /approved\.parquet approved\.parquet/,
+    );
+    await press("Compare with staged file");
     await main.getByText(/2 differences.*Exit 1/).waitFor();
     const command = await manualCopy("Copy command");
-    assert.match(command, /processor\.csv bank\.csv/);
+    assert.match(command, /approved\.parquet staged\.parquet/);
     assert.equal(await manualCopy("Copy comparison command"), command);
     for (const [name, field] of [
       ["Summary", "summary"],
@@ -114,7 +297,7 @@ async function checkWalkthrough(page, path) {
       await press(name);
       const json = await manualCopy("Copy JSON");
       assert.equal(await main.locator("#report pre").textContent(), json);
-      assert.deepEqual(JSON.parse(json), { [field]: feeReport[field] });
+      assert.deepEqual(JSON.parse(json), { [field]: usageReport[field] });
     }
     await press("Python");
     const script = await manualCopy("Copy script");
@@ -123,7 +306,9 @@ async function checkWalkthrough(page, path) {
   }
 }
 
-const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome" });
+const browser = await chromium.launch({
+  channel: process.env.PLAYWRIGHT_CHANNEL || "chrome",
+});
 try {
   async function crawl(width) {
     const page = await browser.newPage({
@@ -132,7 +317,9 @@ try {
     });
     page.setDefaultTimeout(5000);
     page.on("pageerror", (e) => errors.add(e.message));
-    page.on("response", (res) => check(res.status() < 400, res.status() + " " + res.url()));
+    page.on("response", (res) =>
+      check(res.status() < 400, res.status() + " " + res.url()),
+    );
     for (const url of pages) {
       const path = url.pathname;
       const response = await page.goto(local + path);
@@ -148,10 +335,15 @@ try {
           og: document.querySelector("meta[property='og:url']")?.content,
           hrefs: [...document.links].map((a) => a.href),
           ids: [...document.querySelectorAll("[id]")].map((e) => e.id),
-          images: [...document.images].every((i) => i.complete && i.naturalWidth),
+          images: [...document.images].every(
+            (i) => i.complete && i.naturalWidth,
+          ),
         };
       });
-      check(info.width <= width, path + " scrolls to " + info.width + " at " + width);
+      check(
+        info.width <= width,
+        path + " scrolls to " + info.width + " at " + width,
+      );
       check(info.count === 1, path + " expected one page heading");
       check(
         info.canonical === url.href && info.og === url.href,
@@ -160,12 +352,20 @@ try {
       check(info.images, path + " missing image");
       titles.add(info.title);
       fragments.set(path, info.ids);
-      for (const href of info.hrefs) if (href.startsWith(local)) hrefs.add(href);
-      if ((path.startsWith("/solutions/") && path !== "/solutions/") || path === "/product/") {
+      for (const href of info.hrefs)
+        if (href.startsWith(local)) hrefs.add(href);
+      if (
+        path.startsWith("/solutions/") && path !== "/solutions/" && path !== "/solutions/payments/"
+      ) {
         await page.getByRole("button", { name: "Compare records" }).click();
         await page
           .getByText(
-            path === "/solutions/payments/" ? "2 items need review" : "1 item needs review",
+            [
+              "/solutions/usage/",
+              "/solutions/charges/",
+            ].includes(path)
+              ? "2 items need review"
+              : "1 item needs review",
           )
           .waitFor();
       }
@@ -176,7 +376,9 @@ try {
           .evaluateAll((items) => items.forEach((item) => (item.open = true)));
       }
       check(
-        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
         path + " expanded content overflows at " + width,
       );
       await page.addScriptTag({ path: axe });
@@ -205,7 +407,11 @@ try {
       continue;
     }
     check(paths.has(pathname), "Missing destination " + href);
-    if (hash) check(fragments.get(pathname)?.includes(hash.slice(1)), "Missing fragment " + href);
+    if (hash)
+      check(
+        fragments.get(pathname)?.includes(hash.slice(1)),
+        "Missing fragment " + href,
+      );
   }
   console.log("Checked " + hrefs.size + " distinct local links.");
   const p = await browser.newPage({
@@ -216,11 +422,14 @@ try {
   await p.goto(local + "/");
   const button = (name) => p.getByRole("button", { name, exact: true });
   const link = (name) => p.getByRole("link", { name, exact: true }).first();
-  await button("Use cases").focus();
+  await button("Solutions").focus();
   await p.keyboard.press("Enter");
-  await link("All use cases").waitFor();
+  await link("All solutions").waitFor();
   await p.keyboard.press("Escape");
-  assert.equal(await button("Use cases").getAttribute("aria-expanded"), "false");
+  assert.equal(
+    await button("Solutions").getAttribute("aria-expanded"),
+    "false",
+  );
   const scenes = [
     { selector: 'main canvas[data-scene="day"]', name: "landscape" },
     { selector: '#early-access canvas[data-scene="dusk"]', name: "evening" },
@@ -255,21 +464,32 @@ try {
   ]) {
     await p.setViewportSize({ width, height });
     const geometry = await p.evaluate(async () => {
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
       const hero = document.querySelector("main > section");
       const actions = hero.querySelectorAll("a.button");
       return {
         height: hero.offsetHeight,
-        start: document.querySelector("#how-it-works").offsetTop,
+        start: document.querySelector("#investigation").offsetTop,
+        card: document.querySelector("#payout").getBoundingClientRect().top,
+        table: document.querySelector("#payout table").getBoundingClientRect().bottom,
         end: actions[actions.length - 1].getBoundingClientRect().bottom,
-        fits: [...document.querySelectorAll("a[data-metric]")].every(
-          (link) => link.scrollWidth <= link.clientWidth + 1,
-        ),
+        fits: [
+          ...document.querySelectorAll("#performance [data-metric]"),
+        ].every((link) => link.scrollWidth <= link.clientWidth + 1),
       };
     });
-    assert.equal(geometry.height, height, "Hero height at " + width + "×" + height);
-    assert.equal(geometry.start, height, "Metrics should start below the fold");
-    assert.ok(geometry.end < height, "Hero action outside viewport at " + width);
+    assert.ok(geometry.height >= height, "Hero should fill the viewport");
+    assert.equal(geometry.start, geometry.height, "Investigation directly follows hero");
+    assert.ok(geometry.card < height, "First question starts in the first viewport");
+    assert.ok(geometry.table <= geometry.height, "Keep all payout rows in hero");
+    if (width > 970 && height > 675)
+      assert.ok(geometry.height <= height + 10, "Desktop hero fits viewport");
+    assert.ok(
+      geometry.end < height,
+      "Hero action outside viewport at " + width,
+    );
     assert.ok(geometry.fits, "Metric extends beyond its link at " + width);
   }
   await p.emulateMedia({ reducedMotion: "no-preference" });
@@ -277,12 +497,14 @@ try {
   await p.mouse.wheel(0, 100);
   const atMetrics = () =>
     Math.abs(
-      document.querySelector("#how-it-works").getBoundingClientRect().top -
+      document.querySelector("#investigation").getBoundingClientRect().top -
         document.querySelector("header").offsetHeight,
     ) < 1;
   await p.waitForFunction(atMetrics);
-  const metrics = p.locator("#how-it-works [data-metric]");
-  assert.equal(await metrics.count(), 4);
+  await p.mouse.wheel(0, -100);
+  await p.waitForFunction(() => window.scrollY === 0);
+  const metrics = p.locator("#performance [data-metric]");
+  assert.equal(await metrics.count(), 2);
   for (const metric of await metrics.all()) {
     await metric.hover();
     await p.waitForFunction(() => {
@@ -290,8 +512,7 @@ try {
       return glyph && getComputedStyle(glyph).transform !== "none";
     });
   }
-  await p.mouse.wheel(0, -100);
-  await p.waitForFunction(() => window.scrollY === 0);
+  await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   const phone = await browser.newPage({
     viewport: { width: 390, height: 844 },
     isMobile: true,
@@ -309,10 +530,13 @@ try {
   await finger("touchStart", 645);
   for (const y of [610, 555, 490, 405]) await finger("touchMove", y);
   await finger("touchEnd");
-  await phone.waitForFunction(atMetrics);
+  await phone.waitForFunction(() => {
+    const top = document.querySelector("#payout").getBoundingClientRect().top;
+    return Math.abs(top - document.querySelector("header").offsetHeight - 24) <= 1;
+  });
   await phone.close();
   console.log(
-    "Checked the hero at 15 screen sizes, wheel and touch navigation, reduced motion and four animated metrics.",
+    "Checked the hero at 15 screen sizes, wheel and touch navigation, reduced motion and both animated metrics.",
   );
   const nextFrames = () =>
     p.evaluate(
@@ -343,7 +567,9 @@ try {
 
     // Both scenes suspend rendering outside the viewport.
     await canvas.waitFor();
-    await canvas.evaluate((c) => c.scrollIntoView({ block: "center", behavior: "instant" }));
+    await canvas.evaluate((c) =>
+      c.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
     await pause.waitFor();
     const cloud = () =>
       p
@@ -366,35 +592,55 @@ try {
     const paused = await picture();
     if (initialSky) assert.equal((await cloud()).state, "paused");
     await nextFrames();
-    assert.ok(paused === (await picture()), `${name} animation changed while paused`);
+    assert.ok(
+      paused === (await picture()),
+      `${name} animation changed while paused`,
+    );
     await play.click();
     await pause.waitFor();
     await waitForMotion(paused);
   }
   await p.emulateMedia({ reducedMotion: "reduce" });
   await checkReducedMotion();
-  const schema = JSON.parse(await p.locator('script[type="application/ld+json"]').textContent());
+  const schema = JSON.parse(
+    await p.locator('script[type="application/ld+json"]').textContent(),
+  );
   assert.equal(schema.url, pages[0].origin + "/");
   assert.equal(schema.publisher.url, "https://eagleeyesystems.in/");
-  await link("See how it works").click();
-  const slider = p.getByRole("slider");
-  await p.getByText("$6,000 over").waitFor();
-  await slider.press("Home");
-  await p.getByText("The storage charge matches the contract.").waitFor();
-  await slider.press("End");
-  await p.getByText("$15,000 over").waitFor();
-  await link("Join the waitlist").click();
+  await link("See how Rift works").click();
+  await p.locator("#how-it-works .rs-info").waitFor();
+  await p.goto(local + "/reconciliation-lab/#delivery-review");
+  const files = p.getByRole("group", { name: "Choose a customer file" });
+  const matches = files.getByRole("button", { name: /, match$/ });
+  await button("Totals only").click();
+  await button("Customer 4, match").waitFor();
+  assert.equal(await matches.count(), 10);
+  await button("Every line").click();
+  await button("Customer 4, review").waitFor();
+  assert.equal(await matches.count(), 4);
+  assert.equal(
+    await files.getByRole("button", { name: /, review$/ }).count(),
+    6,
+  );
+  await button("Customer 8, review").click();
+  await p.getByText(/100 expected IDs disappeared/).waitFor();
+  await button("Customer 0, match").click();
+  await p.getByText(/All 10 million lines match/).waitFor();
+  await p.goto(local + "/#early-access");
   await p.waitForURL(local + "/#early-access");
-  await p.getByRole("textbox", { name: "Work email" }).fill("local-waitlist@example.invalid");
+  await p
+    .getByRole("textbox", { name: "Work email" })
+    .fill("local-waitlist@example.invalid");
   await button("Join the waitlist").click();
   await p.getByText("Saved in this local preview.", { exact: false }).waitFor();
   console.log(
-    "Checked day and dusk motion controls, reduced motion, local AI example, publisher data and homepage signup.",
+    "Checked day and dusk motion controls, reduced motion, customer file replay, publisher data and homepage signup.",
   );
+  await p.goto(local + "/reconciliation-lab/#delivery-review");
   for (const [name, expected] of [
-    ["Payments", "2 items"],
-    ["Agent handoffs", "1 item"],
+    ["Billing", "1 item"],
     ["Migrations", "1 item"],
+    ["Payments", "2 items"],
   ]) {
     await button(name).click();
     await button("Compare records").click();
@@ -403,25 +649,43 @@ try {
   }
   await p.setViewportSize({ width: 375, height: 800 });
   await button("Open menu").click();
-  await button("Use cases").click();
+  await button("Solutions").click();
   await link("Payment settlements").click();
   await p.waitForURL(local + "/solutions/payments/");
-  await button("Compare records").click();
-  await p.getByText("2 items need review").waitFor();
+  await button("B103 at $50").click();
+  await p.getByText(/All 3 gaps fit/).waitFor();
+  await p.locator("main .closing a").click();
+  await p.waitForURL(local + "/contact/?intent=payments");
+  await button("Request a settlement pilot").waitFor();
+  assert.equal(await p.getByRole("combobox").inputValue(), "Payment settlements");
+  await p.locator("input[name=email]").fill("local-test@example.invalid");
+  await button("Request a settlement pilot").click();
+  await p.getByText("Saved in this local preview").waitFor();
+  for (const plan of ["Professional", "Business", "Enterprise"]) {
+    await p.goto(local + "/licensing/");
+    await link("Discuss " + plan).click();
+    await button("Discuss " + plan).waitFor();
+    assert.equal(await p.getByRole("combobox").inputValue(), "Payment settlements · " + plan);
+  }
   await p.goto(local + "/developers/");
   await link("request access").click();
   await p.waitForURL(local + "/contact/?intent=evaluation");
-  assert.equal(await p.getByRole("combobox").inputValue(), "Technical evaluation");
-  await p.getByRole("textbox", { name: "Work email" }).fill("local-test@example.invalid");
+  assert.equal(
+    await p.getByRole("combobox").inputValue(),
+    "Technical evaluation",
+  );
+  await p
+    .getByRole("textbox", { name: "Work email" })
+    .fill("local-test@example.invalid");
   await p.route("**/api/access", (r) => r.abort());
-  await button("Request evaluation").click();
+  await button("Request a pilot").click();
   await p.getByRole("alert").waitFor();
   assert.equal(
     await p.getByRole("textbox", { name: "Work email" }).inputValue(),
     "local-test@example.invalid",
   );
   await p.unroute("**/api/access");
-  await button("Request evaluation").click();
+  await button("Request a pilot").click();
   await p.getByText("Saved in this local preview").waitFor();
   await p.goto(local + "/contact/?intent=investor");
   assert.equal(await p.getByRole("combobox").inputValue(), "Investor enquiry");

@@ -1,3 +1,6 @@
+import { Plans } from "@/components/Plans";
+import { Roi } from "@/components/Settlement";
+import finance from "../payments.module.css";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { email, pageMeta } from "@/content/site";
@@ -6,20 +9,25 @@ import styles from "./licensing.module.css";
 
 export const metadata = pageMeta(
   "/licensing/",
-  "Licensing",
-  "How to evaluate Rift, arrange a commercial licence and check the terms of earlier releases.",
+  "Pricing, pilots and licensing",
+  "See indicative pricing for finance teams, estimate monthly return using measured settlement review times and plan a private pilot.",
 );
 
 const terms = [
   {
     id: "evaluation",
     heading: "Evaluations and pilots",
-    text: "Qualified teams may receive a time-limited, non-exclusive licence to test Rift internally. Evaluations, benchmarks and pilot deployments require separate written terms, including a mutual confidentiality agreement.",
+    text: "Evaluations, benchmarks and pilots require separate written terms. A pilot can compare Rift with an existing migration or finance check on your own infrastructure, using accuracy, run time and resource use as agreed measures.",
   },
   {
     id: "production",
     heading: "Production and private builds",
-    text: "Commercial deployment, production use and access to private builds require a signed agreement with Eagle Eye Research and Deployment Labs Private Limited. The Rift Proprietary Commercial Software License took effect on 17 October 2026.",
+    text: "Commercial deployment, production use and access to private builds require a signed agreement with Eagle Eye Research and Deployment Labs Private Limited. The Rift Proprietary Commercial Software License took effect on 17 October 2026 and covers internal use within the agreed scope and term.",
+  },
+  {
+    id: "implementation",
+    heading: "Integration and support",
+    text: "Tell us which systems you need to connect, where the comparison will run and who will operate it. Custom integrations, implementation work and ongoing support can be scoped separately with Eagle Eye.",
   },
   {
     id: "redistribution",
@@ -41,6 +49,34 @@ const terms = [
 export default function LicensingPage() {
   return (
     <>
+      <Plans />
+      <section id="calculator" className={finance.wash}>
+        <div className={"wrap " + finance.split + " " + finance.calculator}>
+          <div>
+            <div className={finance.label}>
+              Pilot calculator · Your inputs only
+            </div>
+            <h2 className="heading">
+              Would a pilot <em>pay off?</em>
+            </h2>
+            <p className="lead">
+              Time the same settlement from file preparation through
+              investigation and approval in both workflows. Count active minutes
+              for everyone involved. Include repeated checks after a correction.
+            </p>
+            <p className={finance.note}>
+              Multiply the change in minutes by monthly volume and hourly cost,
+              then divide by 60. Subtract monthly licence and operating costs,
+              including any share of setup fees. Values stay in this tab. No
+              savings are assumed.
+            </p>
+            <Link className="text-link" href="/contact/?intent=payments">
+              Request a settlement pilot <ArrowRight size={17} />
+            </Link>
+          </div>
+          <Roi />
+        </div>
+      </section>
       <LicenceGuide />
 
       <section className={"wrap section " + styles.terms}>
@@ -49,7 +85,8 @@ export default function LicensingPage() {
             What the licence <em>covers.</em>
           </h2>
           <p className="lead">
-            This is a guide to the terms. Your agreement sets the scope of your deployment.
+            Your agreement specifies where you can run Rift, which version you
+            can use and for how long.
           </p>
           <Link href="/security/" className="text-link">
             How Rift handles your data <ArrowRight size={17} />
@@ -69,8 +106,9 @@ export default function LicensingPage() {
           <div>
             <h2>Questions about licensing?</h2>
             <p>
-              Describe the systems you’d like to compare and the result you need. Please leave out
-              sensitive records and credentials.
+              Describe your intended deployment, the systems involved and the
+              support you need. Please leave out customer records and
+              credentials.
             </p>
           </div>
           <a className="text-link" href={"mailto:" + email}>

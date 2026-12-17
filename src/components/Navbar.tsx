@@ -6,19 +6,20 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Brand } from "./Brand";
 import { caseIcons, productLinks, resources } from "./NavigationLinks";
-import { useCases } from "@/content/useCases";
+import { financeCases } from "@/content/useCases";
 
 const links = [
   { label: "Product", items: productLinks },
   {
-    label: "Use cases",
-    items: useCases.map(({ slug, title }) => ({
-      title,
-      href: "/solutions/" + slug + "/",
-      icon: caseIcons[slug],
-    })),
+    label: "Solutions",
+    items: financeCases
+      .map(({ slug, title }) => ({
+        title,
+        href: "/solutions/" + slug + "/",
+        icon: caseIcons[slug],
+      })),
   },
-  { label: "Test results", href: "/benchmarks/" },
+  { label: "Pricing", href: "/licensing/" },
   { label: "Resources", items: resources },
   { label: "Company", href: "/company/" },
 ];
@@ -73,7 +74,9 @@ export function Navbar() {
 
   return (
     <header
-      className={"site-nav" + (path === "/" ? " sky" : "") + (open ? " is-open" : "")}
+      className={
+        "site-nav" + (path === "/" ? " sky" : "") + (open ? " is-open" : "")
+      }
       ref={container}
       onClick={(e) => {
         if ((e.target as Element).closest("a")) close();
@@ -115,7 +118,7 @@ export function Navbar() {
                   className="nav-link"
                   data-current={
                     items?.some(({ href }) => path.startsWith(href)) ||
-                    (label === "Use cases" && path === "/solutions/") ||
+                    (label === "Solutions" && path.startsWith("/solutions/")) ||
                     undefined
                   }
                   aria-expanded={panel === label}
@@ -130,7 +133,11 @@ export function Navbar() {
                   hidden={panel !== label}
                   className={
                     "menu-panel" +
-                    (i === 1 ? " cases-panel" : items === resources ? " resource-panel" : "")
+                    (i === 1
+                      ? " cases-panel"
+                      : items === resources
+                        ? " resource-panel"
+                        : "")
                   }
                 >
                   {items?.map(({ href: url, icon: Icon, title }) => {
@@ -144,18 +151,18 @@ export function Navbar() {
                     return (
                       <div key={url}>
                         {item}
-                        <Link href="/developers/#files">
-                          Sample files &amp; schema <ArrowRight size={15} />
+                        <Link href="/developers/#manifest">
+                          Multi-file checks <ArrowRight size={15} />
                         </Link>
-                        <Link href="/developers/#report">
-                          JSON &amp; Python examples <ArrowRight size={15} />
+                        <Link href="/developers/#checkpoint">
+                          Incremental checks <ArrowRight size={15} />
                         </Link>
                       </div>
                     );
                   })}
                   {i === 1 && (
                     <Link className="view-all" href="/solutions/">
-                      All use cases <ArrowRight size={17} />
+                      All solutions <ArrowRight size={17} />
                     </Link>
                   )}
                 </div>
@@ -163,8 +170,8 @@ export function Navbar() {
             );
           })}
         </nav>
-        <Link className="button nav-cta" href="/contact/">
-          Get early access <ArrowUpRight size={17} />
+        <Link className="button nav-cta" href="/contact/?intent=payments">
+          Request a pilot <ArrowUpRight size={17} />
         </Link>
       </div>
     </header>

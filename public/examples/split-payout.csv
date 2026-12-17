@@ -1,0 +1,6 @@
+source,entry,batch,date,currency,gross,fee,refund,reversal,net
+processor,T01,B101,2026-03-16,USD,120.00,3.00,5.00,0.00,112.00
+processor,T02,B101,2026-03-16,USD,54.00,1.00,0.00,5.00,48.00
+bank,D01,B101,2026-03-17,USD,,,,,100.00
+bank,D02,B101,2026-03-17,USD,,,,,60.00
+ledger,L01,B101,2026-03-16,USD,,,,,164.00

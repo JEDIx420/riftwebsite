@@ -12,12 +12,17 @@ export function EarlyAccess() {
     <section data-chapter="" id="early-access" className={styles.scene}>
       <div className="wrap">
         <h2 className="heading">
-          Be first to <em>run Rift.</em>
+          Bring one settlement <em>that took too long.</em>
         </h2>
         <p>
-          Rift is coming soon. Join the waitlist to try autonomous reconciliation on your own
-          infrastructure. We’ll email you about access. You can leave the list at any time.
+          Choose two exports and a discrepancy you’ve already resolved. Compare the
+          records each method flags, active review time and the final decision.
+          Describe the problem here and keep the files on your own systems.
         </p>
+        <Link className="button" href="/contact/?intent=payments">
+          Request a settlement pilot <ArrowRight size={17} />
+        </Link>
+        <p>Or join the early access list for an invitation by email.</p>
         {success ? (
           <div className={styles.success} role="status">
             <CircleCheck size={24} />
@@ -26,8 +31,19 @@ export function EarlyAccess() {
               : "You’re on the list. We’ll be in touch as invitations open."}
           </div>
         ) : (
-          <form onInput={onInput} onSubmit={send} action="/api/access" method="post">
-            <input type="text" hidden name="website" tabIndex={-1} autoComplete="off" />
+          <form
+            onInput={onInput}
+            onSubmit={send}
+            action="/api/access"
+            method="post"
+          >
+            <input
+              type="text"
+              hidden
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+            />
             <input type="hidden" name="interest" value="Early access" />
             <input
               name="email"
@@ -38,7 +54,11 @@ export function EarlyAccess() {
               maxLength={254}
               placeholder="Your work email"
             />
-            <button type="submit" className="button" disabled={status === "saving"}>
+            <button
+              type="submit"
+              className="button"
+              disabled={status === "saving"}
+            >
               {status === "saving" ? "Saving…" : "Join the waitlist"}
               <ArrowRight size={17} />
             </button>
@@ -50,7 +70,7 @@ export function EarlyAccess() {
           </div>
         )}
         <div className={styles.more}>
-          <Link href="/contact/?intent=evaluation">Request a private evaluation</Link>
+          <Link href="/contact/?intent=payments">Request a pilot</Link>
           <Link href="/privacy/">Privacy</Link>
         </div>
       </div>

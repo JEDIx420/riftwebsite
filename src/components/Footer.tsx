@@ -2,24 +2,31 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { AnalyticsPreferences } from "./AnalyticsPreferences";
 import { Brand } from "./Brand";
-import { useCases } from "@/content/useCases";
+import { financeCases } from "@/content/useCases";
 import { productLinks, resources } from "./NavigationLinks";
 
 const sections = [
-  { title: "Product", links: [...productLinks, { title: "Test results", href: "/benchmarks/" }] },
   {
-    title: "Use cases",
-    links: useCases
-      .slice(0, 4)
+    title: "Product",
+    links: [
+      ...productLinks,
+      { title: "Pilot calculator", href: "/licensing/#calculator" },
+    ],
+  },
+  {
+    title: "Solutions",
+    links: financeCases
       .map((c) => ({ title: c.title, href: "/solutions/" + c.slug + "/" }))
-      .concat({ title: "All use cases", href: "/solutions/" }),
+      .concat({ title: "All solutions", href: "/solutions/" }),
   },
   {
     title: "Resources",
     links: [
       ...resources,
-      { title: "Reconciliation lab", href: "/reconciliation-lab/" },
-      { title: "Cost & ROI calculators", href: "https://eagleeyesystems.in/tools" },
+      {
+        title: "Cost & ROI calculators",
+        href: "https://eagleeyesystems.in/tools",
+      },
     ],
   },
   {
@@ -39,7 +46,7 @@ export function Footer() {
         <div className="foot-nav">
           <div className="foot-brand">
             <Brand />
-            <p>Agentic reconciliation for enterprise data.</p>
+            <p>Enterprise data reconciliation on your infrastructure.</p>
             <a href="https://eagleeyesystems.in/">
               By Eagle Eye Systems <ArrowUpRight size={15} />
             </a>
@@ -58,7 +65,8 @@ export function Footer() {
         </div>
         <div className="foot-fine">
           <span>
-            © {new Date().getFullYear()} Eagle Eye Research and Deployment Labs Private Limited
+            © {new Date().getFullYear()} Eagle Eye Research and Deployment Labs
+            Private Limited
           </span>
           <div>
             <Link href="/privacy/">Privacy</Link>

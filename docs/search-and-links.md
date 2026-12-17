@@ -1,63 +1,66 @@
 # How people find Rift
 
-Release plan · 14 December 2026
+Updated 17 December 2026
 
-The canonical address is [rift.lt](https://rift.lt/). The same build is available on [Cloudflare Workers](https://rift.rhelo-bible.workers.dev/). Eagle Eye’s existing links currently use [the original Pages address](https://riftwebsite.pages.dev/).
+Use [rift.lt](https://rift.lt/) for canonical and public links. The same Cloudflare Worker also serves `www.rift.lt` and the [workers.dev address](https://rift.rhelo-bible.workers.dev/).
 
-## What each page should answer
+## Match the page to the question
 
 | Visitor question | Main destination | Next step |
 | --- | --- | --- |
-| Can AI reconcile our records locally? | `/` | Adjust a cloud discount, inspect the sample invoice, join the waitlist |
-| What can the agent do on its own? | `/product/#agents` | See what happened with a local 1.7B model in `/benchmarks/#agents` |
-| How do we check an AI migration? | `/solutions/agent-migrations/` | Try the opt-out example and review the separate billing migration study |
-| Can we catch a cloud billing mistake? | `/solutions/cloud/` | Compare compute, storage and backup costs and request a tailored evaluation |
-| Can we check actual access against approvals? | `/solutions/cybersecurity/` | Compare approved and assigned roles and review data handling |
-| Can we reconcile accounts across two ledgers? | `/solutions/banking/` | Inspect the month-end example and ask about an evaluation |
-| How can I reproduce the developer example? | `/developers/` | Download the two files, schema and CLI output |
-| How large were the tests? | `/benchmarks/` | Open a study for the inputs, method and limits |
+| Can I sign off on yesterday’s payouts? | `/#payout` | Test the fee rule, then open `/solutions/payments/` |
+| How do I reconcile a split deposit? | `/insights/reconcile-payouts-to-bank-deposits/` | Download the practice worksheet and check all six batches |
+| What happens after a corrected file arrives? | `/product/#review-history` | Follow the review and the replacement file |
+| Can a cloud model see payment details? | `/security/#model-access` | Review the proposed data boundary before a pilot |
+| Can we try a payment pilot? | `/licensing/#pricing` | Explain the two-export scope and use `/contact/?intent=payments` |
+| Can we verify large datasets on our own infrastructure? | `/benchmarks/#billion` | Inspect the laptop comparison and workload limits |
+| How does Rift find missing or changed records? | `/product/#workflow` | Choose a scenario at `/solutions/` |
+| Did the data survive a warehouse migration? | `/solutions/data-engineering/` | Inspect the $441 conversion error, then try `/reconciliation-lab/#benchmark` |
+| Did a new billing system drop a credit? | `/solutions/billing/` | See the migration study at `/benchmarks/#migration` |
+| Why do fees differ when totals agree? | `/#how-it-works` | Correct, sign and reopen the browser sample |
+| What did the laptop test establish? | `/insights/billion-records-on-a-laptop/` | Check the workload, baselines and limitations at `/benchmarks/#methodology` |
+| What work repeats when one file changes? | `/reconciliation-lab/#incremental` | Compare the simulation with native measurements at `/benchmarks/#recheck` |
+| How do we run this in our pipeline? | `/developers/#manifest` | Download the sample, save a checkpoint at `#checkpoint` and handle exit codes at `#pipeline` |
+| Where do reports and saved results live? | `/security/#checkpoint` | Review report access and storage controls |
+| Can we evaluate a real workload? | `/contact/?intent=evaluation` | Describe the data volume, systems and current checks. Leave out confidential records. |
 
-The site uses permanent, crawlable links and descriptive text following [Google’s link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable). Each page has its own heading, title, description and canonical URL. The homepage identifies Rift and its publisher with SoftwareApplication structured data. The sitemap lists all 27 pages.
+Keep the 11 main solution URLs and both related export examples. The navigation highlights `financeCases` from `src/content/useCases.ts`. The sitemap includes all cases and each field note in `src/content/articles.ts`. Preserve earlier article slugs, lab fragments and benchmark anchors. Use the same page title and description for search and sharing. Keep the homepage SoftwareApplication data and `public/llms.txt` aligned with the public pages.
 
 ## Existing links from Eagle Eye
 
-Verified in the public HTML on 14 December. The five links come from three pages on one domain.
+The 14 December 2026 public HTML review recorded five links from three pages on one domain.
 
-| Source | Current Rift destination |
+| Source | Rift destinations |
 | --- | --- |
 | [Rift overview](https://eagleeyesystems.in/rift) | `/`, `/product/`, `/developers/` |
 | [Product catalog](https://eagleeyesystems.in/products) | `/` |
 | [Showcase](https://eagleeyesystems.in/showcase) | `/` |
 
-Keep these URLs working. Eagle Eye’s overview has an inventory demo. The Rift site goes further with sample comparisons, the local model plan and the experimental results.
+Preserve these paths and the footer links to Eagle Eye and its [calculators](https://eagleeyesystems.in/tools). For a future update to the Eagle Eye overview, propose the [laptop study](https://rift.lt/insights/billion-records-on-a-laptop/) and [downloadable developer example](https://rift.lt/developers/#manifest). Verify the destinations after launch before changing any referring site.
 
-## Links in this preview
+## Evidence behind the site
 
-- The footer identifies [Eagle Eye Systems](https://eagleeyesystems.in/) and links to [its calculators](https://eagleeyesystems.in/tools).
-- The product and security pages connect deployment questions to the [architecture guide](https://eagleeyesystems.in/blog/private-ai-infrastructure-enterprise-architecture-guide) and [private AI services](https://eagleeyesystems.in/solutions/private-ai-infrastructure).
-- The cloud page links to the [hosted versus private AI cost calculator](https://eagleeyesystems.in/tools/rag-cost-calculator) for document search. It does not quote Rift prices.
-- The agent pages connect the examples to a [handoff exercise](https://eagleeyesystems.in/academy/curriculum/14-agent-engineering/40-multi-session-handoff) and the [orchestration handbook](https://eagleeyesystems.in/blog/enterprise-ai-orchestration-handbook-2026).
+Use the following source files in the Rift engineering checkout for editorial verification. Public pages should link to the published methodology and examples. Keep private repository addresses out of site content.
 
-## Suggested new inbound links after launch
+### Billion-record laptop test
 
-These are proposed edits to other sites. No changes were made to the Eagle Eye website.
+Use `experiments/billion/` at revision `aaa0fe8a`. Read `README.md`, `measurements.json`, `checks.json` and `validation.txt`. The site’s comparison table lives in `src/app/benchmarks/results.ts`.
 
-| Priority | Placement | Suggested linked wording | Destination |
-| --- | --- | --- | --- |
-| 1 | Eagle Eye Rift page, after the inventory example | See how Rift handled seven reconciliation tests | `/benchmarks/` |
-| 2 | Eagle Eye Academy handoff lesson, after the exercise | Check whether an agent tested its latest edit | `/solutions/agents/` |
-| 3 | Orchestration handbook, where the author discusses verification | Verify customer preferences after an AI migration | `/solutions/agent-migrations/` |
-| 4 | Product documentation or release notes, if made public | Reproduce the two-file settlement example | `/developers/` |
+- Each side contained one billion synthetic billing records. The 300 Parquet files held 64 GB of logical values compressed to 3.43 GB. Inputs were mostly ordered numeric records with sparse changes. The Apple M4 laptop had 16 GB of memory and warm filesystem caches.
+- The initial comparison found 3,000 modified, 100 missing and 100 extra records. Both pipelines saved reusable results. Median elapsed times were 3.263 seconds for Rift and 3.367 for the checkpointed DuckDB pipeline. CPU time was 15.68 versus 31.145 CPU seconds. The 49.7% reduction describes CPU time on this workload. Standalone DuckDB SQL finished a full scan in 3.111 seconds without saving a checkpoint.
+- After one file changed, both pipelines read all inputs. Rift reused 99 of 100 groups. The median recheck took 303 ms for Rift and 488 ms for the DuckDB pipeline. DuckDB used less peak memory during the recheck. Overlapping ID ranges can require a full comparison. Measure costs on the prospective customer’s workload before discussing savings.
+- The 580 passing workspace tests are a separate engineering validation count. Keep them distinct from the 3,200 findings and four timed rounds.
 
-For independent coverage, the reusable material is the fee dataset and the benchmark methodology. Offer the exact example and results to authors writing about payment testing or agent verification, with clear experimental limits. Keep those materials available at stable URLs.
+### Developer examples and earlier studies
 
-## Release checks and measurement
+- `public/examples/manifest/` holds the ZIP and the native reports `first.json`, `repeat.json` and `changed.json`. The first run compares two groups. The unchanged repeat reuses both. The replacement reuses one and flags `amount_cents` on line 202.
+- The two-file usage example is separate. Run `build.sql` with DuckDB from `public/examples/usage/` to rebuild the Parquet files from `lines.json`. Regenerate `report.json` using the guide’s single-pair command. Expect changed customer IDs on lines 102 and 103.
+- For the ten-file test, check `src/content/deliveryStudy.ts` against `experiments/parquet_release/evidence/`, including `controls.json`, `customer-0.json` through `customer-9.json` and `frontier/regression/runs.json`. Each pair contained ten million rows per side. Customers 0–3 matched. Counts for 4–9 were 100, 100, 200, 100, 200 and 100. All ten totals matched despite 800 differences. `PLAN.md` and `BUSINESS.md` in the parent experiment folder describe the original delivery scenario. A comparison cannot detect a mistake shared by both inputs.
+- Keep the shuffled pricing experiment in `experiments/billion/shuffled/README.md` and later timing study in `experiments/billion/frontier/README.md` separate from the initial laptop benchmark. A pattern that fits the records still needs business approval.
+- Billing evidence comes from `experiments/billing_migration_pilot/REPORT.md` and `experiments/billing_cutover_study/REPORT.md`. Earlier agent work is covered in `experiments/agent_handoff_pilot/README.md`. Present these as distinct studies.
 
-1. Confirm the final public domain. If it changes, set `NEXT_PUBLIC_SITE_URL` before building and preserve paths when redirecting old addresses. Only change links at Eagle Eye after their destinations resolve publicly.
-2. Build and run `npm run test:site` against the local Pages preview. Confirm live storage for the early-access list before collecting real addresses.
-3. After an approved launch, submit the sitemap in the verified Search Console property. Check the homepage, three new workflow pages and benchmark index for correct canonical selection and indexing.
-4. Review impressions, clicks and queries by landing page every four weeks. Compare referral counts from Eagle Eye with total requests if aggregate reports are available. The preview stores no traffic attribution, so it cannot identify which link produced a signup.
+## Release checks
 
-## Evidence behind the homepage
-
-The four figures refer to different experiments. Their source reports under the Rift engine’s `experiments/` directory are `scale_latency/REPORT.md`, `trace_reconciliation_lab_v2/REPORT.md`, `billing_migration_pilot/REPORT.md` and `billing_cutover_study/REPORT.md`. The 1–10B range describes the planned bundle. The verified local handoff pilot used Qwen3 1.7B as documented in `agent_handoff_pilot/README.md`.
+1. Build the preview and run the [README checks](../README.md#checks). Check the lab’s four links above on desktop and mobile. Confirm browser demonstrations and native measurements are clearly distinguished.
+2. Verify each public URL in `public/llms.txt` against the preview, including fragments. Check canonical links, distinct titles, sharing descriptions, the sample ZIP and the two-file downloads.
+3. After an approved release, verify the public [sitemap](https://rift.lt/sitemap.xml), [robots file](https://rift.lt/robots.txt), [site index](https://rift.lt/llms.txt) and sample links. Review search queries and referral traffic by landing page, observing the [analytics consent rules](../README.md#consent-and-analytics).

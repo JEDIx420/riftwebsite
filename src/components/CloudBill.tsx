@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { Mark } from "./Brand";
 import styles from "./bill.module.css";
 
@@ -23,15 +21,15 @@ export function CloudBill() {
       <div className={styles.response}>
         <div className={styles.brand}>
           <Mark />
-          Rift <span>Sample investigation</span>
+          Rift <span>Illustration</span>
         </div>
         <p aria-live="polite">
           {rate === 0 ? (
             "The storage charge matches the contract."
           ) : (
             <>
-              Storage was billed at full price. That’s <strong>{money.format(delta)} over</strong> the
-              contract rate.
+              Storage was billed at full price. That’s <strong>{money.format(delta)} over</strong>{" "}
+              the contract rate.
             </>
           )}
         </p>
@@ -61,9 +59,6 @@ export function CloudBill() {
           aria-valuetext={rate + " percent"}
           onChange={(e) => setRate(+e.target.value)}
         />
-        <Link className="text-link" href="/solutions/cloud/">
-          Inspect the sample invoice <ArrowRight size={16} />
-        </Link>
       </div>
     </div>
   );

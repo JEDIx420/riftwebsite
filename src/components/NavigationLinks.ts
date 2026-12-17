@@ -1,5 +1,7 @@
 import {
-  ArrowLeftRight,
+  Files,
+  BadgeDollarSign,
+  Table2,
   Bot,
   BotMessageSquare,
   Building2,
@@ -21,6 +23,8 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 export const caseIcons: Record<string, LucideIcon> = {
+  usage: Files,
+  charges: BadgeDollarSign,
   agents: Bot,
   "agent-migrations": BotMessageSquare,
   cloud: Cloud,
@@ -36,13 +40,14 @@ export const caseIcons: Record<string, LucideIcon> = {
 
 export const productLinks = [
   { title: "How Rift works", href: "/product/", icon: ScanSearch },
-  { title: "Agentic reconciliation", href: "/product/#agents", icon: ArrowLeftRight },
+  { title: "Test results", href: "/benchmarks/", icon: Database },
+  { title: "Reconciliation lab", href: "/reconciliation-lab/", icon: Table2 },
   { title: "Security", href: "/security/", icon: LockKeyhole },
 ];
 
 export const resources = [
   { title: "Developer guide", href: "/developers/", icon: SquareTerminal },
   { title: "Field notes", href: "/insights/", icon: BookOpenText },
-  { title: "Licensing", href: "/licensing/", icon: FileCheck2 },
+  { title: "Pricing and licensing", href: "/licensing/", icon: FileCheck2 },
   { title: "For investors", href: "/investors/", icon: Users },
 ];

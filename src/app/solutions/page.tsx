@@ -1,76 +1,84 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ScanLine,
+} from "lucide-react";
 import { caseIcons } from "@/components/NavigationLinks";
 import { Closing } from "@/components/Section";
 import { pageMeta } from "@/content/site";
-import { useCases } from "@/content/useCases";
+import { priorityCases, relatedCases } from "@/content/useCases";
+import { money, payoutExample } from "@/content/payouts";
 import { Contours } from "./ComparisonHero";
 import styles from "./directory.module.css";
 
 export const metadata = pageMeta(
   "/solutions/",
-  "Use cases",
-  "Explore AI reconciliation for banking, cloud bills, cybersecurity access reviews and agent-led migrations. Try comparisons with sample records.",
+  "Enterprise data reconciliation",
+  "See how to verify a migration, reconcile payments and find billing errors on your own infrastructure. Explore interactive examples with sample records.",
 );
 
-const departments = [
+const groups = [
+  {
+    id: "data",
+    name: "Migrations",
+    question: "Did every record arrive with the right values?",
+    items: priorityCases.slice(0, 2),
+  },
   {
     id: "finance",
     name: "Finance",
-    question: "Can we close the books?",
-    slugs: ["banking", "payments", "enterprise", "billing"],
+    question: "Do the individual transactions support the totals?",
+    items: priorityCases.slice(2, 6),
   },
   {
     id: "technology",
-    name: "AI, cloud & security",
-    question: "Did the change go as planned?",
-    slugs: ["agent-migrations", "agents", "cloud", "cybersecurity"],
+    name: "Sensitive data",
+    question: "Can you check sensitive records where they already live?",
+    items: priorityCases.slice(6, 9),
   },
   {
-    id: "data",
-    name: "Data operations",
-    question: "Did the data keep its meaning?",
-    slugs: ["data-engineering", "healthcare", "research"],
+    id: "agents",
+    name: "Agent workflows",
+    question: "Can the reviewer verify what the agent changed?",
+    items: priorityCases.slice(9),
   },
-];
+].sort((a, b) => Number(b.id === "finance") - Number(a.id === "finance"));
 
-function SettlementPreview() {
-  const payments = useCases.find((c) => c.slug === "payments")!;
+function PaymentPreview() {
+  const batches = payoutExample().slice(0, 3);
   return (
     <Link href="/solutions/payments/" className={styles.preview}>
-      <div className={styles.fees}>
-        <div>
-          <span>Processor fees</span>
-          {payments.rows.map(([key, amount]) => (
-            <strong key={key}>{amount}</strong>
+      <table>
+        <caption>Sample payouts · USD</caption>
+        <thead>
+          <tr>
+            <th scope="col">Batch</th>
+            <th scope="col">Bank</th>
+            <th scope="col">Ledger</th>
+          </tr>
+        </thead>
+        <tbody>
+          {batches.map(({ id, bank, ledger, matched }) => (
+            <tr key={id} data-match={matched}>
+              <th scope="row">{id}</th>
+              <td>{money(bank)}</td>
+              <td>
+                {money(ledger)}
+                {matched ? (
+                  <Check size={16} aria-label="Matches" role="img" />
+                ) : (
+                  <ScanLine size={16} aria-label="Needs review" role="img" />
+                )}
+              </td>
+            </tr>
           ))}
-        </div>
-        <svg aria-hidden="true" viewBox="0 0 160 120" preserveAspectRatio="none" fill="none">
-          <path d="M4 20H156 M4 60H156 M4 100H156" stroke="#c1d5e9" strokeDasharray="3 4" />
-          <path d="M4 20C84 20 76 60 156 60" />
-          <path d="M4 60C84 60 76 20 156 20" />
-          <path d="M4 100H156" />
-          {[20, 60, 100].map((y) => (
-            <g key={y}>
-              <circle cx="4" cy={y} r="3.25" />
-              <circle cx="156" cy={y} r="3.25" />
-            </g>
-          ))}
-        </svg>
-        <div>
-          <span>Bank fees</span>
-          {payments.rows.map(([key, , amount]) => (
-            <strong key={key}>{amount}</strong>
-          ))}
-        </div>
-      </div>
-      <p>
-        <strong>$32.50</strong>
-        <span>Same total</span>
-        <strong>$32.50</strong>
-      </p>
+        </tbody>
+      </table>
       <span>
-        See where the fees differ <ArrowRight size={18} />
+        Investigate the $5.50 gap <ArrowRight size={18} />
       </span>
     </Link>
   );
@@ -84,38 +92,39 @@ export default function SolutionsPage() {
         <div className={"wrap " + styles.split}>
           <div>
             <h1>
-              What do you need <em>to check?</em>
+              Did every payment <em>arrive correctly?</em>
             </h1>
             <p className="lead">
-              Explore {useCases.length} ways to reconcile records. Pick a decision your team faces
-              and try it with sample data.
+              Start with payment settlements, missing credits and billing
+              differences. The same local comparison engine also checks
+              migrations and other business records.
             </p>
-            <nav aria-label="Jump to use cases">
-              {departments.map(({ id, name }) => (
+            <nav aria-label="Jump to solutions">
+              {groups.map(({ id, name }) => (
                 <a key={id} href={"#" + id}>
                   {name} <ArrowDown size={15} />
                 </a>
               ))}
             </nav>
           </div>
-          <SettlementPreview />
+          <PaymentPreview />
         </div>
       </section>
       <div className={"wrap " + styles.directory}>
-        {departments.map(({ id, name, question, slugs }) => (
+        {groups.map(({ id, name, question, items }) => (
           <section key={id} className={styles.group} id={id}>
             <div>
               <h2>{name}</h2>
               <p>{question}</p>
             </div>
             <div>
-              {slugs.map((slug) => {
-                const item = useCases.find((c) => c.slug === slug)!;
-                const Icon = caseIcons[slug];
+              {items.map((item) => {
+                const Icon = caseIcons[item.slug];
                 return (
                   <Link
-                    key={slug}
-                    href={`/solutions/${slug}/`}
+                    key={item.slug}
+                    id={item.slug === id ? undefined : item.slug}
+                    href={`/solutions/${item.slug}/`}
                     className={styles.entry}
                     data-reveal
                   >
@@ -131,12 +140,26 @@ export default function SolutionsPage() {
             </div>
           </section>
         ))}
+        <section className={styles.related} id="usage">
+          <h2>Related examples</h2>
+          <div>
+            {relatedCases.map((item) => (
+              <Link key={item.slug} href={`/solutions/${item.slug}/`}>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                </div>
+                <ArrowUpRight size={20} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
       <Closing
-        title="Have another workflow in mind?"
-        text="Tell us where your records disagree and which decision depends on the answer."
-        action="Talk to the team"
-        href="/contact/?intent=general"
+        title="How much work could you save?"
+        text="Compare a settlement you’ve already closed. Measure review time, errors caught and the evidence your reviewer needs to sign."
+        action="Request a settlement pilot"
+        href="/contact/?intent=payments"
       />
     </>
   );

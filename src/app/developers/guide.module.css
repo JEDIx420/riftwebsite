@@ -150,8 +150,14 @@
   color: #b3c9e2;
   font-size: 13px;
 }
-.preview th:first-child {
+.preview :is(th, td):first-child {
   text-align: left;
+}
+.preview :is(th, td) + :is(th, td) {
+  padding-left: 6px;
+}
+.preview td svg {
+  vertical-align: -2px;
 }
 .changed {
   color: #ffd7a0;
@@ -164,6 +170,7 @@
   gap: 0 14px;
 }
 .result strong,
+.status strong,
 .files strong,
 .outcomes strong,
 .tip strong {
@@ -193,6 +200,9 @@
 .outcomes {
   list-style: none;
   border-top: 1px solid var(--line);
+}
+.files {
+  margin-top: 24px;
 }
 .files a,
 .outcomes li {
@@ -272,6 +282,69 @@
 .options button[aria-pressed="true"] {
   color: var(--blue);
 }
+.terminal .options {
+  border-bottom: 1px solid #ffffff26;
+}
+.terminal .options button {
+  color: #b3d9ff;
+}
+.terminal .options button:hover,
+.terminal .options button[aria-pressed="true"],
+.terminal .preview a {
+  color: white;
+}
+.terminal .options button[aria-pressed="true"] {
+  border-bottom-color: #94f3d8;
+}
+.status {
+  margin-block: 22px 12px;
+  font-size: 16px;
+}
+.status p {
+  margin-top: 7px;
+  color: #c7dcf5;
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 3.1em;
+}
+.terminal .preview a {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.instructions {
+  padding-left: 21px;
+  margin-block: 24px;
+}
+.instructions li {
+  padding-left: 6px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.instructions li + li {
+  margin-top: 14px;
+}
+.instructions li::marker {
+  color: var(--blue);
+  font-weight: 600;
+}
+.instructions code {
+  font-size: 0.92em;
+  color: var(--ink);
+}
+.contract {
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.contract summary {
+  color: var(--blue);
+  font-weight: 550;
+  cursor: pointer;
+}
+.contract p {
+  color: var(--muted);
+  margin-top: 12px;
+}
 .options button[aria-pressed="true"] {
   border-bottom-color: currentColor;
 }
@@ -347,6 +420,12 @@
   }
   .options {
     justify-content: space-between;
+  }
+  .terminal .options {
+    gap: 8px;
+  }
+  .status p {
+    min-height: 4.65em;
   }
   .outcomes li {
     gap: 8px;

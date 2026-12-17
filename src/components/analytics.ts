@@ -1,7 +1,7 @@
 // Public GA4 web stream ID. No credentials, form fields or identifiers go in events.
 const measurementId = "G-06S5HEGDGR";
 export const consentKey = "rift_analytics_v1";
-const notice = "analytics-2026-12-15";
+const notice = "analytics-2026-12-17";
 const lifetime = 180 * 86400;
 
 export function rememberConsent(choice: Choice) {
@@ -186,5 +186,15 @@ export function trackAccess(form: AccessForm, action: "lead_form_start" | "sign_
   } catch {
     // A blocked tag must never interfere with typing or submitting.
     return false;
+  }
+}
+
+// Only named actions. Never include amounts, query strings or form contents.
+export function trackInvestigation(action: "open_investigation" | "view_counterexample" | "request_settlement_pilot") {
+  if (!enabled || !previousPage || !window.gtag) return;
+  try {
+    window.gtag("event", action, { send_to: measurementId, page_location: previousPage });
+  } catch {
+    // The example and enquiry must also work with analytics blocked.
   }
 }

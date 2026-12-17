@@ -15,12 +15,16 @@ const interests: Record<string, string> = {
   general: "General enquiry",
   investor: "Investor enquiry",
 };
-const topics = [...Object.values(interests), ...useCases.map((item) => item.title)];
+const planTopics = ["Professional", "Business", "Enterprise"].map(plan => ({
+  key: plan.toLowerCase(), name: plan, topic: "Payment settlements · " + plan,
+}));
+const topics = [...Object.values(interests), ...useCases.map((item) => item.title), ...planTopics.map(p => p.topic)];
 
 export function ContactForm() {
   const params = useSearchParams();
   const intent = params.get("intent") || "early";
-  const initial =
+  const plan = intent === "payments" && planTopics.find(p => p.key === params.get("plan"));
+  const initial = plan ? plan.topic :
     intent === "dev" || intent === "poc"
       ? interests.evaluation
       : useCases.find((c) => c.slug === intent)?.title ||
@@ -33,6 +37,8 @@ function ContactRequest({ initial }: { initial: string }) {
   const { status, error, send, reset, onInput } = useAccess("contact");
   const general = interest === interests.general || interest === interests.investor;
   const selected = useCases.find((item) => item.title === interest);
+  const plan = planTopics.find(p => p.topic === interest);
+  const settlement = selected?.slug === "payments";
   const title =
     interest === interests.investor ? (
       <>
@@ -42,25 +48,33 @@ function ContactRequest({ initial }: { initial: string }) {
       <>
         Talk to <em>the team</em>
       </>
-    ) : interest === interests.evaluation ? (
+    ) : plan ? (
+      <>Discuss <em>Rift {plan.name}.</em></>
+    ) : settlement ? (
+      <>Which settlement <em>took too long to review?</em></>
+    ) : selected ? (
       <>
-        Evaluate <em>Rift</em>
+        Discuss <em>{selected.title.toLowerCase()}</em>
       </>
     ) : (
       <>
-        Get <em>early access</em>
+        Let’s test Rift <em>on your data.</em>
       </>
     );
   const intro =
     interest === interests.investor
-      ? "Request a briefing on the agent handoff pilot, the results of our migration tests and our plans for local AI."
+      ? "Ask about the billion-record test, the opportunities for private deployments and how we plan to evaluate enterprise workloads."
       : general
         ? "Have a question about Rift or our work at Eagle Eye? Tell us what you’d like to discuss."
         : interest === interests.evaluation
-          ? "Tell us which two systems you want to compare and what a successful test would prove. We’ll help you plan a private evaluation."
+          ? "Choose one costly check or upcoming migration. We can plan a pilot that measures time, computing resources and the discrepancies your team needs to find."
+          : plan
+            ? "Tell us how your finance team reviews payouts, how many teams need access and where you’d run Rift. We’ll discuss the proposed licence and what implementation would involve."
+          : settlement
+            ? "Tell us which reports you compare and where you got stuck. We’ll agree on a known discrepancy and compare Rift with your current check. The pilot covers two exports. We scope a three-source review separately."
           : selected
             ? selected.summary + " Tell us what you’d like to try first."
-            : "We’re preparing Rift for early access. Tell us what you’d like to check and we’ll be in touch as invitations open.";
+            : "Get an invitation to try Rift where your data lives. Tell us what you compare today and where your team spends the most time.";
   return (
     <div className={styles.back}>
       <div className={"wrap " + styles.content}>
@@ -111,7 +125,9 @@ function ContactRequest({ initial }: { initial: string }) {
                   onChange={(e) => setInterest(e.target.value)}
                 >
                   {topics.map((topic) => (
-                    <option key={topic}>{topic}</option>
+                    <option key={topic} value={topic}>
+                      {topic === interests.evaluation ? "Enterprise pilot" : topic}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -119,11 +135,15 @@ function ContactRequest({ initial }: { initial: string }) {
                 Message <span>(optional)</span>
                 <textarea
                   name="message"
-                  rows={3}
+                  rows={4}
                   placeholder={
                     general
                       ? "What would you like to discuss?"
-                      : "Which systems or workflows do you want to compare?"
+                      : plan
+                        ? "Which reports do you reconcile, and what would you like to know about this plan?"
+                      : settlement
+                        ? "For example, a payout appears as two deposits and the fees differ. Describe the issue without including payment details."
+                      : "What do you need to check? Roughly how many records, where do they live and how do you verify them today?"
                   }
                   maxLength={1200}
                 />
@@ -132,7 +152,7 @@ function ContactRequest({ initial }: { initial: string }) {
                 {interest === interests.early
                   ? "Request an invitation by email. You can leave the waitlist at any time."
                   : "We’ll use your email to respond to this request only."}{" "}
-                Leave out sensitive data. See our{" "}
+                Share a description only. Leave out confidential records and credentials. See our{" "}
                 <Link href="/privacy/">privacy policy</Link>.
               </p>
               {error && (
@@ -146,8 +166,14 @@ function ContactRequest({ initial }: { initial: string }) {
                   : general
                     ? "Send enquiry"
                     : interest === interests.evaluation
-                      ? "Request evaluation"
-                      : selected ? "Request a discussion" : "Request early access"}{" "}
+                      ? "Request a pilot"
+                      : plan
+                        ? "Discuss " + plan.name
+                      : settlement
+                        ? "Request a settlement pilot"
+                      : selected
+                        ? "Request a discussion"
+                        : "Request early access"}{" "}
                 <ArrowRight size={18} />
               </button>
             </form>

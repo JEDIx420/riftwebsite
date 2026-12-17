@@ -1,0 +1,675 @@
+{
+  "receipts": {
+    "description": "NYC taxi records. Totals compared with sums of separately listed charges. For vendor 1, exclude congestion surcharge, airport fee and CBD fee. Residual delta is reported minus itemized, in cents. Gross is absolute difference in cents. Positions identify examples in the study, not passenger or charge IDs.",
+    "audit": {
+      "size": 10000000,
+      "joined": 10000000,
+      "distinct_source": 10000000,
+      "distinct_output": 10000000,
+      "disagreements": "0",
+      "negative_totals": "215361",
+      "exact_fits": "1998283",
+      "residuals": "52560",
+      "harmful": "0",
+      "incomplete": "3965",
+      "residual_cents": "10274159"
+    },
+    "discrepancies": 2050843,
+    "groups": [
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 250,
+        "count": 15664,
+        "gross": 3916000,
+        "position": 200247496
+      },
+      {
+        "vendor": 2,
+        "payment": 1,
+        "delta": 250,
+        "count": 8502,
+        "gross": 2125500,
+        "position": 200004875
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 100,
+        "count": 18980,
+        "gross": 1898000,
+        "position": 200000102
+      },
+      {
+        "vendor": 2,
+        "payment": 2,
+        "delta": 250,
+        "count": 2826,
+        "gross": 706500,
+        "position": 200007321
+      },
+      {
+        "vendor": 7,
+        "payment": 2,
+        "delta": 250,
+        "count": 1877,
+        "gross": 469250,
+        "position": 200249014
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 350,
+        "count": 647,
+        "gross": 226450,
+        "position": 200271920
+      },
+      {
+        "vendor": 7,
+        "payment": 2,
+        "delta": 100,
+        "count": 2160,
+        "gross": 216000,
+        "position": 200113292
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 500,
+        "count": 268,
+        "gross": 134000,
+        "position": 200945207
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 2001,
+        "count": 44,
+        "gross": 88044,
+        "position": 201320877
+      },
+      {
+        "vendor": 2,
+        "payment": 4,
+        "delta": 250,
+        "count": 285,
+        "gross": 71250,
+        "position": 200007653
+      },
+      {
+        "vendor": 2,
+        "payment": 4,
+        "delta": -250,
+        "count": 278,
+        "gross": 69500,
+        "position": 200229246
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 2000,
+        "count": 25,
+        "gross": 50000,
+        "position": 200645675
+      },
+      {
+        "vendor": 7,
+        "payment": 3,
+        "delta": 250,
+        "count": 179,
+        "gross": 44750,
+        "position": 200248508
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 2251,
+        "count": 13,
+        "gross": 29263,
+        "position": 201711032
+      },
+      {
+        "vendor": 2,
+        "payment": 2,
+        "delta": -250,
+        "count": 115,
+        "gross": 28750,
+        "position": 201016387
+      },
+      {
+        "vendor": 7,
+        "payment": 2,
+        "delta": 350,
+        "count": 66,
+        "gross": 23100,
+        "position": 201844727
+      },
+      {
+        "vendor": 7,
+        "payment": 2,
+        "delta": 500,
+        "count": 35,
+        "gross": 17500,
+        "position": 201374648
+      },
+      {
+        "vendor": 7,
+        "payment": 3,
+        "delta": 100,
+        "count": 174,
+        "gross": 17400,
+        "position": 200479310
+      },
+      {
+        "vendor": 7,
+        "payment": 4,
+        "delta": 250,
+        "count": 65,
+        "gross": 16250,
+        "position": 201061563
+      },
+      {
+        "vendor": 7,
+        "payment": 2,
+        "delta": 2001,
+        "count": 6,
+        "gross": 12006,
+        "position": 301623758
+      },
+      {
+        "vendor": 7,
+        "payment": 4,
+        "delta": 100,
+        "count": 109,
+        "gross": 10900,
+        "position": 200482210
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 2101,
+        "count": 5,
+        "gross": 10505,
+        "position": 401342536
+      },
+      {
+        "vendor": 2,
+        "payment": 3,
+        "delta": -250,
+        "count": 39,
+        "gross": 9750,
+        "position": 200470923
+      },
+      {
+        "vendor": 2,
+        "payment": 3,
+        "delta": 250,
+        "count": 38,
+        "gross": 9500,
+        "position": 200609755
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 2250,
+        "count": 4,
+        "gross": 9000,
+        "position": 401063678
+      },
+      {
+        "vendor": 2,
+        "payment": 1,
+        "delta": 195,
+        "count": 37,
+        "gross": 7215,
+        "position": 200286884
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 2100,
+        "count": 3,
+        "gross": 6300,
+        "position": 201173364
+      },
+      {
+        "vendor": 7,
+        "payment": 3,
+        "delta": 2250,
+        "count": 2,
+        "gross": 4500,
+        "position": 401790976
+      },
+      {
+        "vendor": 7,
+        "payment": 2,
+        "delta": 2000,
+        "count": 2,
+        "gross": 4000,
+        "position": 302456479
+      },
+      {
+        "vendor": 7,
+        "payment": 3,
+        "delta": 2000,
+        "count": 2,
+        "gross": 4000,
+        "position": 501596242
+      },
+      {
+        "vendor": 7,
+        "payment": 4,
+        "delta": 2000,
+        "count": 2,
+        "gross": 4000,
+        "position": 401851028
+      },
+      {
+        "vendor": 7,
+        "payment": 3,
+        "delta": 500,
+        "count": 6,
+        "gross": 3000,
+        "position": 401801793
+      },
+      {
+        "vendor": 2,
+        "payment": 4,
+        "delta": -325,
+        "count": 9,
+        "gross": 2925,
+        "position": 200007652
+      },
+      {
+        "vendor": 2,
+        "payment": 1,
+        "delta": 300,
+        "count": 9,
+        "gross": 2700,
+        "position": 200420689
+      },
+      {
+        "vendor": 7,
+        "payment": 3,
+        "delta": 350,
+        "count": 7,
+        "gross": 2450,
+        "position": 400088855
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 2351,
+        "count": 1,
+        "gross": 2351,
+        "position": 402421063
+      },
+      {
+        "vendor": 7,
+        "payment": 2,
+        "delta": 2351,
+        "count": 1,
+        "gross": 2351,
+        "position": 500767839
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 2350,
+        "count": 1,
+        "gross": 2350,
+        "position": 402542969
+      },
+      {
+        "vendor": 7,
+        "payment": 2,
+        "delta": 2250,
+        "count": 1,
+        "gross": 2250,
+        "position": 502475401
+      },
+      {
+        "vendor": 7,
+        "payment": 2,
+        "delta": 2101,
+        "count": 1,
+        "gross": 2101,
+        "position": 501573361
+      },
+      {
+        "vendor": 7,
+        "payment": 3,
+        "delta": 2100,
+        "count": 1,
+        "gross": 2100,
+        "position": 501354921
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 2002,
+        "count": 1,
+        "gross": 2002,
+        "position": 300559875
+      },
+      {
+        "vendor": 7,
+        "payment": 4,
+        "delta": 500,
+        "count": 4,
+        "gross": 2000,
+        "position": 402509914
+      },
+      {
+        "vendor": 7,
+        "payment": 4,
+        "delta": 350,
+        "count": 4,
+        "gross": 1400,
+        "position": 300500261
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 251,
+        "count": 4,
+        "gross": 1004,
+        "position": 302762667
+      },
+      {
+        "vendor": 2,
+        "payment": 2,
+        "delta": -325,
+        "count": 3,
+        "gross": 975,
+        "position": 200063966
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 101,
+        "count": 8,
+        "gross": 808,
+        "position": 201182788
+      },
+      {
+        "vendor": 2,
+        "payment": 2,
+        "delta": 500,
+        "count": 1,
+        "gross": 500,
+        "position": 201470347
+      },
+      {
+        "vendor": 2,
+        "payment": 2,
+        "delta": 195,
+        "count": 2,
+        "gross": 390,
+        "position": 401655561
+      },
+      {
+        "vendor": 2,
+        "payment": 2,
+        "delta": 325,
+        "count": 1,
+        "gross": 325,
+        "position": 201980832
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 252,
+        "count": 1,
+        "gross": 252,
+        "position": 502242242
+      },
+      {
+        "vendor": 7,
+        "payment": 3,
+        "delta": 251,
+        "count": 1,
+        "gross": 251,
+        "position": 301937130
+      },
+      {
+        "vendor": 7,
+        "payment": 4,
+        "delta": 251,
+        "count": 1,
+        "gross": 251,
+        "position": 500076661
+      },
+      {
+        "vendor": 7,
+        "payment": 2,
+        "delta": 101,
+        "count": 2,
+        "gross": 202,
+        "position": 301222108
+      },
+      {
+        "vendor": 7,
+        "payment": 1,
+        "delta": 1,
+        "count": 33,
+        "gross": 33,
+        "position": 301249612
+      },
+      {
+        "vendor": 7,
+        "payment": 2,
+        "delta": 1,
+        "count": 4,
+        "gross": 4,
+        "position": 302224844
+      },
+      {
+        "vendor": 7,
+        "payment": 3,
+        "delta": 1,
+        "count": 1,
+        "gross": 1,
+        "position": 501744738
+      }
+    ]
+  },
+  "wide": {
+    "description": "Controlled changes on prepared NYC trip pairs. Active comparison time excludes preparation and download. DuckDB received the rule in advance.",
+    "months": 77,
+    "files": 1848,
+    "rift": {
+      "active_wall_s": 31.373546332,
+      "user_s": 194.66,
+      "sys_s": 17.81,
+      "peak_mib": 1219.75
+    },
+    "duckdb": {
+      "active_wall_s": 39.752089583,
+      "user_s": 265.13,
+      "sys_s": 20.11,
+      "peak_mib": 1931.21875
+    },
+    "result": {
+      "population": 1000000000,
+      "baseline": 553609813,
+      "resolved": 553609812,
+      "residual": 1,
+      "collateral": 0,
+      "introduced": 0,
+      "changed_to_wrong_value": 0,
+      "first_counterexample": "2772222353459863122",
+      "status": "PARTIAL_EXPLANATION_VERIFIED"
+    }
+  },
+  "orders": {
+    "description": "Olist payment and item totals on five selected dates. Differences under this rule do not establish a loss.",
+    "days": [
+      {
+        "day": "2017-11-24",
+        "payments": 1176,
+        "matching": 1158,
+        "modified": 8,
+        "deleted": 10,
+        "inserted": 0
+      },
+      {
+        "day": "2017-11-25",
+        "payments": 499,
+        "matching": 492,
+        "modified": 6,
+        "deleted": 1,
+        "inserted": 0
+      },
+      {
+        "day": "2017-11-26",
+        "payments": 391,
+        "matching": 387,
+        "modified": 1,
+        "deleted": 3,
+        "inserted": 0
+      },
+      {
+        "day": "2017-11-27",
+        "payments": 403,
+        "matching": 397,
+        "modified": 3,
+        "deleted": 3,
+        "inserted": 0
+      },
+      {
+        "day": "2017-11-28",
+        "payments": 380,
+        "matching": 373,
+        "modified": 3,
+        "deleted": 4,
+        "inserted": 0
+      }
+    ]
+  },
+  "payouts": {
+    "description": "Separate simulation with the same receipt amounts, constructed deposits, fees and ledger entries. Four variations of 358 batches. Each group checked against a separate SQL result.",
+    "checks": [
+      {
+        "day": "2017-11-24",
+        "variant": "balanced",
+        "groups": 147,
+        "held": 0
+      },
+      {
+        "day": "2017-11-24",
+        "variant": "offset",
+        "groups": 147,
+        "held": 2
+      },
+      {
+        "day": "2017-11-24",
+        "variant": "reference-swap",
+        "groups": 147,
+        "held": 2
+      },
+      {
+        "day": "2017-11-24",
+        "variant": "missing-leg",
+        "groups": 147,
+        "held": 1
+      },
+      {
+        "day": "2017-11-25",
+        "variant": "balanced",
+        "groups": 63,
+        "held": 0
+      },
+      {
+        "day": "2017-11-25",
+        "variant": "offset",
+        "groups": 63,
+        "held": 2
+      },
+      {
+        "day": "2017-11-25",
+        "variant": "reference-swap",
+        "groups": 63,
+        "held": 2
+      },
+      {
+        "day": "2017-11-25",
+        "variant": "missing-leg",
+        "groups": 63,
+        "held": 1
+      },
+      {
+        "day": "2017-11-26",
+        "variant": "balanced",
+        "groups": 49,
+        "held": 0
+      },
+      {
+        "day": "2017-11-26",
+        "variant": "offset",
+        "groups": 49,
+        "held": 2
+      },
+      {
+        "day": "2017-11-26",
+        "variant": "reference-swap",
+        "groups": 49,
+        "held": 2
+      },
+      {
+        "day": "2017-11-26",
+        "variant": "missing-leg",
+        "groups": 49,
+        "held": 1
+      },
+      {
+        "day": "2017-11-27",
+        "variant": "balanced",
+        "groups": 51,
+        "held": 0
+      },
+      {
+        "day": "2017-11-27",
+        "variant": "offset",
+        "groups": 51,
+        "held": 2
+      },
+      {
+        "day": "2017-11-27",
+        "variant": "reference-swap",
+        "groups": 51,
+        "held": 2
+      },
+      {
+        "day": "2017-11-27",
+        "variant": "missing-leg",
+        "groups": 51,
+        "held": 1
+      },
+      {
+        "day": "2017-11-28",
+        "variant": "balanced",
+        "groups": 48,
+        "held": 0
+      },
+      {
+        "day": "2017-11-28",
+        "variant": "offset",
+        "groups": 48,
+        "held": 2
+      },
+      {
+        "day": "2017-11-28",
+        "variant": "reference-swap",
+        "groups": 48,
+        "held": 2
+      },
+      {
+        "day": "2017-11-28",
+        "variant": "missing-leg",
+        "groups": 48,
+        "held": 1
+      }
+    ]
+  }
+}

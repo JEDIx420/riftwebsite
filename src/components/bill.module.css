@@ -7,7 +7,7 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -12% -8%;
+  inset: -10% -4%;
   background: radial-gradient(ellipse, #b0d9ff 0%, #c2e4ff80 45%, transparent 70%);
 }
 .prompt {
@@ -100,9 +100,6 @@
   height: 26px;
   display: block;
   margin: 4px 0 15px;
-}
-.response a {
-  font-size: 14px;
 }
 @media (max-width: 885px) {
   .response {

@@ -8,9 +8,9 @@ import { Mark } from "./Brand";
 import styles from "./example.module.css";
 
 const labels: Record<string, string> = {
+  billing: "Billing",
+  "data-engineering": "Migrations",
   payments: "Payments",
-  agents: "Agent handoffs",
-  "agent-migrations": "Migrations",
 };
 
 export function Comparison({ item }: { item: UseCase }) {
@@ -18,13 +18,19 @@ export function Comparison({ item }: { item: UseCase }) {
   const needsReview = item.rows.map(([, source, target, expected = source]) => target !== expected);
   const count = needsReview.filter(Boolean).length;
   const isPayment = item.slug === "payments";
+  const total = isPayment ? "$32.50" : item.slug === "charges" ? "$250.00" : null;
+  const download = isPayment
+    ? "/examples/fee-comparison.json"
+    : item.slug === "usage"
+      ? "/examples/usage/report.json"
+      : null;
   return (
     <div className={styles.panel} data-reading-break="">
       <div className={styles.top}>
         <span>
           <Mark /> {item.title}
         </span>
-        <span>Sample data</span>
+        <span>Illustration</span>
       </div>
       <div className={styles.body}>
         <table>
@@ -56,12 +62,12 @@ export function Comparison({ item }: { item: UseCase }) {
               );
             })}
           </tbody>
-          {isPayment && (
+          {total && (
             <tfoot>
               <tr>
                 <th scope="row">Total</th>
-                <td>$32.50</td>
-                <td>$32.50</td>
+                <td>{total}</td>
+                <td>{total}</td>
               </tr>
             </tfoot>
           )}
@@ -91,8 +97,8 @@ export function Comparison({ item }: { item: UseCase }) {
               </>
             )}
           </button>
-          {isPayment && (
-            <a className={styles.download} href="/examples/fee-comparison.json" download>
+          {download && (
+            <a className={styles.download} href={download} download>
               <FileSpreadsheet size={16} /> Download result
             </a>
           )}
@@ -123,7 +129,7 @@ export function Example({ cases }: { cases: UseCase[] }) {
           ))}
         </div>
         <Link href={"/solutions/" + item.slug + "/"} className="text-link">
-          Explore this use case <ArrowRight size={18} />
+          Review this example <ArrowRight size={18} />
         </Link>
       </div>
       <Comparison key={item.slug} item={item} />

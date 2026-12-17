@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { Closing } from "@/components/Section";
 import { ComparisonHero } from "../solutions/ComparisonHero";
+import { ReviewHistory } from "@/components/PayoutReview";
 import { RuleCheck } from "./RuleCheck";
 import { pageMeta } from "@/content/site";
 import { useCases } from "@/content/useCases";
@@ -9,144 +10,181 @@ import styles from "./product.module.css";
 
 export const metadata = pageMeta(
   "/product/",
-  "How agentic reconciliation works",
-  "Rift pairs matching records across systems, tests explanations for the differences and gives you a list of exceptions to investigate.",
+  "Payment exception investigation and sign-off",
+  "Trace a payment exception from the first hold through a corrected export, independent review and sign-off. See what happens when a bank file changes.",
 );
+
+const steps = [
+  {
+    title: "1. Choose the datasets",
+    task: "Take the old ledger and the new one at the same cutoff. Choose the transaction ID that identifies each entry.",
+    href: "/solutions/banking/",
+  },
+  {
+    title: "2. Compare and verify",
+    task: "Rift pairs the entries by ID, even when their order changes. It checks the fields you selected, from amounts to posting dates.",
+    href: "/developers/#files",
+  },
+  {
+    title: "3. Investigate what changed",
+    task: "Review the counts, affected IDs and changed fields. Trace an unexpected balance to its entries, fix the source of the error and check again.",
+    href: "/developers/#report",
+  },
+];
 
 const questions = [
   [
-    "What can we compare?",
-    "Start with CSV, TSV, JSON, JSON Lines, Parquet or a PostgreSQL table or view. For other systems, use a supported export or discuss a custom connector. You decide which fields matter.",
+    "Do we need to move data to a new service?",
+    "Run Rift on a machine you control with read access to both datasets. Your team decides who can see results, where temporary files are written and how long to keep them. If the systems are separate, plan where the two snapshots can meet.",
   ],
   [
-    "What if two records have the same ID?",
-    "You can pair records using several fields together, like an invoice number and line number. If there’s no reliable ID, Rift can compare how many times each full record appears on either side.",
+    "Can we compare two systems that store data differently?",
+    "Yes, if you can identify corresponding records and agree on the meaning of each field. Prepare the expected values for approved changes such as a currency conversion. A matching result cannot expose a mistake already present on both sides.",
   ],
   [
-    "Will Rift change our records?",
-    "Rift reads the source data and writes a separate report. Your team can check the proposed explanation, approve a fix in the original system and run the comparison again.",
+    "When can a repeat check save work?",
+    "When a few files change and groups of records are independent. For supported multi-file Parquet datasets, Rift reads the contents of every file again. It compares the groups affected by a change and reuses verified results for the rest. If all the ID ranges overlap, it may need to compare everything.",
   ],
   [
-    "Does an AI model have to see our data?",
-    "You can run the comparison and test rules locally without a language model. If you connect an AI agent, your integration decides which details it can see.",
+    "How much could we save?",
+    "Measure the same job on the same data. Count the cost of preparing and moving the data as well as compute time, storage and manual review. A reduction in processor time only lowers your bill if your pricing and workload allow it.",
   ],
   [
-    "How big is the local AI model?",
-    "We’re planning model sizes from 1 to 10 billion parameters so teams can choose one that fits their hardware. Our agent handoff pilot included a 1.7 billion parameter model running locally with Ollama.",
-  ],
-  [
-    "Can the agent approve a refund or change a permission?",
-    "Rift gives the agent a report of what changed. The people and processes you already trust stay responsible for changes to accounts, permissions and payments.",
-  ],
-  [
-    "How do we get started?",
-    "Pick two reports you already compare and one example of a difference you care about. Describe that workflow when you request early access. Keep the files in your own environment.",
+    "What would we test in a pilot?",
+    "Choose a real migration, settlement or recurring check with a known issue. Compare Rift’s findings with your existing results. Change one file, repeat the check and measure both runs on your own infrastructure.",
   ],
 ];
 
 export default function ProductPage() {
-  const sample = useCases.find((item) => item.slug === "data-engineering")!;
+  const conversion = useCases.find((item) => item.slug === "data-engineering")!;
   return (
     <>
-      <ComparisonHero item={sample}>
+      <ComparisonHero panel={<ReviewHistory />}>
         <h1>
-          Two systems.
-          <br /> One <em>clear answer.</em>
+          What still needs review <em>before you sign?</em>
         </h1>
         <p className="lead">
-          You move a price list from cents to dollars. Every number changes. Rift matches the orders
-          by ID and shows you which prices the conversion can’t explain.
+          Follow a $5.50 difference from the analyst’s first check to the
+          controller’s approval. Step through the sample history to see why
+          a replacement bank file reopens the review.
         </p>
         <div className={styles.actions}>
-          <Link href="/contact/" className="button">
-            Get early access <ArrowRight size={18} />
+          <Link href="/contact/?intent=payments" className="button">
+            Request a settlement pilot <ArrowRight size={18} />
           </Link>
-          <a className="text-link" href="#agents">
-            See how AI helps <ArrowDown size={17} />
+          <a className="text-link" href="#workflow">
+            See how it works <ArrowDown size={17} />
           </a>
         </div>
       </ComparisonHero>
-
-      <section className={"wrap section " + styles.investigation} id="agents">
+      <section
+        className={"wrap section " + styles.local}
+        id="workflow"
+        data-reveal
+      >
         <div>
           <h2 className="heading">
-            The agent proposes. <em>Rift checks.</em>
+            From payment files <em>to sign-off.</em>
           </h2>
           <p className="lead">
-            We’re pairing Rift with a local AI model that can investigate a question like “Can we
-            switch to the new price list?”
+            Start with a processor report, bank statement and ledger export.
+            Agree on the cutoff and currency. Verify each file’s counts and totals,
+            then trace any difference to its batch and original entries.
+          </p>
+          <Link className="text-link" href="/solutions/payments/">
+            Investigate the $5.50 gap <ArrowRight size={16} />
+          </Link>
+        </div>
+        <div>
+          <h3>Payment operations checks the evidence</h3>
+          <p className="lead">
+            Ask whether omitted fees explain the gap. In the practice run, Rift
+            checks that suggestion against all six batches. One matched payout
+            disproves the rule. The analyst can propose a correction for review.
+          </p>
+          <h3>A separate reviewer signs off</h3>
+          <p className="lead">
+            A reviewer checks the revised totals and signs the balanced run.
+            Keep an evidence export with the source references and decision.
+            A new file needs fresh approval. The private evaluation does
+            not post changes to your ledger.
+          </p>
+          <Link className="text-link" href="/security/#model-access">
+            Review data access <ArrowRight size={16} />
+          </Link>
+        </div>
+      </section>
+      <section className={"wrap section " + styles.local} data-reveal>
+        <div>
+          <h2 className="heading">
+            Did every entry <em>make the move?</em>
+          </h2>
+          <p className="lead">
+            When Finance changes systems, a matching closing balance can hide a
+            missing payment and a duplicate of the same amount. A full
+            comparison checks each entry before the new ledger goes live.
           </p>
           <p className="lead">
-            The agent would spot the change in units, propose dividing by 100 and ask Rift to check
-            every order. Then it could draft a review note with the exact price difference.
+            If a correction arrives tomorrow, Rift can reuse work from the first
+            comparison. In the laptop test, one file changed and 99 of 100
+            groups kept their verified results.
           </p>
-          <p className={styles.challenge}>
-            Try dividing by 10 instead. A rule can fit one order perfectly and still fail the rest.
-          </p>
+          <Link className="text-link" href="/reconciliation-lab/#incremental">
+            Try the one-file recheck <ArrowRight size={17} />
+          </Link>
         </div>
-        <RuleCheck rows={sample.rows} />
+        <div className={styles.tasks}>
+          {steps.map(({ href, title, task }) => (
+            <Link key={href} href={href}>
+              <h3>{title}</h3>
+              <p>{task}</p>
+              <ArrowUpRight size={22} />
+            </Link>
+          ))}
+        </div>
       </section>
-
-      <section className="soft">
-        <div className={"wrap section " + styles.local} data-reveal>
+      <section className="soft" id="agents">
+        <div className={"wrap section " + styles.investigation}>
           <div>
             <h2 className="heading">
-              A local AI agent <em>on your servers.</em>
+              Could one rule <em>explain the change?</em>
             </h2>
             <p className="lead">
-              We plan to bundle Rift with models ranging from 1 to 10 billion parameters. Choose a
-              model that fits your hardware and decide which records it can read.
+              A warehouse migration turns 4,900 cents into $490. Dividing by ten
+              explains that order. Try the same rule on the other two.
             </p>
-            <Link className="text-link" href="/benchmarks/#agents">
-              See the local model pilot <ArrowRight size={17} />
+            <p className={styles.challenge}>
+              In a separate experiment, Rift tested a proposed pricing rule
+              against a billion pairs and found one exception outside the
+              original sample.
+            </p>
+            <p className="lead">
+              In the private evaluation, an assistant can help investigate supported
+              questions. Rift checks the proposed arithmetic against the records.
+              Your team decides whether a change was authorised.
+            </p>
+            <Link className="text-link" href="/benchmarks/#shuffled">
+              Read the pricing rule experiment <ArrowRight size={17} />
             </Link>
           </div>
-          <div className={styles.tasks}>
-            {[
-              [
-                "agent-migrations",
-                "Before a campaign",
-                "Check whether an agent lost any customer opt-outs during an import.",
-              ],
-              [
-                "cloud",
-                "When a bill arrives",
-                "Trace a missing discount to the service and rate behind the overcharge.",
-              ],
-              [
-                "cybersecurity",
-                "After a team transfer",
-                "Find a permission that outlived an approval and flag it for the app owner.",
-              ],
-            ].map(([slug, title, task]) => (
-              <Link key={slug} href={`/solutions/${slug}/`}>
-                <h3>{title}</h3>
-                <p>{task}</p>
-                <ArrowUpRight size={22} />
-              </Link>
-            ))}
-          </div>
+          <RuleCheck rows={conversion.rows} />
         </div>
       </section>
-
       <section className={"wrap section " + styles.questions}>
         <div>
           <h2 className="heading">
-            A few practical <em>questions.</em>
+            Planning <em>your first check.</em>
           </h2>
           <div className={styles.guides}>
-            <Link href="/developers/" className="text-link">
-              Try the developer example <ArrowRight size={17} />
+            <Link href="/developers/#manifest" className="text-link">
+              Run a multi-file comparison <ArrowRight size={17} />
             </Link>
             <Link href="/security/" className="text-link">
               Explore data controls <ArrowRight size={17} />
             </Link>
-            <a
-              className="text-link"
-              href="https://eagleeyesystems.in/blog/private-ai-infrastructure-enterprise-architecture-guide"
-            >
-              Eagle Eye’s private AI architecture guide <ArrowUpRight size={17} />
-            </a>
+            <Link href="/benchmarks/#billion" className="text-link">
+              See the billion-row test <ArrowRight size={17} />
+            </Link>
           </div>
         </div>
         <div className={styles.faq} data-reveal>
@@ -161,7 +199,9 @@ export default function ProductPage() {
           ))}
         </div>
       </section>
-      <Closing />
+      <Closing title="Test a settlement you’ve already closed."
+        text="Compare exception lists, active review time and the evidence behind each decision. Start with two exports. We scope three-source checks separately."
+        href="/contact/?intent=payments" action="Request a settlement pilot" />
     </>
   );
 }

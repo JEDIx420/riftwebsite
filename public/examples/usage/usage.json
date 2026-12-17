@@ -1,0 +1,7 @@
+{
+  "fields": [
+    { "name": "line_id", "type": "int64", "nullable": false },
+    { "name": "tenant_id", "type": "int64", "nullable": false },
+    { "name": "bill_cents", "type": "int64", "nullable": false }
+  ]
+}

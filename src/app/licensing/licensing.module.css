@@ -18,7 +18,7 @@
 .layout h1 em {
   display: block;
 }
-.layout h1 + p {
+.layout h2 + p {
   margin-top: 20px;
   color: #364f6b;
   max-width: 23em;

@@ -56,7 +56,7 @@ export function RecordReview({ rows }: Pick<UseCase, "rows">) {
         <p className={match ? styles.match : styles.flag}>
           {match ? (
             <>
-              <Check size={18} /> Matches the rule
+              <Check size={18} /> Matches expected value
             </>
           ) : (
             <>

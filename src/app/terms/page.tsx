@@ -5,7 +5,7 @@ import { pageMeta } from "@/content/site";
 export const metadata = pageMeta(
   "/terms/",
   "Terms of service",
-  "Terms for using the Rift website, requesting early access and reviewing product examples and test results.",
+  "Terms for using the Rift website and reconciliation lab, requesting early access and reviewing test results.",
 );
 
 export default function TermsPage() {
@@ -23,7 +23,7 @@ export default function TermsPage() {
           heading: "Examples and test results",
           body: (
             <p>
-              The site describes Rift’s design, proposed uses and results from specific tests. Your
+              The site describes Rift’s design, proposed uses and results from specific tests. Browser simulations illustrate workflows. Your
               results may vary with your data, hardware and setup.
             </p>
           ),

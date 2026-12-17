@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "key": "line_id",
+  "source": ["source-a.parquet", "source-b.parquet"],
+  "target": ["target-a.parquet", "target-b.parquet"]
+}

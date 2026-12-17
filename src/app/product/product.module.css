@@ -116,13 +116,13 @@
   vertical-align: middle;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .lab tbody tr > :is(:nth-child(2), :last-child) {
+  .lab tbody tr > :is(:nth-child(3), :last-child) {
     animation: check 420ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
   }
-  .lab tbody tr:nth-child(2) > :is(:nth-child(2), :last-child) {
+  .lab tbody tr:nth-child(2) > :is(:nth-child(3), :last-child) {
     animation-delay: 65ms;
   }
-  .lab tbody tr:nth-child(3) > :is(:nth-child(2), :last-child) {
+  .lab tbody tr:nth-child(3) > :is(:nth-child(3), :last-child) {
     animation-delay: 130ms;
   }
 }
@@ -150,7 +150,8 @@
   margin-top: 7px;
   min-height: 3.1em;
 }
-.local > div:first-child a {
+.local > div:first-child a,
+.investigation > div:first-child a {
   margin-top: 25px;
 }
 .tasks a {

@@ -6,8 +6,8 @@ import { Closing } from "@/components/Section";
 
 export const metadata = pageMeta(
   "/insights/",
-  "Field notes",
-  "Short reads from the team testing Rift, covering agents, data migrations and large file comparisons.",
+  "Payment reconciliation guides and research",
+  "Work through a split deposit, investigate a billing error and see how Rift checks large files on your infrastructure.",
 );
 
 export default function InsightsPage() {
@@ -17,9 +17,11 @@ export default function InsightsPage() {
         <div className="wrap section">
           <div className="section-top">
             <h1>
-              Inside the <em>tests.</em>
+              Field <em>notes.</em>
             </h1>
-            <p className="lead">Short reads from the team building Rift.</p>
+            <p className="lead">
+              Trace a payout across bank deposits and ledger entries. Learn what to check before sign-off, then explore the research behind Rift.
+            </p>
           </div>
           {articles.map((article) => (
             <Link key={article.slug} className="note-link" href={"/insights/" + article.slug + "/"}>
@@ -28,12 +30,17 @@ export default function InsightsPage() {
                 <h2>{article.title}</h2>
                 <p>{article.intro}</p>
               </div>
-              <ArrowRight size={24} />
+              <ArrowRight size={24} aria-hidden="true" />
             </Link>
           ))}
         </div>
       </section>
-      <Closing />
+      <Closing
+        title="Where did your last settlement get stuck?"
+        text="Describe a resolved discrepancy and the two exports your team used to investigate it. Keep the files on your systems."
+        href="/contact/?intent=payments"
+        action="Request a settlement pilot"
+      />
     </>
   );
 }

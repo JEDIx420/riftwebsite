@@ -44,7 +44,6 @@
   text-underline-offset: 4px;
 }
 .preview {
-  --fee-height: clamp(40px, 3.5vw, 54px);
   background: #fff;
   box-shadow:
     0 18px 50px -18px #21548b42,
@@ -56,73 +55,59 @@
   font-variant-numeric: tabular-nums;
   transition: box-shadow 300ms ease;
 }
-.fees {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) max-content;
-  gap: 7%;
-  align-items: end;
-  padding-bottom: 12px;
+.preview table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
 }
-.fees span,
-.preview > p span {
-  display: block;
+.preview caption {
+  font-size: clamp(18px, 1.55vw, 23px);
+  text-align: left;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  margin-bottom: 20px;
+}
+.preview thead th {
   font-size: 14px;
   font-weight: 475;
   color: var(--muted);
   white-space: nowrap;
+  letter-spacing: -0.015em;
+  padding-bottom: 10px;
 }
-.fees span {
-  margin-bottom: 12px;
-}
-.fees > div:last-child {
+.preview :is(th, td):nth-child(2) {
   text-align: right;
+  width: 32%;
 }
-.preview strong {
-  display: block;
-  font-size: clamp(19px, 1.7vw, 25px);
+.preview :is(th, td):last-child {
+  text-align: right;
+  width: 43%;
+}
+.preview tbody :is(th, td) {
+  height: clamp(54px, 4.5vw, 70px);
+  font-size: clamp(17px, 1.55vw, 23px);
   font-weight: 520;
   letter-spacing: -0.045em;
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
 }
-.fees strong {
-  line-height: var(--fee-height);
+.preview td svg {
+  display: inline;
+  vertical-align: middle;
+  margin-left: 8px;
+  color: #086c5c;
 }
-.fees > svg {
-  width: 100%;
-  height: calc(3 * var(--fee-height));
-  fill: var(--blue);
+.preview tr[data-match="false"] :is(th, td:last-child),
+.preview tr[data-match="false"] svg {
+  color: var(--blue);
 }
-.fees svg path {
-  fill: none;
-  stroke-width: 1.7;
-  vector-effect: non-scaling-stroke;
-}
-.fees svg path:not(:first-child) {
-  stroke: var(--blue);
-}
-.fees svg g:last-child {
-  fill: #549882;
-}
-.fees svg path:nth-child(4) {
-  stroke: #549882;
-}
-.fees svg path:nth-child(2) {
-  stroke: #79a8ed;
-}
-.preview > p,
 .preview > span {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
   border-top: 1px solid var(--line);
-}
-.preview > p {
-  padding-block: 16px;
-}
-.preview > p strong {
-  color: var(--blue);
-}
-.preview > span {
   padding-block: 15px 4px;
 }
 .preview:hover {
@@ -139,17 +124,11 @@
   transform: translateY(3px);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .preview:is(:hover, :focus-visible) .fees svg path:not(:first-child) {
-    stroke-dasharray: 200;
-    animation: trace 800ms ease;
+  .preview tr[data-match="false"] svg {
+    transition: transform 250ms ease;
   }
-}
-@keyframes trace {
-  from {
-    stroke-dashoffset: 200;
-  }
-  to {
-    stroke-dashoffset: 0;
+  .preview:is(:hover, :focus-visible) tr[data-match="false"] svg {
+    transform: scale(1.24);
   }
 }
 .directory {
@@ -161,9 +140,27 @@
   padding-block: clamp(50px, 5vw, 84px);
   border-bottom: 1px solid var(--line);
 }
-.group:last-child {
-  border: none;
+.related {
+  padding-block: clamp(40px, 4vw, 64px);
 }
+.related > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 68px);
+}
+.related a {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.related a:is(:hover, :focus-visible),
+.related svg {
+  color: var(--blue);
+}
+.related h2,
 .group h2 {
   font-size: clamp(28px, 2.45vw, 35px);
   margin-bottom: 18px;
@@ -189,6 +186,7 @@
 .entry + .entry {
   border-top: 1px solid var(--line);
 }
+.related p,
 .entry p {
   margin-top: 9px;
   max-width: 40em;
@@ -225,6 +223,7 @@
   .split h1 {
     font-size: clamp(41px, 9.4vw, 62px);
   }
+  .related > div,
   .split,
   .group {
     grid-template-columns: minmax(0, 1fr);
@@ -243,9 +242,11 @@
     gap: 14px;
     padding-block: 23px;
   }
+  .related h3,
   .entry h3 {
     font-size: 21px;
   }
+  .related p,
   .entry p {
     font-size: 15px;
   }
@@ -269,12 +270,12 @@
   .preview > span {
     font-size: 14px;
   }
-  .fees {
-    gap: 5%;
-  }
-  .fees span,
-  .preview > p span {
+  .preview thead th {
     font-size: 12px;
+  }
+  .preview td svg {
+    margin-left: 4px;
+    width: 14px;
   }
   .entry {
     grid-template-columns: 23px minmax(0, 1fr) 20px;
@@ -283,6 +284,7 @@
   .entry svg:first-child {
     width: 22px;
   }
+  .related h3,
   .entry h3 {
     font-size: 19px;
     line-height: 1.23;

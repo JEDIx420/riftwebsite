@@ -1,0 +1,4 @@
+payment_id,paid_on,currency,fee_minor
+P001,2026-03-16,USD,1250
+P002,2026-03-16,USD,1500
+P003,2026-03-16,USD,500

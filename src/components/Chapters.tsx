@@ -38,7 +38,10 @@ function readingStops(header: HTMLElement, sections: NodeListOf<HTMLElement>) {
   for (let i = 0; i < sections.length && start < limit; i++) {
     const next = sections[i + 1];
     const edge = next ? offset(next) : limit;
-    const end = edge >= limit - 32 ? limit : edge;
+    // A wrapped footer can extend just past the last viewport. Distribute
+    // that extra height across the final steps instead of a separate nudge.
+    const threshold = next?.matches("footer") ? height * 0.3 : 32;
+    const end = edge >= limit - threshold ? limit : edge;
     const distance = end - start;
     if (distance <= 0) continue;
 
