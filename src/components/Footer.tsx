@@ -46,7 +46,7 @@ export function Footer() {
         <div className="foot-nav">
           <div className="foot-brand">
             <Brand />
-            <p>Enterprise data reconciliation on your infrastructure.</p>
+            <p>AI-assisted payment reconciliation on your infrastructure.</p>
             <a href="https://eagleeyesystems.in/">
               By Eagle Eye Systems <ArrowUpRight size={15} />
             </a>

@@ -24,10 +24,10 @@ import styles from "./home.module.css";
 import s from "./payments.module.css";
 
 const description =
-  "Compare processor payouts with bank deposits and ledger entries. Test a fee explanation, see what still needs review and plan a private settlement pilot.";
+  "Reconcile payouts with your bank and ledger. See how Rift’s PGDS engine tests fee explanations and flags payments a proposed fix would put out of balance.";
 export const metadata = pageMeta(
   "/",
-  "Rift — Payment reconciliation for finance teams",
+  "Rift — AI-assisted payment reconciliation for finance teams",
   description,
 );
 const schema = {
@@ -47,7 +47,7 @@ const schema = {
   featureList: [
     "Payment and settlement reconciliation",
     "Exception review and evidence export",
-    "Verification of supported explanations",
+    "PGDS verification of proposed settlement explanations",
     "Incremental comparison of multi-file Parquet datasets",
   ],
 };
@@ -67,14 +67,14 @@ export default function Home() {
         </div>
         <div className={"wrap " + s.top}>
           <div className={s.headline}>
-            <div className={s.label}>Payment reconciliation for finance teams</div>
+            <div className={s.label}>For finance and payment operations teams</div>
             <h1>
-              Can you sign off on <em>yesterday’s payouts?</em>
+              AI-assisted reconciliation. <em>Mathematically verified.</em>
             </h1>
             <p>
-              Rift checks your processor’s payouts against your bank and ledger.
-              Ask the AI assistant whether fees explain a gap. See which payments support the
-              answer and which ones rule it out.
+              Can you sign off on yesterday’s payouts? Rift compares your processor,
+              bank and ledger. Our PGDS engine checks whether a proposed fix
+              would put a correct payout out of balance.
             </p>
             <div className={s.actions}>
               <TrySettlement />
@@ -105,18 +105,18 @@ export default function Home() {
       <section data-chapter="" id="investigation" className={s.wash}>
         <div className={"wrap " + s.split}>
           <div>
-            <div className={s.label}>AI-assisted investigation · Practice example</div>
+            <div className={s.label}>Agentic reconciliation · Practice example</div>
             <h2 className="heading">Two gaps explained. <em>One reason to pause.</em></h2>
             <p className="lead">
               The ledger is $4.00 higher on one payout and $1.50 higher on another.
               Both differences equal processing fees. It looks as if the ledger left them out.
             </p>
             <p className="lead">
-              Rift tests that idea against all six batches, including those that
-              already match. It finds a $49 payout the rule would put out of balance.
+              Ask the assistant to check the fee rule. PGDS tests it against all
+              six batches and finds a $49 payout the rule would put out of balance.
             </p>
-            <Link className="text-link" href="/solutions/payments/">
-              Compare both ledger exports <ArrowRight size={16} />
+            <Link className="text-link" href="/agentic-reconciliation/">
+              Explore agentic reconciliation <ArrowRight size={16} />
             </Link>
           </div>
           <div data-reading-break="">
@@ -126,8 +126,8 @@ export default function Home() {
             <h3>What does the controller see?</h3>
             <p className="lead">The original records, the revised file and the decision on
               each version. A new file requires a fresh review.</p>
-            <p className={s.note}>This walkthrough uses simulated payments from a private Rift evaluation.
-              The browser example sends nothing to an AI provider.</p>
+            <p className={s.note}>Cloud AI is in private preview. This example uses
+              simulated payments and runs in your browser without an AI provider.</p>
             <Link className="text-link" href="/product/">
               Follow the review to sign-off <ArrowRight size={16} />
             </Link>
@@ -212,8 +212,8 @@ export default function Home() {
             decision.
           </p>
           <p className="lead">
-            You can run comparisons without AI. If you connect a cloud model,
-            agree which fields it may receive before sharing any evidence.
+            Cloud AI is optional. You choose whether to send a question and
+            whether to include PGDS rule categories and verdicts.
           </p>
           <Link className="text-link" href="/security/">
             How Rift handles your data <ArrowRight size={16} />

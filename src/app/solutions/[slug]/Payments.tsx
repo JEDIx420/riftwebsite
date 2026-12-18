@@ -41,6 +41,7 @@ export function Payments() {
           <p>In the second export, all three gaps fit the fee rule. That still leaves
             a question for the analyst. Did the ledger intentionally record gross amounts,
             with fees posted elsewhere?</p>
+          <p><Link href="/agentic-reconciliation/#pgds" className="text-link">See how PGDS tests a fee rule <ArrowRight size={16} /></Link></p>
           <p><Link href={payoutGuide} className="text-link">Work through a split deposit <ArrowRight size={16} /></Link></p>
           <p><Link href="/product/#review-history" className="text-link">Follow the corrected file to sign-off <ArrowRight size={16} /></Link></p>
           <p><Link href="/security/#model-access" className="text-link">Check what AI can see <ArrowRight size={16} /></Link></p>

@@ -11,7 +11,8 @@ Use [rift.lt](https://rift.lt/) for canonical and public links. The same Cloudfl
 | Can I sign off on yesterday’s payouts? | `/#payout` | Test the fee rule, then open `/solutions/payments/` |
 | How do I reconcile a split deposit? | `/insights/reconcile-payouts-to-bank-deposits/` | Download the practice worksheet and check all six batches |
 | What happens after a corrected file arrives? | `/product/#review-history` | Follow the review and the replacement file |
-| Can a cloud model see payment details? | `/security/#model-access` | Review the proposed data boundary before a pilot |
+| What does agentic reconciliation do? | `/agentic-reconciliation/` | Compare the fee rule on two gaps and all six payouts, then inspect the controlled study |
+| Can a cloud model see payment details? | `/security/#model-access` | Review per-question consent and optional PGDS categories before a pilot |
 | Can we try a payment pilot? | `/licensing/#pricing` | Explain the two-export scope and use `/contact/?intent=payments` |
 | Can we verify large datasets on our own infrastructure? | `/benchmarks/#billion` | Inspect the laptop comparison and workload limits |
 | How does Rift find missing or changed records? | `/product/#workflow` | Choose a scenario at `/solutions/` |

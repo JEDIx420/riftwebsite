@@ -1,4 +1,44 @@
 {
+  "feeStudy": {
+    "description": "Five simulated settlement days using Olist payment amounts. Three payouts each day, with fees omitted from two ledger postings. Excess amounts are in BRL centavos. The after column counts exceptions after replacing the ledger with a corrected export. The cloud planner was simulated.",
+    "days": [
+      {
+        "date": "2018-05-07",
+        "payments": 379,
+        "excessCentavos": 72043,
+        "exceptions": 2,
+        "after": 0
+      },
+      {
+        "date": "2018-05-08",
+        "payments": 336,
+        "excessCentavos": 67850,
+        "exceptions": 2,
+        "after": 0
+      },
+      {
+        "date": "2018-05-09",
+        "payments": 355,
+        "excessCentavos": 62833,
+        "exceptions": 2,
+        "after": 0
+      },
+      {
+        "date": "2018-05-10",
+        "payments": 290,
+        "excessCentavos": 60061,
+        "exceptions": 2,
+        "after": 0
+      },
+      {
+        "date": "2018-05-11",
+        "payments": 262,
+        "excessCentavos": 50459,
+        "exceptions": 2,
+        "after": 0
+      }
+    ]
+  },
   "receipts": {
     "description": "NYC taxi records. Totals compared with sums of separately listed charges. For vendor 1, exclude congestion surcharge, airport fee and CBD fee. Residual delta is reported minus itemized, in cents. Gross is absolute difference in cents. Positions identify examples in the study, not passenger or charge IDs.",
     "audit": {

@@ -54,7 +54,28 @@ assert.equal(
 );
 assert.equal(sum(oracle, "held"), 25);
 assert.equal(sum(oracle, "groups"), 1432);
+// Publish only daily counts and synthetic ledger differences. No event
+// payloads, provider responses, operator questions or private source IDs.
+const checks = read("docs/product/settlements/connected/checks.txt");
+const runs = [...checks.matchAll(/BRL (2018-05-\d{2}) rows (\d+) net (\d+) corrected (false|true) ledger (\d+) exceptions (\d+)/g)];
+assert.equal(runs.length, 10);
+const feeStudy = runs.filter(row => row[4] === "false").map(([, date, payments, net, , ledger, exceptions]) => {
+  const corrected = runs.find(row => row[1] === date && row[4] === "true");
+  assert.ok(corrected);
+  assert.deepEqual([corrected[2], corrected[3], corrected[5], corrected[6]], [payments, net, net, "0"]);
+  assert.equal(exceptions, "2");
+  assert.ok(+ledger > +net);
+  return { date, payments: +payments, excessCentavos: +ledger - +net, exceptions: +exceptions, after: +corrected[6] };
+});
+assert.equal(new Set(feeStudy.map(row => row.date)).size, 5);
+assert.equal(sum(feeStudy, "payments"), 1622);
+assert.equal(sum(feeStudy, "exceptions"), 10);
+assert.match(checks, /test connections::tests::connected_olist_days_and_legitimate_repairs \.\.\. BRL/);
 const evidence = {
+  feeStudy: {
+    description: "Five simulated settlement days using Olist payment amounts. Three payouts each day, with fees omitted from two ledger postings. Excess amounts are in BRL centavos. The after column counts exceptions after replacing the ledger with a corrected export. The cloud planner was simulated.",
+    days: feeStudy,
+  },
   receipts: {
     description:
       "NYC taxi records. Totals compared with sums of separately listed charges. For vendor 1, exclude congestion surcharge, airport fee and CBD fee. Residual delta is reported minus itemized, in cents. Gross is absolute difference in cents. Positions identify examples in the study, not passenger or charge IDs.",
@@ -93,5 +114,5 @@ if (process.argv.includes("--check"))
   assert.equal(data, readFileSync(dest, "utf8"));
 else writeFileSync(dest, data);
 console.log(
-  "Verified published aggregates against receipt, billion-row and order studies.",
+  "Verified published aggregates against settlement, receipt, billion-row and order studies.",
 );

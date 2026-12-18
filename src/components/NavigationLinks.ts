@@ -40,6 +40,7 @@ export const caseIcons: Record<string, LucideIcon> = {
 
 export const productLinks = [
   { title: "How Rift works", href: "/product/", icon: ScanSearch },
+  { title: "Agentic reconciliation", href: "/agentic-reconciliation/", icon: BotMessageSquare },
   { title: "Test results", href: "/benchmarks/", icon: Database },
   { title: "Reconciliation lab", href: "/reconciliation-lab/", icon: Table2 },
   { title: "Security", href: "/security/", icon: LockKeyhole },

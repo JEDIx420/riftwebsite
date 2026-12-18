@@ -16,6 +16,7 @@ const hrefs = new Set();
 const paths = new Set(pages.map((p) => p.pathname));
 const titles = new Set();
 assert.ok(pages.length > 0, "Empty sitemap");
+assert.ok(paths.has("/agentic-reconciliation/"), "Agentic reconciliation missing from sitemap");
 
 function check(ok, message) {
   if (!ok) errors.add(message);
@@ -32,7 +33,38 @@ async function checkWalkthrough(page, path) {
   const select = (name) =>
     main.getByRole("radio", { name, exact: true }).check();
 
-  if (path === "/solutions/payments/") {
+  if (path === "/agentic-reconciliation/") {
+    const demo = main.locator("#fee-check");
+    const rows = demo.locator("tbody tr");
+    assert.match(await main.innerText(), /Cloud AI preview/i);
+    assert.equal(await rows.count(), 2);
+    await press("All 6 batches");
+    assert.equal(await rows.count(), 6);
+    assert.equal(await rows.filter({ hasText: "Fits gap" }).count(), 2);
+    assert.equal(await rows.filter({ hasText: "Unchanged" }).count(), 3);
+    assert.match(await rows.filter({ hasText: "Conflict" }).innerText(), /B103.*\$50\.00.*\$49\.00/);
+    assert.match(await rows.last().innerText(), /−€12\.00/);
+    assert.equal(await demo.getByRole("button", { name: "All 6 batches" }).getAttribute("aria-pressed"), "true");
+    await press("Only the gaps");
+    assert.equal(await rows.count(), 2);
+    await press("All 6 batches");
+    await main.locator("#study-method summary").click();
+    const days = main.locator("#study-method tbody tr");
+    assert.equal(await days.count(), 5);
+    assert.equal((await days.locator("td:first-of-type").allTextContents()).reduce((sum,n) => sum + Number(n), 0), 1622);
+    assert.match(await days.first().innerText(), /720\.43/);
+    assert.match(await days.last().innerText(), /504\.59/);
+    assert(await main.locator("#settlement-study dt").evaluateAll(nodes =>
+      nodes.length === 3 && nodes.every(node => node.scrollWidth <= node.clientWidth + 1)
+    ), "Settlement study figures must fit their column");
+    for (const detail of await main.locator("#review-controls details").all()) {
+      if (!(await detail.evaluate(node => node.open))) await detail.locator("summary").click();
+      assert(await detail.evaluate(node => node.open));
+    }
+    assert.match(await main.innerText(), /cannot change payments/);
+    assert.match(await main.innerText(), /simulated services/);
+    assert.equal(await main.locator('a[href="/contact/?intent=payments"]').count(), 2);
+  } else if (path === "/solutions/payments/") {
     const sample = main.locator("[data-payout]");
     assert.equal(await sample.locator("table").first().locator("tbody tr").count(), 6);
     await sample.locator("summary").click();
@@ -82,6 +114,8 @@ async function checkWalkthrough(page, path) {
   }
 
   if (path === "/") {
+    assert.match((await main.locator("h1").textContent()).replace(/\s+/g, " "), /AI-assisted reconciliation\. Mathematically verified\./);
+    assert.equal(await main.locator('a[href="/agentic-reconciliation/"]').count(), 1);
     await press("Test the fee rule");
     await main.locator("#payout").getByText(/fails on B103/).waitFor();
     await press("Reset example");
@@ -648,6 +682,12 @@ try {
     await button("Reset example").click();
   }
   await p.setViewportSize({ width: 375, height: 800 });
+  await button("Open menu").click();
+  await button("Product").click();
+  await p.locator('nav a[href="/agentic-reconciliation/"]').click();
+  await p.waitForURL(local + "/agentic-reconciliation/");
+  await button("All 6 batches").click();
+  await p.locator("#fee-check").getByText("Conflict").waitFor();
   await button("Open menu").click();
   await button("Solutions").click();
   await link("Payment settlements").click();

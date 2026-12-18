@@ -22,11 +22,25 @@ try {
   for (const host of ["https://rift.lt", "https://www.rift.lt"]) {
     const resp = await p.goto(host + "/");
     assert.equal(resp.status(), 200);
+    assert.equal(p.url(), "https://rift.lt/", host + " must resolve to the canonical homepage");
     await p.locator("#how-it-works .rs-status").waitFor();
-    assert.match(await p.innerText("h1"), /Can you sign off/);
+    assert.match((await p.innerText("h1")).replace(/\s+/g, " "), /AI-assisted reconciliation\. Mathematically verified\./);
+    assert.match(await p.innerText("main"), /PGDS/);
     await p.locator("#payout").getByRole("button", { name: "Test the fee rule" }).click();
     await p.locator("#payout").getByText(/fails on B103/).waitFor();
-    console.log(host, "verified finance release and Rust sample");
+    await p.locator('main a[href="/agentic-reconciliation/"]').click();
+    await p.waitForURL("https://rift.lt/agentic-reconciliation/");
+    await p.getByRole("button", { name: "All 6 batches" }).click();
+    const sample = p.locator("#fee-check");
+    await sample.getByText("Conflict").waitFor();
+    assert.equal(await sample.locator("tbody tr").count(), 6);
+    assert.match(await sample.locator("tbody tr").filter({hasText: "Conflict"}).innerText(), /B103.*\$50\.00.*\$49\.00/);
+    assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://rift.lt/agentic-reconciliation/");
+    await p.locator("#study-method summary").click();
+    assert.equal(await p.locator("#study-method tbody tr").count(), 5);
+    await p.getByRole("button", { name: "Only the gaps" }).click();
+    assert.equal(await sample.locator("tbody tr").count(), 2);
+    console.log(host, "verified finance release, PGDS illustration and controlled study");
   }
   await p.goto("https://rift.lt/#how-it-works");
   const panel = p.locator("#how-it-works");
@@ -46,6 +60,12 @@ try {
   await p.getByRole("button", { name: "Exceptions", exact: true }).click();
   await p.getByText(/57 groups by absolute/).waitFor();
   await p.setViewportSize({ width: 390, height: 844 });
+  await p.goto("https://rift.lt/agentic-reconciliation/");
+  await p.getByRole("button", {name: "All 6 batches"}).click();
+  assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await p.locator("main .closing a").click();
+  await p.waitForURL("https://rift.lt/contact/?intent=payments");
+  await p.waitForFunction(() => document.querySelector("select")?.value === "Payment settlements");
   await p.goto("https://rift.lt/licensing/#calculator");
   for (const [i, value] of ["50", "30", "10", "60", "199", "100"].entries())
     await p.locator("#calculator input").nth(i).fill(value);

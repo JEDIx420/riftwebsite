@@ -1,7 +1,8 @@
 # Rift
 
-> Rift helps finance teams reconcile payments, investigate discrepancies and check proposed explanations inside their own infrastructure. The private workspace is available for evaluation.
+> Rift provides AI-assisted payment reconciliation for finance teams. Its PGDS engine tests supported arithmetic explanations on the customer’s infrastructure, including their effect on payments that already match. A human reviewer signs off.
 
+- [Agentic reconciliation](https://rift.lt/agentic-reconciliation/) — See how an assistant selects read-only checks, PGDS tests the explanation and a reviewer decides what to do. Cloud AI is in private preview.
 - [Payout investigation](https://rift.lt/solutions/payments/) — Compare two simulated ledger exports. A rule can fit both gaps and still break a correct $49 match.
 - [Review history](https://rift.lt/product/#review-history) — Follow a correction, independent review and reopened file in an illustrative timeline.
 - [Split deposits](https://rift.lt/insights/reconcile-payouts-to-bank-deposits/) — Work through one payout and two deposits with a synthetic worksheet.

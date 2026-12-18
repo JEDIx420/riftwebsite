@@ -1,0 +1,82 @@
+.foot, .ticks {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.foot {
+  justify-content: space-between;
+  margin-top: 18px;
+  color: #405c7b;
+  font-weight: 550;
+  font-size: 13px;
+}
+.ticks i {
+  height: 6px;
+  width: clamp(10px, 1.45vw, 20px);
+  background: #dfe8f3;
+  border-radius: 6px;
+}
+.ticks [data-state="fit"] { background: var(--blue); }
+.ticks [data-state="conflict"] { background: #bc5009; }
+
+.study {
+  background: linear-gradient(115deg, #f6faff, #edf5fe);
+  border-block: 1px solid #e3edf8;
+}
+.results {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  --count-size: clamp(32px, 4vw, 54px);
+}
+.results > div {
+  display: grid;
+  grid-template-columns: calc(var(--count-size) * 2.7) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #c7daef;
+}
+.results dt {
+  font-size: var(--count-size);
+  line-height: 1;
+  font-weight: 520;
+  letter-spacing: -.055em;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.results dd {
+  color: #284868;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.45;
+}
+.results + p { margin-top: 20px; }
+.method {
+  margin-top: 22px;
+  font-size: 15px;
+  color: #314f6d;
+}
+.method summary {
+  color: #144dbb;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 590;
+  list-style: revert;
+}
+.method p, .method table { margin-top: 16px; }
+.method table {
+  width: 100%;
+  text-align: right;
+  font-size: clamp(13px, 1.35vw, 16px);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.method :is(th, td) { padding: 8px 0; border-bottom: 1px solid #c7daef; }
+.method th { font-weight: 580; }
+.method th:first-child { text-align: left; }
+.controls details summary { padding-right: 6px; }
+.controls summary svg { flex-shrink: 0; }
+@media (max-width: 360px) {
+  .foot { font-size: 12px; }
+  .ticks { gap: 3px; }
+}

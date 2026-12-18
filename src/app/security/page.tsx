@@ -77,22 +77,23 @@ export default function SecurityPage() {
             The website’s payout example uses invented records. Your browser
             checks the example without contacting an AI service.
           </p>
-          <Link href="/solutions/payments/" className="text-link">Inspect the sample records <ArrowRight size={16} /></Link>
+          <Link href="/agentic-reconciliation/" className="text-link">See how PGDS checks an explanation <ArrowRight size={16} /></Link>
         </div>
         <div className={styles.checks}>
           <details open>
-            <summary>Cloud AI · proposed pilot scope <Plus size={20} /></summary>
-            <p>Cloud access requires a separately agreed integration. An example request
-              could include a question and counts only. “Could omitted fees explain
-              two gaps? Six batches checked. One existing match conflicts.”
-              This leaves out names, references, raw rows and amounts.</p>
+            <summary>Cloud AI · private preview <Plus size={20} /></summary>
+            <p>Cloud access is off by default. In the preview, an authorised operator
+              confirms each question before sending it to OpenAI. The model can
+              select read-only checks. Rift runs them on your infrastructure and
+              saves the question, selected checks and findings in the audit journal.</p>
           </details>
           <details>
             <summary>Which fields reach the provider? <Plus size={20} /></summary>
-            <p>Before connecting, identify the receiving provider and region. Agree
-              which questions, identifiers, amounts and tool results it may receive.
-              A prompt can itself contain payment details. Anything sent to an
-              external service leaves your network.</p>
+            <p>Rift sends your question and a fixed menu of checks. You can also opt
+              to share PGDS rule categories and verdicts, such as a fee rule
+              that breaks a ledger match. Rift leaves raw rows, amounts, payment IDs
+              and case notes out of that menu. Anything you type in the question
+              goes to the provider, so leave sensitive details out.</p>
           </details>
           <details>
             <summary>Who controls access and retention? <Plus size={20} /></summary>
@@ -103,9 +104,9 @@ export default function SecurityPage() {
           </details>
           <details>
             <summary>Can an assistant sign or post? <Plus size={20} /></summary>
-            <p>The practice investigation tools can read evidence and test explanations.
-              They cannot sign a settlement or post a journal. Require a separate
-              reviewer and recheck any replacement file.</p>
+            <p>The assistant can request evidence checks. It cannot edit a payment,
+              sign a settlement or post a journal entry. A separate reviewer signs
+              the verified version. A replacement file requires a fresh review.</p>
           </details>
         </div>
       </section>

@@ -8,7 +8,7 @@ import styles from "./investors.module.css";
 export const metadata = pageMeta(
   "/investors/",
   "Rift for investors",
-  "Explore the business behind local enterprise data reconciliation, the billion-record laptop test and opportunities for private deployments and integration.",
+  "Explore Rift’s approach to AI-assisted payment reconciliation, PGDS verification, private deployments and commercial pilots with finance teams.",
 );
 
 function RecheckStudy() {
@@ -87,10 +87,10 @@ const opportunities = [
     "/licensing/",
   ],
   [
-    "Where research could help",
-    "Once a team knows which records differ, it still needs to understand why. We’re testing ways to identify recurring changes, verify proposed explanations and help reviewers investigate using local AI.",
-    "Read the research",
-    "/insights/",
+    "Why verification matters",
+    "An AI assistant can suggest a check. Rift’s proprietary PGDS engine tests the explanation and identifies correct payouts a change would disrupt. Our controlled study used public payment amounts and simulated errors. A customer pilot would measure review time and sign-off quality.",
+    "Inspect the settlement study",
+    "/agentic-reconciliation/#settlement-study",
   ],
 ];
 
@@ -101,12 +101,13 @@ export default function InvestorsPage() {
         <div className={"wrap section " + styles.thesis}>
           <div>
             <h1>
-              More data. <em>Less repeat work.</em>
+              Payment reconciliation <em>finance can verify.</em>
             </h1>
             <p className="lead">
-              Every migration, update and correction creates another reason to check the data. Rift
-              helps enterprises verify large datasets where they live and avoid repeating work
-              they’ve already done.
+              Rift helps finance teams investigate payment differences and check
+              proposed fixes on their own infrastructure. As settlements change,
+              the engine can reuse verified results for unchanged groups in
+              supported datasets.
             </p>
             <Link href="/contact/?intent=investor" className="button">
               Request a briefing <ArrowRight size={18} />

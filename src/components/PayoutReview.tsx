@@ -8,7 +8,7 @@ import { money, payoutExample } from "@/content/payouts";
 import { trackInvestigation } from "./analytics";
 import s from "./payout.module.css";
 
-function DeskHeader({ title }: { title: string }) {
+export function DeskHeader({ title }: { title: string }) {
   return <div className={s.bar}><span><Mark /> Rift Desk</span>{title}</div>;
 }
 

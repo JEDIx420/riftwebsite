@@ -98,8 +98,8 @@ export default function ProductPage() {
         <div>
           <h3>Payment operations checks the evidence</h3>
           <p className="lead">
-            Ask whether omitted fees explain the gap. In the practice run, Rift
-            checks that suggestion against all six batches. One matched payout
+            Ask whether omitted fees explain the gap. In the practice run, Rift’s
+            PGDS engine checks that idea against all six batches. One matched payout
             disproves the rule. The analyst can propose a correction for review.
           </p>
           <h3>A separate reviewer signs off</h3>
@@ -159,9 +159,9 @@ export default function ProductPage() {
               original sample.
             </p>
             <p className="lead">
-              In the private evaluation, an assistant can help investigate supported
-              questions. Rift checks the proposed arithmetic against the records.
-              Your team decides whether a change was authorised.
+              For payment investigations, an assistant can select a check.
+              PGDS tests the arithmetic against the records. Your team decides
+              whether a change was authorised.
             </p>
             <Link className="text-link" href="/benchmarks/#shuffled">
               Read the pricing rule experiment <ArrowRight size={17} />
@@ -176,6 +176,9 @@ export default function ProductPage() {
             Planning <em>your first check.</em>
           </h2>
           <div className={styles.guides}>
+            <Link href="/agentic-reconciliation/" className="text-link">
+              Explore agentic reconciliation <ArrowRight size={17} />
+            </Link>
             <Link href="/developers/#manifest" className="text-link">
               Run a multi-file comparison <ArrowRight size={17} />
             </Link>

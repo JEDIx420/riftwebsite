@@ -1,5 +1,7 @@
 # Rift website
 
+[Agentic reconciliation](https://rift.lt/agentic-reconciliation/) explains the private preview and PGDS verification. The public fee example uses the same invented payouts as the settlement walkthrough. The five-day study uses daily aggregates from the connected evaluation. Keep cloud quality claims separate from the controlled arithmetic checks.
+
 The site introduces [Rift](https://rift.lt/), local payment reconciliation software from [Eagle Eye Systems](https://eagleeyesystems.in/). Start with the [payout walkthrough](https://rift.lt/solutions/payments/), [review history](https://rift.lt/product/#review-history), [interactive settlement](https://rift.lt/#how-it-works), [receipt investigation](https://rift.lt/#explanations) or [pricing and pilot calculator](https://rift.lt/licensing/#calculator). The listed amounts are proposals. The browser exercise is separate from the private workspace.
 
 For engineering details see the [billion-record laptop test](https://rift.lt/benchmarks/#billion), try the [browser lab](https://rift.lt/reconciliation-lab/) or follow the [developer guide](https://rift.lt/developers/#manifest) to compare local files.
